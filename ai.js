@@ -1,8 +1,9 @@
-// HablaFlow Serverless Google Gemini AI Endpoint (Vercel)
+// HablaFlow Serverless Google Gemini AI Endpoint (Vercel CommonJS)
 // Keeps GEMINI_API_KEY strictly server-side — never exposed to browser clients.
 
-const PRIMARY_MODEL = process.env.GEMINI_PRIMARY_MODEL || "gemini-3.8-flash";
-const LITE_MODEL = process.env.GEMINI_LITE_MODEL || "gemini-3.5-flash-lite";
+const PRIMARY_MODEL = (process.env.GEMINI_PRIMARY_MODEL || "gemini-3.8-flash").trim();
+const LITE_MODEL = (process.env.GEMINI_LITE_MODEL || "gemini-3.5-flash-lite").trim();
+const FALLBACK_MODEL = "gemini-3.6-flash";
 
 const SPANISH_SYSTEM_INSTRUCTION = `You are HablaFlow's expert Spanish language tutor and learning assistant.
 Guidelines:
@@ -29,7 +30,7 @@ function isRateLimited(ip) {
   return entry.count > 30;
 }
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
@@ -37,7 +38,7 @@ export default async function handler(req, res) {
 
   if (req.method === "OPTIONS") return res.status(200).end();
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || "").trim();
 
   if (req.method === "GET") {
     return res.status(200).json({
@@ -58,7 +59,7 @@ export default async function handler(req, res) {
     });
   }
 
-  const clientIp = String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "unknown").split(",")[0].trim();
+  const clientIp = String(req.headers["x-forwarded-for"] || (req.socket && req.socket.remoteAddress) || "unknown").split(",")[0].trim();
   if (isRateLimited(clientIp)) {
     return res.status(429).json({ error: "Too many AI requests. Please wait a moment and try again." });
   }
@@ -73,17 +74,21 @@ export default async function handler(req, res) {
     if (prompt.length > 16000) return res.status(400).json({ error: "Prompt exceeds maximum length" });
 
     const preferredModel = LIGHTWEIGHT_TASKS.has(task) ? LITE_MODEL : PRIMARY_MODEL;
-    const fallbackModel = preferredModel === PRIMARY_MODEL ? LITE_MODEL : PRIMARY_MODEL;
-    const modelsToTry = preferredModel === fallbackModel ? [preferredModel] : [preferredModel, fallbackModel];
+    const secondaryModel = preferredModel === PRIMARY_MODEL ? LITE_MODEL : PRIMARY_MODEL;
+    const modelsToTry = Array.from(new Set([preferredModel, secondaryModel, FALLBACK_MODEL].filter(Boolean)));
 
     const finalPrompt = level ? `[Learner CEFR Level: ${level}]\n${prompt}` : prompt;
     let lastStatus = 502;
+    let lastDetail = "";
 
     for (const model of modelsToTry) {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
       const geminiRes = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey
+        },
         body: JSON.stringify({
           systemInstruction: {
             parts: [{ text: SPANISH_SYSTEM_INSTRUCTION }]
@@ -92,7 +97,6 @@ export default async function handler(req, res) {
             { role: "user", parts: [{ text: finalPrompt }] }
           ],
           generationConfig: {
-            temperature: task === "quiz" || task === "flashcards" ? 0.65 : 0.45,
             maxOutputTokens: 1400
           }
         })
@@ -100,10 +104,8 @@ export default async function handler(req, res) {
 
       if (geminiRes.ok) {
         const data = await geminiRes.json();
-        const text = (data?.candidates?.[0]?.content?.parts || [])
-          .map(p => p?.text || "")
-          .join("")
-          .trim();
+        const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+        const text = parts.map(p => (p && p.text) || "").join("").trim();
         if (text) {
           return res.status(200).json({
             text,
@@ -113,15 +115,19 @@ export default async function handler(req, res) {
         }
       } else {
         lastStatus = geminiRes.status || 502;
+        try {
+          const errJson = await geminiRes.json();
+          lastDetail = (errJson && errJson.error && errJson.error.message) ? String(errJson.error.message).slice(0, 180) : "";
+        } catch (_) {}
       }
     }
 
     return res.status(lastStatus === 429 ? 429 : 502).json({
       error: lastStatus === 429
-        ? "Gemini API quota temporarily reached. Please try again shortly."
-        : "Gemini AI could not complete the request. Verify GEMINI_API_KEY and model availability."
+        ? "Gemini API quota temporarily reached. Please try again in a minute."
+        : (lastDetail || "Gemini AI could not complete the request. Verify GEMINI_API_KEY in Vercel.")
     });
   } catch (err) {
     return res.status(500).json({ error: "Internal AI server error" });
   }
-}
+};

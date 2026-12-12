@@ -1890,6 +1890,7 @@
     }
 
     async function callGroqAI(promptText, taskType = "assistant", level = "") {
+      state.lastAiError = "";
       if (!window.location.protocol.startsWith("http")) return null;
       try {
         const res = await fetch("/api/ai", {
@@ -1897,15 +1898,16 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ prompt: promptText, task: taskType, level })
         });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.text) {
-            state.serverGroqActive = true;
-            state.lastAiModel = data.model || "gemini-3.8-flash";
-            return data.text;
-          }
+        const data = await res.json().catch(() => null);
+        if (res.ok && data && data.text) {
+          state.serverGroqActive = true;
+          state.lastAiModel = data.model || "gemini-3.8-flash";
+          return data.text;
         }
-      } catch (e) {}
+        state.lastAiError = (data && data.error) ? String(data.error) : `AI endpoint returned HTTP ${res.status}`;
+      } catch (e) {
+        state.lastAiError = "Could not reach /api/ai endpoint.";
+      }
       return null;
     }
 
@@ -1996,7 +1998,9 @@
         const kb = AI_SPANISH_KB.find(x => x.keys.some(k => ql.includes(k)));
         if (kb) aiAnswer = `${kb.title}: ${kb.summary}`;
         else if (matches.length > 0) aiAnswer = `Found ${matches.length} matching Library item(s) for "${q}". Tap any item below to open it directly.`;
-        else aiAnswer = `No local Library file matched "${q}" yet. Set GEMINI_API_KEY in Vercel Environment Variables and Redeploy to unlock live Google Gemini AI answers for every user.`;
+        else aiAnswer = state.lastAiError
+          ? `Live Gemini AI could not reply right now: ${state.lastAiError}`
+          : `No local Library file matched "${q}" yet. Set GEMINI_API_KEY in Vercel Environment Variables and Redeploy to unlock live Google Gemini AI answers for every user.`;
       }
 
       box.innerHTML = `

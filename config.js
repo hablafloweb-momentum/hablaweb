@@ -1,5 +1,5 @@
 // Returns ONLY public client configuration (never secret keys or GEMINI_API_KEY)
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
@@ -12,4 +12,4 @@ export default async function handler(req, res) {
     supabaseUrl: supabaseUrl || "",
     supabasePublishableKey: supabasePublishableKey || ""
   });
-}
+};
