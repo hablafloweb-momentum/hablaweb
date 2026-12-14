@@ -87,6 +87,11 @@
     .card-flipped { transform: rotateY(180deg); }
     @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .animate-in { animation: fadeSlideUp 0.22s ease-out both; }
+    @keyframes spinGear { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .gear-spin { display: inline-block; animation: spinGear 1.25s linear infinite; }
+    body.dark-mode .dc-box-a { background-color: rgba(15, 118, 110, 0.18) !important; border-color: rgba(45, 212, 191, 0.28) !important; }
+    body.dark-mode .dc-box-b { background-color: rgba(220, 38, 38, 0.16) !important; border-color: rgba(248, 113, 113, 0.28) !important; }
+    body.dark-mode .acc-row:hover { background-color: #334155 !important; }
 
     /* Dark Mode Theme */
     body.dark-mode, html.dark-mode { background-color: #0B1120 !important; color: #F8FAFC !important; }
@@ -567,7 +572,7 @@
           <button id="drawer-logout-btn" type="button" class="w-full px-3 py-3 rounded-xl text-left flex items-center gap-3 text-sm font-semibold text-indigoDeep hover:bg-parchment transition-colors">
             <i data-lucide="log-out" class="w-4 h-4 text-crimson"></i> Log out
           </button>
-          <div class="px-3 pt-2 text-[10px] font-semibold text-[#64748B]">HablaFlow v10 · Gemini AI + Drive + Supabase</div>
+          <div class="px-3 pt-2 text-[10px] font-semibold text-[#64748B]">HablaFlow v11 · Gemini AI + Drive + Supabase</div>
         </div>
       </div>
     </aside>
@@ -858,11 +863,52 @@
         <form class="ai-search-form flex items-center gap-2" data-scope="quiz">
           <div class="relative flex-1">
             <i data-lucide="sparkles" class="w-4 h-4 text-crimson absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input type="text" class="ai-search-input w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-ivory/70 text-sm focus:outline-none focus:border-crimson focus:bg-white" placeholder="Ask Groq AI any Spanish doubt before practicing..." />
+            <input type="text" class="ai-search-input w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-ivory/70 text-sm focus:outline-none focus:border-crimson focus:bg-white" placeholder="Ask AI any Spanish doubt before practicing..." />
           </div>
           <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold shrink-0">Ask AI</button>
         </form>
         <div id="ai-results-quiz" class="hidden rounded-2xl bg-ivory border border-[#E2E8F0] p-4 space-y-3 animate-in"></div>
+      </section>
+
+      <!-- DON'T CONFUSE THESE! TRAP CARD (LIBRARY + AI) -->
+      <section id="dont-confuse-card" class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4 sm:p-5 space-y-3.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-lg leading-none select-none">⚠️</span>
+            <h3 class="font-sans tracking-tight text-base sm:text-lg font-extrabold text-[#172554]">Don't Confuse These!</h3>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="dc-category-pill" class="px-2.5 py-0.5 rounded-full bg-[#CCFBF1] text-[#0F766E] text-[11px] font-bold">Gramática</span>
+            <span id="dc-seen-count" class="text-xs font-semibold text-[#64748B]">Seen #1</span>
+          </div>
+        </div>
+
+        <div class="space-y-0">
+          <div class="dc-box-a rounded-2xl bg-[#F0FDFA] border border-[#0F766E]/20 p-3.5 sm:p-4">
+            <div id="dc-title-a" class="font-sans font-bold text-sm sm:text-base text-[#0F766E]">Pretérito Indefinido</div>
+            <p id="dc-desc-a" class="text-xs sm:text-sm text-[#334155] mt-1 leading-relaxed">Completed, single past actions with a clear endpoint (Ayer comí paella en Madrid).</p>
+          </div>
+
+          <div class="flex justify-center -my-2.5 relative z-10">
+            <span class="px-3 py-0.5 rounded-full bg-gradient-to-r from-[#0F766E] to-[#DC2626] text-white text-[10px] font-extrabold tracking-wider shadow-sm">VS</span>
+          </div>
+
+          <div class="dc-box-b rounded-2xl bg-[#FEF2F2] border border-[#DC2626]/20 p-3.5 sm:p-4">
+            <div id="dc-title-b" class="font-sans font-bold text-sm sm:text-base text-[#B91C1C]">Pretérito Imperfecto</div>
+            <p id="dc-desc-b" class="text-xs sm:text-sm text-[#334155] mt-1 leading-relaxed">Ongoing past habits, age, weather &amp; background descriptions (De niño jugaba todos los días).</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1 flex-wrap">
+          <span id="dc-footnote" class="text-xs font-medium text-[#64748B]">Classic Spanish exam trap</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="dc-ai-btn" type="button" class="px-3 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F766E] text-xs font-bold inline-flex items-center gap-1" title="Generate a fresh trap from Library + AI">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Trap
+            </button>
+            <button id="dc-prev-btn" type="button" class="px-3 py-2 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] text-[#172554] text-xs font-bold">← Prev</button>
+            <button id="dc-next-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold">Next Trap →</button>
+          </div>
+        </div>
       </section>
 
       <!-- SUB-VIEW A: AI QUIZ STUDIO (PRACTICE ANYTHING, NEW SET EVERY TIME) -->
@@ -1040,6 +1086,158 @@
       </div>
     </div>
 
+    <!-- ======================================================= -->
+    <!-- CLEAN ACCOUNT VIEW (PROFILE + SETTINGS + PRIVACY + SUB) -->
+    <!-- ======================================================= -->
+    <div id="view-account" class="hidden space-y-5 animate-in max-w-xl mx-auto">
+      <div class="flex items-center justify-between gap-2">
+        <button id="acc-back-btn" type="button" class="w-10 h-10 rounded-full bg-white border border-[#E2E8F0] shadow-sm hover:bg-[#F8FAFC] text-[#172554] flex items-center justify-center">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+        <span id="acc-header-crumb" class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Your Account</span>
+        <div class="w-10"></div>
+      </div>
+
+      <!-- Main Account Overview -->
+      <div id="acc-main-panel" class="space-y-5">
+        <!-- Top Profile Logo & Username -->
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-6 flex flex-col items-center text-center space-y-2.5">
+          <div id="acc-profile-logo" class="w-20 h-20 rounded-full bg-[#172554] text-white flex items-center justify-center font-sans font-extrabold text-3xl shadow-md ring-4 ring-[#0F766E]/15">
+            U
+          </div>
+          <div>
+            <h2 id="acc-profile-username" class="font-sans tracking-tight text-xl font-bold text-[#172554]">@student</h2>
+            <p id="acc-profile-role-label" class="text-xs font-semibold text-[#64748B] mt-0.5">HablaFlow Account</p>
+          </div>
+        </div>
+
+        <!-- Clean Minimal List (Only Settings, Account & Privacy, Subscription) -->
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden divide-y divide-[#E2E8F0]">
+          <button id="acc-open-settings" type="button" class="acc-row w-full px-4 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#F8FAFC] transition-colors">
+            <span class="flex items-center gap-3.5">
+              <i data-lucide="settings" class="w-5 h-5 text-[#172554]"></i>
+              <span class="text-sm sm:text-base font-semibold text-[#0F172A]">Settings</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#64748B]"></i>
+          </button>
+
+          <button id="acc-open-privacy" type="button" class="acc-row w-full px-4 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#F8FAFC] transition-colors">
+            <span class="flex items-center gap-3.5">
+              <i data-lucide="shield-check" class="w-5 h-5 text-[#172554]"></i>
+              <span class="text-sm sm:text-base font-semibold text-[#0F172A]">Account and privacy</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#64748B]"></i>
+          </button>
+
+          <button id="acc-open-subscription" type="button" class="acc-row w-full px-4 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#F8FAFC] transition-colors">
+            <span class="flex items-center gap-3.5">
+              <i data-lucide="credit-card" class="w-5 h-5 text-[#172554]"></i>
+              <span class="text-sm sm:text-base font-semibold text-[#0F172A]">Subscription</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#64748B]"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-panel 1: Settings (Dark Mode + Install App Android/iOS) -->
+      <div id="acc-settings-panel" class="hidden space-y-4 animate-in">
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 space-y-4">
+          <h3 class="font-sans tracking-tight text-lg font-bold text-[#172554]">Settings</h3>
+
+          <!-- Dark Mode Toggle -->
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-[#172554]/10 text-[#172554] flex items-center justify-center">
+                <i data-lucide="moon" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-[#172554]">Dark Mode</div>
+                <div class="text-xs text-[#64748B]">Switch between light and dark theme</div>
+              </div>
+            </div>
+            <button id="acc-dark-mode-toggle" type="button" class="w-11 h-6 rounded-full bg-stone-300 relative transition-colors flex items-center px-0.5 shrink-0">
+              <span id="acc-dark-mode-knob" class="w-5 h-5 rounded-full bg-white shadow transform transition-transform"></span>
+            </button>
+          </div>
+
+          <!-- Install App (Android & iOS) -->
+          <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-3">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-[#CCFBF1] text-[#0F766E] flex items-center justify-center shrink-0">
+                <i data-lucide="smartphone" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-[#172554]">Install HablaFlow App</div>
+                <div class="text-xs text-[#64748B] mt-0.5">Install directly on Android or iPhone for full-screen app experience.</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="acc-install-app-btn" type="button" class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Install App (Android / iOS)
+              </button>
+              <a id="acc-apk-download-link" href="#" target="_blank" rel="noopener" class="hidden px-4 py-2 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="package" class="w-3.5 h-3.5"></i> Download Android APK
+              </a>
+            </div>
+            <p id="acc-install-guide" class="hidden text-xs text-[#475569] bg-white border border-[#E2E8F0] rounded-xl p-3 leading-relaxed"></p>
+
+            <!-- Admin-only optional APK URL config -->
+            <form id="acc-admin-apk-form" class="hidden pt-2 border-t border-[#E2E8F0] space-y-2">
+              <label for="acc-admin-apk-input" class="block text-[11px] font-bold text-[#0F766E]">Admin: Optional Direct APK File Link (Google Drive / GitHub Release)</label>
+              <div class="flex gap-2">
+                <input id="acc-admin-apk-input" type="url" placeholder="https://... (optional .apk download URL)" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs focus:outline-none focus:border-[#0F766E]" />
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-[#172554] text-white text-xs font-bold shrink-0">Save</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-panel 2: Account & Privacy (Edit Username Safely) -->
+      <div id="acc-privacy-panel" class="hidden space-y-4 animate-in">
+        <form id="acc-username-form" class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 space-y-4">
+          <div>
+            <h3 class="font-sans tracking-tight text-lg font-bold text-[#172554]">Account and privacy</h3>
+            <p class="text-xs text-[#64748B] mt-0.5">Update your username without losing your session or saved progress.</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="acc-username-input" class="block text-xs font-bold text-[#172554]">Username</label>
+            <div class="relative">
+              <span class="text-[#64748B] font-bold text-sm absolute left-3.5 top-1/2 -translate-y-1/2">@</span>
+              <input id="acc-username-input" type="text" required autocapitalize="none" spellcheck="false" placeholder="your_username" class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#0F766E] focus:bg-white" />
+            </div>
+            <p class="text-[11px] text-[#64748B]">Letters, numbers, underscores or dots (3–24 characters, no spaces).</p>
+          </div>
+
+          <p id="acc-username-msg" class="hidden text-xs font-semibold rounded-xl px-3 py-2"></p>
+
+          <button id="acc-username-save-btn" type="submit" class="px-4 py-2.5 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold">
+            Save Username
+          </button>
+        </form>
+      </div>
+
+      <!-- Sub-panel 3: Subscription (Empty by default; Admin-only editable) -->
+      <div id="acc-subscription-panel" class="hidden space-y-4 animate-in">
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 space-y-4">
+          <h3 class="font-sans tracking-tight text-lg font-bold text-[#172554]">Subscription</h3>
+          <div id="acc-sub-display" class="min-h-[120px] rounded-xl bg-[#F8FAFC] border border-dashed border-[#CBD5E1] p-5 flex items-center justify-center text-center text-xs text-[#64748B]"></div>
+
+          <form id="acc-sub-admin-form" class="hidden pt-3 border-t border-[#E2E8F0] space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Admin Only — Edit Subscription Section</div>
+            <input id="acc-sub-title-input" type="text" placeholder="Optional heading (leave blank to keep empty)" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs focus:outline-none focus:border-[#0F766E] focus:bg-white" />
+            <textarea id="acc-sub-body-input" rows="4" placeholder="Enter subscription details, plans, or leave empty..." class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs focus:outline-none focus:border-[#0F766E] focus:bg-white"></textarea>
+            <div class="flex items-center justify-end gap-2">
+              <button id="acc-sub-clear-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#F1F5F9] text-[#475569] text-xs font-bold">Clear</button>
+              <button id="acc-sub-save-btn" type="submit" class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold">Save Subscription</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <!-- Mobile Bottom Quick Bar: Home | Library | Quiz | Account -->
@@ -1064,7 +1262,7 @@
     }
 
     const DEFAULT_CLOUD_DB_URL = "https://hablafloweb-9780-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const ADMIN_PASSWORD = "132354";
+    const ADMIN_PASSWORD = "ha9780fl2354web";
     const IDB_NAME = "HablaFlowDeviceDB_v6";
     const IDB_STORE = "app_state";
     const STORAGE_KEY = "hablaflow_v6_state";
@@ -1181,8 +1379,29 @@
       fcDeck: "all",
       fcIndex: 0,
       fcFlipped: false,
-      aiFlashcards: []
+      aiFlashcards: [],
+
+      accountSub: "main",
+      subscriptionTitle: "",
+      subscriptionBody: "",
+      apkDownloadUrl: "",
+      dcIndex: 0,
+      dcSeen: 1,
+      dcTraps: []
     };
+
+    const DEFAULT_CONFUSE_TRAPS = [
+      { category: "Tiempos", aTitle: "Pretérito Indefinido", aDesc: "Completed, single past actions with a clear endpoint (Ayer comí paella en Madrid).", bTitle: "Pretérito Imperfecto", bDesc: "Ongoing past habits, age, weather & background descriptions (De niño jugaba todos los días).", note: "Classic Spanish past-tense trap" },
+      { category: "Gramática", aTitle: "Por", aDesc: "Cause/reason, duration, exchange, or movement through (Gracias por todo; caminé por el parque).", bTitle: "Para", bDesc: "Purpose/goal, recipient, deadline, or destination (Estudio para aprender; es para ti; para mañana).", note: "Most tested B1 preposition pair" },
+      { category: "Gramática", aTitle: "Ser", aDesc: "Identity, origin, profession, time, and permanent traits (Soy estudiante; son las tres).", bTitle: "Estar", bDesc: "Location, temporary states/feelings, and ongoing actions (Estoy en Madrid; estoy estudiando).", note: "Watch adjectives that change meaning (ser listo vs estar listo)" },
+      { category: "Gramática", aTitle: "Tan", aDesc: "Used before adjectives or adverbs meaning 'so / as' (Es tan inteligente; habla tan rápido).", bTitle: "Tanto / Tanta / Tantos", bDesc: "Used before nouns (agrees in gender/number) or after verbs (Tengo tanto trabajo; estudia tanto).", note: "High-frequency comparison trap" },
+      { category: "Verbos", aTitle: "Saber", aDesc: "Facts, information, or learned skills (+ infinitive) (Sé la respuesta; sé nadar).", bTitle: "Conocer", bDesc: "Familiarity with people, places, or things (Conozco a María; conozco Barcelona).", note: "Classic look-alike verb pair" },
+      { category: "Conectores", aTitle: "Pero", aDesc: "Adds a contrast without negating the first idea (Es caro, pero es muy bueno).", bTitle: "Sino", bDesc: "Replaces a negated first idea with 'but rather' (No es español, sino argentino).", note: "Key B1/B2 connector contrast" },
+      { category: "Gramática", aTitle: "Muy", aDesc: "Modifies adjectives or adverbs; never changes form (Es muy fácil; corre muy rápido).", bTitle: "Mucho / Mucha / Muchos", bDesc: "Modifies nouns (agrees in gender/number) or verbs (Hace mucho calor; trabaja mucho).", note: "Common A2–B1 accuracy trap" },
+      { category: "Verbos", aTitle: "Pedir", aDesc: "To ask FOR something, request, or order (Pido un café; te pido ayuda).", bTitle: "Preguntar", bDesc: "To ask a QUESTION for information (Pregunto la hora; te pregunto dónde vives).", note: "False-friend verb trap for English speakers" },
+      { category: "Tiempos", aTitle: "Pretérito Perfecto", aDesc: "Past action connected to an unfinished time frame (Hoy he estudiado; esta semana hemos salido).", bTitle: "Pretérito Indefinido", bDesc: "Finished past time frame (Ayer estudié; la semana pasada salimos).", note: "Spain Spanish marker distinction" },
+      { category: "Gramática", aTitle: "Bien", aDesc: "Adverb modifying verbs or adjectives ('well') (Hablas bien español; está bien).", bTitle: "Bueno / Buena", bDesc: "Adjective modifying nouns ('good') (Es un buen libro; es una buena idea).", note: "Adverb vs adjective contrast" }
+    ];
 
     const downloadedPdfIds = (() => {
       try { return new Set(JSON.parse(localStorage.getItem("hablaflow_downloaded_pdfs") || "[]")); }
@@ -1265,12 +1484,17 @@
     function applyDarkMode(enabled) {
       document.body.classList.toggle("dark-mode", Boolean(enabled));
       document.documentElement.classList.toggle("dark-mode", Boolean(enabled));
-      const toggle = document.getElementById("dark-mode-toggle");
-      const knob = document.getElementById("dark-mode-knob");
-      if (toggle && knob) {
-        toggle.className = `w-11 h-6 rounded-full relative transition-colors flex items-center px-0.5 ${enabled ? "bg-crimson" : "bg-stone-300"}`;
-        knob.style.transform = enabled ? "translateX(20px)" : "translateX(0px)";
-      }
+      [
+        ["dark-mode-toggle", "dark-mode-knob"],
+        ["acc-dark-mode-toggle", "acc-dark-mode-knob"]
+      ].forEach(([tId, kId]) => {
+        const toggle = document.getElementById(tId);
+        const knob = document.getElementById(kId);
+        if (toggle && knob) {
+          toggle.className = `w-11 h-6 rounded-full relative transition-colors flex items-center px-0.5 shrink-0 ${enabled ? "bg-crimson" : "bg-stone-300"}`;
+          knob.style.transform = enabled ? "translateX(20px)" : "translateX(0px)";
+        }
+      });
       try { localStorage.setItem("hablaflow_dark_mode", enabled ? "1" : "0"); } catch (e) {}
     }
 
@@ -1278,14 +1502,41 @@
       if (!userObj || !userObj.name) return;
       const key = getUserUniqueKey(userObj);
       const rawUser = String(userObj.username || userObj.name || "").trim().replace(/^@+/, "").toLowerCase();
-      const now = new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
-      const entry = { key, username: rawUser, name: userObj.name.trim(), role: userObj.role, device: detectDeviceLabel(), lastSeen: now, ts: Date.now() };
+      const nowMs = Date.now();
+      const nowStr = new Date(nowMs).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+      const entry = {
+        key, username: rawUser, name: userObj.name.trim(), role: userObj.role,
+        device: detectDeviceLabel(), lastSeen: nowStr, ts: nowMs,
+        lastSeenTs: nowMs, lastSeenActive: nowStr
+      };
       const idx = state.usersLog.findIndex(u => u.key === key);
       if (idx >= 0) state.usersLog[idx] = entry;
       else state.usersLog.unshift(entry);
       state.usersLog.sort((a, b) => (b.ts || 0) - (a.ts || 0));
       saveState();
       pushUserPresence(entry);
+    }
+
+    async function sendPresenceHeartbeat() {
+      if (!state.user || !state.cloudDbUrl) return;
+      if (document.visibilityState === "hidden") return;
+      const key = getUserUniqueKey(state.user);
+      const fbKey = safeFbKey(key);
+      const nowMs = Date.now();
+      const nowStr = new Date(nowMs).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+      const existing = state.usersLog.find(u => u.key === key);
+      if (existing) {
+        existing.lastSeenTs = nowMs;
+        existing.lastSeenActive = nowStr;
+      }
+      const base = state.cloudDbUrl.replace(/\/+$/, "");
+      try {
+        await fetch(`${base}/hablaflow_v7/users/${fbKey}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ lastSeenTs: nowMs, lastSeenActive: nowStr })
+        });
+      } catch (e) {}
     }
 
     async function blockUserAccount(userKey) {
@@ -1396,7 +1647,10 @@
         usersLog: state.usersLog,
         cloudDbUrl: state.cloudDbUrl,
         cloudLastVersion: state.cloudLastVersion,
-        aiApiKey: state.aiApiKey
+        aiApiKey: state.aiApiKey,
+        subscriptionTitle: state.subscriptionTitle || "",
+        subscriptionBody: state.subscriptionBody || "",
+        apkDownloadUrl: state.apkDownloadUrl || ""
       };
     }
 
@@ -1596,6 +1850,9 @@
       state.cloudDbUrl = DEFAULT_CLOUD_DB_URL;
       if (typeof saved.cloudLastVersion === "number") state.cloudLastVersion = saved.cloudLastVersion;
       if (typeof saved.aiApiKey === "string") state.aiApiKey = saved.aiApiKey;
+      if (typeof saved.subscriptionTitle === "string") state.subscriptionTitle = saved.subscriptionTitle;
+      if (typeof saved.subscriptionBody === "string") state.subscriptionBody = saved.subscriptionBody;
+      if (typeof saved.apkDownloadUrl === "string") state.apkDownloadUrl = saved.apkDownloadUrl;
     }
 
     async function loadState() {
@@ -1892,11 +2149,14 @@
     async function callGroqAI(promptText, taskType = "assistant", level = "") {
       state.lastAiError = "";
       if (!window.location.protocol.startsWith("http")) return null;
+      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 22000) : null;
       try {
         const res = await fetch("/api/ai", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt: promptText, task: taskType, level })
+          body: JSON.stringify({ prompt: promptText, task: taskType, level }),
+          signal: ctrl ? ctrl.signal : undefined
         });
         const data = await res.json().catch(() => null);
         if (res.ok && data && data.text) {
@@ -1906,7 +2166,11 @@
         }
         state.lastAiError = (data && data.error) ? String(data.error) : `AI endpoint returned HTTP ${res.status}`;
       } catch (e) {
-        state.lastAiError = "Could not reach /api/ai endpoint.";
+        state.lastAiError = (e && e.name === "AbortError")
+          ? "AI request timed out. Please try again."
+          : "Could not reach /api/ai endpoint.";
+      } finally {
+        if (timer) clearTimeout(timer);
       }
       return null;
     }
@@ -1965,44 +2229,29 @@
         });
       });
 
-      return { matches: matches.slice(0, 8), textContext: textContext.slice(0, 6000) };
+      return { matches: matches.slice(0, 6), textContext: textContext.slice(0, 2200) };
     }
 
-    function detectAiTaskType(q) {
-      const ql = (q || "").toLowerCase();
-      if (/\b(translat|meaning of|what does|how do you say|en español|in spanish|traduce)\b/.test(ql)) return "translation";
-      if (/\b(vocab|word|words|phrase|flashcard)\b/.test(ql)) return "vocab";
-      if (/\b(correct|mistake|check my|essay|writing|rewrite|fix)\b/.test(ql)) return "correction";
-      return "grammar";
+    const AI_SEARCH_CACHE_KEY = "hablaflow_ai_search_cache_v1";
+
+    function loadAiSearchCache() {
+      try { return JSON.parse(localStorage.getItem(AI_SEARCH_CACHE_KEY) || "{}"); }
+      catch (e) { return {}; }
     }
 
-    async function runAiSearch(scope, rawQuery) {
-      const q = (rawQuery || "").trim();
+    function saveAiSearchCacheEntry(scope, entry) {
+      try {
+        const cache = loadAiSearchCache();
+        if (!entry) delete cache[scope];
+        else cache[scope] = entry;
+        localStorage.setItem(AI_SEARCH_CACHE_KEY, JSON.stringify(cache));
+      } catch (e) {}
+    }
+
+    function renderAiSearchBox(scope, q, aiAnswer, sourceLabel, matches = []) {
       const box = document.getElementById(`ai-results-${scope}`);
       if (!box) return;
-      if (!q) { box.classList.add("hidden"); return; }
-
       box.classList.remove("hidden");
-      box.innerHTML = `<div class="flex items-center gap-2 text-xs font-semibold text-[#172554]"><i data-lucide="loader-2" class="w-4 h-4 animate-spin text-[#0F766E]"></i> Asking Google Gemini AI &amp; scanning Library notes...</div>`;
-      if (window.lucide) lucide.createIcons();
-
-      const { matches, textContext } = collectUploadedContext(q);
-      const taskType = detectAiTaskType(q);
-      const prompt = `Student question: "${q}"\n${textContext ? `\nRelevant HablaFlow Library materials & learning notes:\n${textContext}\n` : ""}\nAnswer clearly and helpfully for a Spanish learner (include examples, English translations where useful, and Spain vs Latin America notes if relevant).`;
-
-      let aiAnswer = await callGroqAI(prompt, taskType);
-      let sourceLabel = aiAnswer ? `Google Gemini (${state.lastAiModel || "gemini-3.8-flash"})` : "Smart Built-in Tutor";
-
-      if (!aiAnswer) {
-        const ql = q.toLowerCase();
-        const kb = AI_SPANISH_KB.find(x => x.keys.some(k => ql.includes(k)));
-        if (kb) aiAnswer = `${kb.title}: ${kb.summary}`;
-        else if (matches.length > 0) aiAnswer = `Found ${matches.length} matching Library item(s) for "${q}". Tap any item below to open it directly.`;
-        else aiAnswer = state.lastAiError
-          ? `Live Gemini AI could not reply right now: ${state.lastAiError}`
-          : `No local Library file matched "${q}" yet. Set GEMINI_API_KEY in Vercel Environment Variables and Redeploy to unlock live Google Gemini AI answers for every user.`;
-      }
-
       box.innerHTML = `
         <div class="flex items-start justify-between gap-2">
           <span class="px-2.5 py-0.5 rounded-md bg-[#172554] text-white text-[10px] font-bold uppercase">${esc(sourceLabel)}</span>
@@ -2024,12 +2273,75 @@
           </div>
         ` : ""}
       `;
-      box.querySelector(".ai-close-res").addEventListener("click", () => box.classList.add("hidden"));
+      box.querySelector(".ai-close-res").addEventListener("click", () => {
+        box.classList.add("hidden");
+        saveAiSearchCacheEntry(scope, null);
+      });
       box.querySelectorAll(".ai-match-btn").forEach(btn => btn.addEventListener("click", () => {
         const m = matches[Number(btn.dataset.matchIdx)];
         if (m && m.action) m.action();
       }));
       if (window.lucide) lucide.createIcons();
+    }
+
+    function restoreSavedAiSearches() {
+      const cache = loadAiSearchCache();
+      document.querySelectorAll(".ai-search-form").forEach(form => {
+        const scope = form.dataset.scope;
+        const entry = cache[scope];
+        const inp = form.querySelector(".ai-search-input");
+        if (entry && inp) {
+          if (entry.query) inp.value = entry.query;
+          if (entry.aiAnswer) {
+            const { matches } = collectUploadedContext(entry.query || "");
+            renderAiSearchBox(scope, entry.query, entry.aiAnswer, entry.sourceLabel || "HablaFlow AI", matches);
+          }
+        }
+      });
+    }
+
+    function detectAiTaskType(q) {
+      const ql = (q || "").toLowerCase();
+      if (/\b(correct|mistake|check my|essay|writing|rewrite|fix|paragraph)\b/.test(ql)) return "correction";
+      if (/\b(translat|meaning of|what does|how do you say|en español|in spanish|traduce)\b/.test(ql)) return "translation";
+      if (/\b(vocab|word|words|phrase|flashcard)\b/.test(ql)) return "vocab";
+      if (ql.split(/\s+/).length <= 7) return "lite";
+      return "grammar";
+    }
+
+    async function runAiSearch(scope, rawQuery) {
+      const q = (rawQuery || "").trim();
+      const box = document.getElementById(`ai-results-${scope}`);
+      if (!box) return;
+      if (!q) {
+        box.classList.add("hidden");
+        saveAiSearchCacheEntry(scope, null);
+        return;
+      }
+
+      saveAiSearchCacheEntry(scope, { query: q, aiAnswer: "", sourceLabel: "" });
+      box.classList.remove("hidden");
+      box.innerHTML = `<div class="flex items-center justify-center py-3"><span class="gear-spin text-2xl leading-none select-none" aria-label="Loading">⚙️</span></div>`;
+
+      const { matches, textContext } = collectUploadedContext(q);
+      const taskType = detectAiTaskType(q);
+      const prompt = `Spanish learner question: "${q}"${textContext ? `\nLibrary notes:\n${textContext}` : ""}\nReply concisely with clear explanation, 2–3 Spanish examples with English translations, and Spain vs Latin America note only if relevant.`;
+
+      let aiAnswer = await callGroqAI(prompt, taskType);
+      let sourceLabel = aiAnswer ? "HablaFlow AI" : "Smart Built-in Tutor";
+
+      if (!aiAnswer) {
+        const ql = q.toLowerCase();
+        const kb = AI_SPANISH_KB.find(x => x.keys.some(k => ql.includes(k)));
+        if (kb) aiAnswer = `${kb.title}: ${kb.summary}`;
+        else if (matches.length > 0) aiAnswer = `Found ${matches.length} matching Library item(s) for "${q}". Tap any item below to open it directly.`;
+        else aiAnswer = state.lastAiError
+          ? `Live AI could not reply right now: ${state.lastAiError}`
+          : `No local Library file matched "${q}" yet.`;
+      }
+
+      saveAiSearchCacheEntry(scope, { query: q, aiAnswer, sourceLabel });
+      renderAiSearchBox(scope, q, aiAnswer, sourceLabel, matches);
     }
 
     // =========================================================================
@@ -2207,14 +2519,128 @@
       }
     }
 
+    let presenceTimer = null;
     function startPolling() {
       if (state.pollTimer) clearInterval(state.pollTimer);
       state.pollTimer = setInterval(() => pullCloud(true), 12000);
+      if (presenceTimer) clearInterval(presenceTimer);
+      presenceTimer = setInterval(() => sendPresenceHeartbeat(), 30000);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          sendPresenceHeartbeat();
+          pullCloud(true);
+        }
+      });
     }
 
     // =========================================================================
-    // 5. NAVIGATION & HEADER COUNTS
+    // 5. NAVIGATION, REFRESH PERSISTENCE & PHONE BACK BUTTON SUPPORT
     // =========================================================================
+    const NAV_STATE_KEY = "hablaflow_nav_state_v1";
+    let _handlingPopState = false;
+
+    function getNavSnapshot() {
+      return {
+        view: state.view,
+        activeFolder: state.activeFolder,
+        folderSubTab: state.folderSubTab,
+        activeAulaBookId: state.activeAulaBookId,
+        openAulaUnitId: state.openAulaUnitId,
+        openTenseId: state.openTenseId,
+        quizSubTab: state.quizSubTab,
+        accountSub: state.accountSub
+      };
+    }
+
+    function saveNavState(pushHist = false) {
+      const snap = getNavSnapshot();
+      try { localStorage.setItem(NAV_STATE_KEY, JSON.stringify(snap)); } catch (e) {}
+      if (pushHist && !_handlingPopState && window.history && typeof window.history.pushState === "function") {
+        try { window.history.pushState({ hfNav: snap }, ""); } catch (e) {}
+      }
+    }
+
+    function restoreNavState() {
+      try {
+        const raw = localStorage.getItem(NAV_STATE_KEY);
+        if (!raw) return;
+        const snap = JSON.parse(raw);
+        if (!snap || typeof snap !== "object") return;
+        const allowedViews = new Set(["home", "library", "gramatica", "folder", "quiz", "account", "users", "sync"]);
+        if (allowedViews.has(snap.view)) state.view = snap.view;
+        if (typeof snap.activeFolder === "string") state.activeFolder = snap.activeFolder;
+        if (snap.folderSubTab === "quiz" || snap.folderSubTab === "materials") state.folderSubTab = snap.folderSubTab;
+        if (snap.activeAulaBookId !== undefined) state.activeAulaBookId = snap.activeAulaBookId;
+        if (snap.openAulaUnitId !== undefined) state.openAulaUnitId = snap.openAulaUnitId;
+        if (snap.openTenseId !== undefined) state.openTenseId = snap.openTenseId;
+        if (snap.quizSubTab === "fc" || snap.quizSubTab === "quiz") state.quizSubTab = snap.quizSubTab;
+        if (["main", "settings", "privacy", "subscription"].includes(snap.accountSub)) state.accountSub = snap.accountSub;
+      } catch (e) {}
+    }
+
+    function closeAnyOpenOverlay() {
+      const overlayIds = [
+        "pdf-reader-modal", "book-editor-modal", "chapter-editor-modal",
+        "resource-editor-modal", "ai-chapter-quiz-modal", "menu-drawer-backdrop"
+      ];
+      for (const id of overlayIds) {
+        const el = document.getElementById(id);
+        if (el && !el.classList.contains("hidden")) {
+          if (id === "pdf-reader-modal") closePdfReader();
+          else el.classList.add("hidden");
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function stepBackOneLevel() {
+      if (closeAnyOpenOverlay()) return true;
+      if (state.view === "account") {
+        if (state.accountSub !== "main") { state.accountSub = "main"; renderAll(); return true; }
+        state.view = "home"; renderAll(); return true;
+      }
+      if (state.view === "folder") {
+        if (state.activeFolder === "aula" && state.activeAulaBookId) {
+          if (state.openAulaUnitId) { state.openAulaUnitId = null; renderFolderView(); return true; }
+          state.activeAulaBookId = null; renderFolderView(); return true;
+        }
+        const parent = state.activeFolder === "aula" ? "library" : (state.activeFolder === "tiempos" ? "gramatica" : (FOLDER_META[state.activeFolder]?.parent || "library"));
+        state.view = parent; renderAll(); return true;
+      }
+      if (state.view === "gramatica") { state.view = "library"; renderAll(); return true; }
+      if (state.view !== "home") { state.view = "home"; renderAll(); return true; }
+      return false;
+    }
+
+    window.addEventListener("popstate", e => {
+      _handlingPopState = true;
+      try {
+        if (closeAnyOpenOverlay()) {
+          try { window.history.pushState({ hfNav: getNavSnapshot() }, ""); } catch (err) {}
+          return;
+        }
+        const snap = e.state && e.state.hfNav;
+        if (snap && typeof snap === "object") {
+          state.view = snap.view || "home";
+          state.activeFolder = snap.activeFolder || "aula";
+          state.folderSubTab = snap.folderSubTab || "materials";
+          state.activeAulaBookId = snap.activeAulaBookId ?? null;
+          state.openAulaUnitId = snap.openAulaUnitId ?? null;
+          state.openTenseId = snap.openTenseId ?? null;
+          state.quizSubTab = snap.quizSubTab || "quiz";
+          state.accountSub = snap.accountSub || "main";
+          renderAll();
+          saveNavState(false);
+        } else if (stepBackOneLevel()) {
+          saveNavState(false);
+          try { window.history.pushState({ hfNav: getNavSnapshot() }, ""); } catch (err) {}
+        }
+      } finally {
+        _handlingPopState = false;
+      }
+    });
+
     function navigate(target, opts = {}) {
       document.getElementById("menu-drawer-backdrop").classList.add("hidden");
       if (target.startsWith("folder:")) {
@@ -2227,7 +2653,11 @@
         }
       } else {
         state.view = target;
+        if (target === "account" && !opts.keepAccountSub) {
+          state.accountSub = "main";
+        }
       }
+      saveNavState(true);
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -2281,19 +2711,22 @@
       document.getElementById("cs-status-msg").textContent = state.cloudDbUrl ? `Connected: ${state.cloudDbUrl}` : "Not connected yet — saving locally on this device.";
 
       document.querySelectorAll(".mob-btn").forEach(b => {
-        const active = b.dataset.mob === state.view || (b.dataset.mob === "library" && (state.view === "folder" || state.view === "gramatica")) || (b.dataset.mob === "account" && (state.view === "users" || state.view === "sync"));
+        const active = b.dataset.mob === state.view || (b.dataset.mob === "library" && (state.view === "folder" || state.view === "gramatica")) || (b.dataset.mob === "account" && (state.view === "account" || state.view === "users" || state.view === "sync"));
         b.className = `mob-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-bold ${active ? "text-crimson" : "text-[#64748B]"}`;
       });
     }
 
     function renderAll() {
-      ["home", "library", "gramatica", "folder", "quiz", "users", "sync"].forEach(v => {
-        document.getElementById(`view-${v}`).classList.toggle("hidden", state.view !== v);
+      ["home", "library", "gramatica", "folder", "quiz", "account", "users", "sync"].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle("hidden", state.view !== v);
       });
       updateHeaderAndCounts();
       if (state.view === "folder") renderFolderView();
       if (state.view === "quiz") renderQuizView();
+      if (state.view === "account") renderAccountView();
       if (state.view === "users") renderUsersView();
+      saveNavState(false);
       if (window.lucide) lucide.createIcons();
     }
 
@@ -2887,6 +3320,7 @@
           if (e.target.closest(".au-edit-book, .au-del-book, .au-move-book")) return;
           state.activeAulaBookId = card.dataset.book;
           state.openAulaUnitId = null;
+          saveNavState(true);
           renderFolderView();
           window.scrollTo({ top: 0, behavior: "smooth" });
           pullCloud(true);
@@ -2978,6 +3412,7 @@
       if (backBtn) backBtn.onclick = () => {
         state.activeAulaBookId = null;
         state.openAulaUnitId = null;
+        saveNavState(true);
         renderFolderView();
         window.scrollTo({ top: 0, behavior: "smooth" });
       };
@@ -3210,6 +3645,7 @@
         if (e.target.closest(".au-del-unit, .au-edit-unit, .au-move-unit")) return;
         const uid = el.dataset.unit;
         state.openAulaUnitId = state.openAulaUnitId === uid ? null : uid;
+        saveNavState(false);
         renderAulaFolder();
       }));
 
@@ -3850,11 +4286,144 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
     // =========================================================================
     // 10. FLASHCARDS + QUIZ VIEW + ADMIN USERS VIEW
     // =========================================================================
+    let deferredInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function getDontConfusePool() {
+      return [...state.dcTraps, ...DEFAULT_CONFUSE_TRAPS];
+    }
+
+    function renderDontConfuseCard() {
+      const pool = getDontConfusePool();
+      if (!pool.length) return;
+      const idx = ((state.dcIndex % pool.length) + pool.length) % pool.length;
+      const item = pool[idx];
+      const catEl = document.getElementById("dc-category-pill");
+      if (!catEl) return;
+      catEl.textContent = item.category || "Gramática";
+      document.getElementById("dc-seen-count").textContent = `Seen #${state.dcSeen}`;
+      document.getElementById("dc-title-a").textContent = item.aTitle || "";
+      document.getElementById("dc-desc-a").textContent = item.aDesc || "";
+      document.getElementById("dc-title-b").textContent = item.bTitle || "";
+      document.getElementById("dc-desc-b").textContent = item.bDesc || "";
+      document.getElementById("dc-footnote").textContent = item.note || "Classic Spanish exam trap";
+    }
+
+    async function generateAiConfuseTrap() {
+      const btn = document.getElementById("dc-ai-btn");
+      if (!btn) return;
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="gear-spin inline-block">⚙️</span>`;
+      const { textContext } = collectUploadedContext("");
+      const existingPairs = getDontConfusePool().slice(0, 12).map(t => `${t.aTitle} vs ${t.bTitle}`).join(", ");
+      const prompt = `Create ONE fresh "Don't Confuse These!" Spanish learning contrast trap (not in: ${existingPairs}).${textContext ? `\nUse HablaFlow Library material if relevant:\n${textContext.slice(0, 1200)}` : ""}\nReturn ONLY valid JSON: {"category":"Gramática|Tiempos|Verbos|Vocabulario|Conectores","aTitle":"...","aDesc":"1 short sentence + Spanish example","bTitle":"...","bDesc":"1 short sentence + Spanish example","note":"short 4-word trap label"}`;
+      const raw = await callGroqAI(prompt, "lite");
+      btn.disabled = false;
+      btn.innerHTML = origHtml;
+      if (window.lucide) lucide.createIcons();
+      if (raw) {
+        try {
+          const s = raw.indexOf("{"), e = raw.lastIndexOf("}");
+          if (s >= 0 && e > s) {
+            const parsed = JSON.parse(raw.slice(s, e + 1));
+            if (parsed && parsed.aTitle && parsed.bTitle) {
+              state.dcTraps.unshift({
+                category: parsed.category || "Library AI",
+                aTitle: String(parsed.aTitle),
+                aDesc: String(parsed.aDesc || ""),
+                bTitle: String(parsed.bTitle),
+                bDesc: String(parsed.bDesc || ""),
+                note: String(parsed.note || "AI Library trap")
+              });
+              state.dcIndex = 0;
+              state.dcSeen += 1;
+              renderDontConfuseCard();
+              return;
+            }
+          }
+        } catch (err) {}
+      }
+      state.dcIndex += 1;
+      state.dcSeen += 1;
+      renderDontConfuseCard();
+    }
+
+    function renderAccountView() {
+      const name = state.user ? state.user.name : "@student";
+      const rawUser = state.user ? String(state.user.username || state.user.name || "").replace(/^@+/, "") : "student";
+      const initial = (rawUser.charAt(0) || "U").toUpperCase();
+      document.getElementById("acc-profile-logo").textContent = initial;
+      document.getElementById("acc-profile-username").textContent = isAdmin() ? "Admin" : (name.startsWith("@") ? name : `@${rawUser}`);
+      document.getElementById("acc-profile-role-label").textContent = isAdmin() ? "Administrator" : "Student Account";
+
+      const sub = state.accountSub || "main";
+      document.getElementById("acc-main-panel").classList.toggle("hidden", sub !== "main");
+      document.getElementById("acc-settings-panel").classList.toggle("hidden", sub !== "settings");
+      document.getElementById("acc-privacy-panel").classList.toggle("hidden", sub !== "privacy");
+      document.getElementById("acc-subscription-panel").classList.toggle("hidden", sub !== "subscription");
+
+      const crumbMap = { main: "Your Account", settings: "Settings", privacy: "Account & Privacy", subscription: "Subscription" };
+      document.getElementById("acc-header-crumb").textContent = crumbMap[sub] || "Your Account";
+
+      // Sync dark mode toggle visual
+      applyDarkMode(document.body.classList.contains("dark-mode"));
+
+      // Settings: Optional Admin APK link
+      const apkLink = document.getElementById("acc-apk-download-link");
+      if (state.apkDownloadUrl && /^https?:\/\//i.test(state.apkDownloadUrl)) {
+        apkLink.href = state.apkDownloadUrl;
+        apkLink.classList.remove("hidden");
+      } else {
+        apkLink.classList.add("hidden");
+      }
+      const adminApkForm = document.getElementById("acc-admin-apk-form");
+      adminApkForm.classList.toggle("hidden", !isAdmin());
+      if (isAdmin()) {
+        document.getElementById("acc-admin-apk-input").value = state.apkDownloadUrl || "";
+      }
+
+      // Account & Privacy: populate current username
+      const uInp = document.getElementById("acc-username-input");
+      if (uInp) {
+        uInp.value = rawUser;
+        uInp.disabled = isAdmin();
+      }
+      const uBtn = document.getElementById("acc-username-save-btn");
+      if (uBtn) uBtn.classList.toggle("hidden", isAdmin());
+      document.getElementById("acc-username-msg").classList.add("hidden");
+
+      // Subscription: empty by default for students, editable only by Admin
+      const subDisp = document.getElementById("acc-sub-display");
+      const hasSub = Boolean((state.subscriptionTitle || "").trim() || (state.subscriptionBody || "").trim());
+      if (hasSub) {
+        subDisp.className = "rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 space-y-2 text-left";
+        subDisp.innerHTML = `
+          ${state.subscriptionTitle ? `<div class="font-bold text-sm text-[#172554]">${esc(state.subscriptionTitle)}</div>` : ""}
+          ${state.subscriptionBody ? `<div class="text-xs sm:text-sm text-[#334155] whitespace-pre-line leading-relaxed">${esc(state.subscriptionBody)}</div>` : ""}
+        `;
+      } else {
+        subDisp.className = "min-h-[120px] rounded-xl bg-[#F8FAFC] border border-dashed border-[#CBD5E1] p-5 flex items-center justify-center text-center text-xs text-[#64748B]";
+        subDisp.innerHTML = "";
+      }
+      const subAdminForm = document.getElementById("acc-sub-admin-form");
+      subAdminForm.classList.toggle("hidden", !isAdmin());
+      if (isAdmin()) {
+        document.getElementById("acc-sub-title-input").value = state.subscriptionTitle || "";
+        document.getElementById("acc-sub-body-input").value = state.subscriptionBody || "";
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
     function renderQuizView() {
       document.getElementById("quiz-subtab-quiz").className = `px-3.5 py-1.5 rounded-lg text-xs font-bold ${state.quizSubTab === "quiz" ? "bg-white text-crimson shadow-sm" : "text-[#475569]"}`;
       document.getElementById("quiz-subtab-fc").className = `px-3.5 py-1.5 rounded-lg text-xs font-bold ${state.quizSubTab === "fc" ? "bg-white text-crimson shadow-sm" : "text-[#475569]"}`;
       document.getElementById("quiz-studio-panel").classList.toggle("hidden", state.quizSubTab !== "quiz");
       document.getElementById("quiz-flashcards-panel").classList.toggle("hidden", state.quizSubTab !== "fc");
+      renderDontConfuseCard();
       if (state.quizSubTab === "quiz") renderQuizStage();
       else renderFlashcardsStage();
     }
@@ -3931,10 +4500,14 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
         box.innerHTML = `<p class="text-sm text-[#64748B]">No users have logged in yet.</p>`;
         return;
       }
+      const nowMs = Date.now();
       box.innerHTML = state.usersLog.map(u => {
         const fbKey = safeFbKey(u.key);
         const isBlocked = Boolean(state.blockedUsers && state.blockedUsers[fbKey] && state.blockedUsers[fbKey].blocked);
         const initial = String(u.name || "U").replace(/^@/, "").charAt(0).toUpperCase() || "U";
+        const lastActiveMs = u.lastSeenTs || u.ts || 0;
+        const isOnlineNow = (nowMs - lastActiveMs) <= 90000;
+        const lastSeenLabel = u.lastSeenActive || u.lastSeen || "";
         return `
         <div class="p-3.5 rounded-xl bg-white border ${isBlocked ? "border-[#DC2626]/40 bg-[#FEF2F2]/40" : "border-[#E2E8F0]"} flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
@@ -3948,10 +4521,12 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
                   ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-[#FEF3C7] text-[#B45309]">Admin</span>`
                   : (isBlocked
                       ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-[#FEE2E2] text-[#DC2626]">Blocked</span>`
-                      : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-[#DCFCE7] text-[#15803D]">Active</span>`)
+                      : (isOnlineNow
+                          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-[#DCFCE7] text-[#15803D]">Active</span>`
+                          : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-[#F1F5F9] text-[#64748B]">Last Seen</span>`))
                 }
               </div>
-              <div class="text-[11px] text-[#64748B] mt-0.5">${esc(u.device || "Browser")} · Login: ${esc(u.lastSeen || "")}</div>
+              <div class="text-[11px] text-[#64748B] mt-0.5">${esc(u.device || "Browser")} · ${isOnlineNow || u.role === "admin" ? `Login: ${esc(u.lastSeen || "")}` : `Last seen: ${esc(lastSeenLabel)}`}</div>
             </div>
           </div>
           ${u.role !== "admin" ? `
@@ -4186,23 +4761,134 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
       document.querySelectorAll(".drawer-nav-btn").forEach(b => b.addEventListener("click", () => navigate(b.dataset.goto)));
       document.querySelectorAll(".back-btn").forEach(b => b.addEventListener("click", () => navigate(b.dataset.back)));
       document.querySelectorAll(".mob-btn").forEach(b => b.addEventListener("click", () => {
-        if (b.dataset.mob === "account") {
-          document.getElementById("menu-drawer-backdrop").classList.remove("hidden");
-        } else {
-          navigate(b.dataset.mob);
-        }
+        navigate(b.dataset.mob);
       }));
 
-      // Folder sub-tabs
-      document.getElementById("folder-tab-materials").addEventListener("click", () => { state.folderSubTab = "materials"; renderFolderView(); });
-      document.getElementById("folder-tab-quiz").addEventListener("click", () => { state.folderSubTab = "quiz"; renderFolderView(); });
+      // Clean Account Page bindings (Back, Settings, Privacy, Subscription, Install App)
+      document.getElementById("acc-back-btn").addEventListener("click", () => {
+        if (state.accountSub !== "main") {
+          state.accountSub = "main";
+          saveNavState(true);
+          renderAccountView();
+        } else {
+          navigate("home");
+        }
+      });
+      document.getElementById("acc-open-settings").addEventListener("click", () => { state.accountSub = "settings"; saveNavState(true); renderAccountView(); });
+      document.getElementById("acc-open-privacy").addEventListener("click", () => { state.accountSub = "privacy"; saveNavState(true); renderAccountView(); });
+      document.getElementById("acc-open-subscription").addEventListener("click", () => { state.accountSub = "subscription"; saveNavState(true); renderAccountView(); });
 
-      // Unified AI Search Bars (Home, Library, Gramática, Folder, Quiz)
+      document.getElementById("acc-dark-mode-toggle").addEventListener("click", () => {
+        applyDarkMode(!document.body.classList.contains("dark-mode"));
+      });
+
+      document.getElementById("acc-install-app-btn").addEventListener("click", async () => {
+        const guide = document.getElementById("acc-install-guide");
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          try { await deferredInstallPrompt.userChoice; } catch (e) {}
+          deferredInstallPrompt = null;
+          guide.classList.add("hidden");
+          return;
+        }
+        const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+        guide.classList.remove("hidden");
+        guide.innerHTML = isIOS
+          ? `<strong>On iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> icon (square with upward arrow) at the bottom, then tap <strong>Add to Home Screen</strong> → <strong>Add</strong>.`
+          : `<strong>On Android (Chrome):</strong> Tap the <strong>⋮</strong> menu at the top-right and select <strong>Install app</strong> or <strong>Add to Home screen</strong> to install HablaFlow like a native app.`;
+      });
+
+      document.getElementById("acc-admin-apk-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!isAdmin()) return;
+        state.apkDownloadUrl = document.getElementById("acc-admin-apk-input").value.trim();
+        saveState();
+        renderAccountView();
+        const res = await pushCloud(true);
+        showToast(res.ok ? "APK link saved & synced!" : "APK link saved locally.");
+      });
+
+      document.getElementById("acc-username-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!state.user || isAdmin()) return;
+        const msgEl = document.getElementById("acc-username-msg");
+        const rawNew = document.getElementById("acc-username-input").value.trim().replace(/^@+/, "").toLowerCase();
+        if (!/^[a-z0-9._]{3,24}$/.test(rawNew)) {
+          msgEl.className = "text-xs font-semibold rounded-xl px-3 py-2 text-[#DC2626] bg-[#FEE2E2]";
+          msgEl.textContent = "Use 3–24 letters, numbers, dots, or underscores (no spaces).";
+          msgEl.classList.remove("hidden");
+          return;
+        }
+        const oldKey = getUserUniqueKey(state.user);
+        const updatedUser = { ...state.user, username: rawNew, name: `@${rawNew}` };
+        state.user = updatedUser;
+        try { localStorage.setItem(SESSION_KEY, JSON.stringify(updatedUser)); } catch (err) {}
+        const oldIdx = state.usersLog.findIndex(u => u.key === oldKey);
+        if (oldIdx >= 0) state.usersLog.splice(oldIdx, 1);
+        recordUserLogin(updatedUser);
+        if (state.cloudDbUrl && oldKey !== getUserUniqueKey(updatedUser)) {
+          const base = state.cloudDbUrl.replace(/\/+$/, "");
+          try { await fetch(`${base}/hablaflow_v7/users/${safeFbKey(oldKey)}.json`, { method: "DELETE" }); } catch (err) {}
+        }
+        updateHeaderAndCounts();
+        renderAccountView();
+        msgEl.className = "text-xs font-semibold rounded-xl px-3 py-2 text-[#15803D] bg-[#DCFCE7]";
+        msgEl.textContent = `Username updated to @${rawNew}!`;
+        msgEl.classList.remove("hidden");
+      });
+
+      document.getElementById("acc-sub-admin-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!isAdmin()) return;
+        state.subscriptionTitle = document.getElementById("acc-sub-title-input").value.trim();
+        state.subscriptionBody = document.getElementById("acc-sub-body-input").value.trim();
+        saveState();
+        renderAccountView();
+        const res = await pushCloud(true);
+        showToast(res.ok ? "Subscription updated for all users!" : "Subscription saved locally.");
+      });
+      document.getElementById("acc-sub-clear-btn").addEventListener("click", async () => {
+        if (!isAdmin()) return;
+        state.subscriptionTitle = "";
+        state.subscriptionBody = "";
+        saveState();
+        renderAccountView();
+        await pushCloud(true);
+        showToast("Subscription cleared!");
+      });
+
+      // Don't Confuse These! Trap navigation
+      document.getElementById("dc-prev-btn").addEventListener("click", () => {
+        const pool = getDontConfusePool();
+        state.dcIndex = (state.dcIndex - 1 + pool.length) % pool.length;
+        renderDontConfuseCard();
+      });
+      document.getElementById("dc-next-btn").addEventListener("click", () => {
+        const pool = getDontConfusePool();
+        state.dcIndex = (state.dcIndex + 1) % pool.length;
+        state.dcSeen += 1;
+        renderDontConfuseCard();
+      });
+      document.getElementById("dc-ai-btn").addEventListener("click", generateAiConfuseTrap);
+
+      // Folder sub-tabs
+      document.getElementById("folder-tab-materials").addEventListener("click", () => { state.folderSubTab = "materials"; saveNavState(false); renderFolderView(); });
+      document.getElementById("folder-tab-quiz").addEventListener("click", () => { state.folderSubTab = "quiz"; saveNavState(false); renderFolderView(); });
+
+      // Unified AI Search Bars (Home, Library, Gramática, Folder, Quiz) with refresh persistence
       document.querySelectorAll(".ai-search-form").forEach(form => {
+        const scope = form.dataset.scope;
+        const inp = form.querySelector(".ai-search-input");
+        if (inp) {
+          inp.addEventListener("input", () => {
+            const cache = loadAiSearchCache();
+            const prev = cache[scope] || {};
+            saveAiSearchCacheEntry(scope, { ...prev, query: inp.value });
+          });
+        }
         form.addEventListener("submit", e => {
           e.preventDefault();
-          const inp = form.querySelector(".ai-search-input");
-          runAiSearch(form.dataset.scope, inp.value);
+          runAiSearch(scope, inp.value);
         });
       });
       document.querySelectorAll(".ai-chip").forEach(chip => chip.addEventListener("click", () => {
@@ -4212,8 +4898,8 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
       }));
 
       // Quiz & Flashcards controls
-      document.getElementById("quiz-subtab-quiz").addEventListener("click", () => { state.quizSubTab = "quiz"; renderQuizView(); });
-      document.getElementById("quiz-subtab-fc").addEventListener("click", () => { state.quizSubTab = "fc"; renderQuizView(); });
+      document.getElementById("quiz-subtab-quiz").addEventListener("click", () => { state.quizSubTab = "quiz"; saveNavState(false); renderQuizView(); });
+      document.getElementById("quiz-subtab-fc").addEventListener("click", () => { state.quizSubTab = "fc"; saveNavState(false); renderQuizView(); });
       document.getElementById("qz-builder-form").addEventListener("submit", e => { e.preventDefault(); startMainQuiz(false); });
       document.getElementById("qz-random-btn").addEventListener("click", () => startMainQuiz(true));
       document.getElementById("qz-reset-btn").addEventListener("click", () => { state.quizIdx = 0; state.quizScore = 0; state.quizAnswered = false; renderQuizStage(); });
@@ -4252,9 +4938,15 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
         r.readAsText(f);
       });
 
+      restoreNavState();
+      if (window.history && typeof window.history.replaceState === "function") {
+        try { window.history.replaceState({ hfNav: getNavSnapshot() }, ""); } catch (e) {}
+      }
       renderAll();
+      restoreSavedAiSearches();
       await initSupabaseConfig();
       pullCloud(true);
+      sendPresenceHeartbeat();
       startPolling();
       checkServerGroqStatus();
     }
