@@ -20,14 +20,14 @@
       theme: {
         extend: {
           colors: {
-            ivory: '#F8FAFC',
-            parchment: '#F1F5F9',
+            ivory: '#F4F8FB',
+            parchment: '#EAF1F8',
             crimson: { DEFAULT: '#0F766E', dark: '#115E59', light: '#CCFBF1' },
             indigoDeep: { DEFAULT: '#172554', light: '#1E3A8A' },
             gold: { DEFAULT: '#F59E0B', light: '#FEF3C7' },
             edNavy: '#172554',
             edTeal: '#0F766E',
-            edBg: '#F8FAFC',
+            edBg: '#F4F8FB',
             edCard: '#FFFFFF',
             edAmber: '#F59E0B',
             edText: '#0F172A',
@@ -51,8 +51,11 @@
       min-height: 100%;
       color: #0F172A;
       -webkit-tap-highlight-color: transparent;
-      background-color: #F8FAFC;
-      background-image: none;
+      background-color: #F4F8FB;
+      background-image:
+        radial-gradient(circle at 92% 4%, rgba(20, 184, 166, 0.08) 0%, transparent 32%),
+        radial-gradient(circle at 8% 92%, rgba(245, 158, 11, 0.08) 0%, transparent 32%),
+        radial-gradient(circle at 6% 12%, rgba(23, 37, 84, 0.05) 0%, transparent 28%);
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
     body:not(.dark-mode) header {
@@ -72,7 +75,7 @@
     .ed-card {
       background-color: #FFFFFF;
       border: 1px solid #E2E8F0;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+      box-shadow: 0 4px 16px rgba(15, 30, 74, 0.05), 0 1px 3px rgba(15, 30, 74, 0.03);
     }
     .ed-card:hover {
       border-color: #CBD5E1;
@@ -148,19 +151,48 @@
 <body class="font-sans antialiased min-h-screen flex flex-col selection:bg-crimson/15 selection:text-crimson pb-20 lg:pb-10">
 
   <!-- ========================================================= -->
-  <!-- 0. APP OPENING SPLASH ANIMATION                           -->
+  <!-- 0. APP OPENING SPLASH ANIMATION (MATCHES APP THEME)       -->
   <!-- ========================================================= -->
-  <div id="hf-launch-splash" class="fixed inset-0 z-[120] bg-gradient-to-br from-[#172554] via-[#1E3A8A] to-[#0F766E] flex flex-col items-center justify-center p-6 text-white">
-    <div class="hf-splash-card flex flex-col items-center text-center space-y-3">
-      <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-2xl">
-        <i data-lucide="sparkles" class="w-8 h-8 text-white"></i>
+  <div id="hf-launch-splash" class="fixed inset-0 z-[120] bg-[#F4F8FB] flex flex-col items-center justify-center p-6 overflow-hidden">
+    <!-- Subtle matching Teal & Gold corner waves -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#0F766E]/12 blur-2xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-[#F59E0B]/15 blur-2xl"></div>
+    <div class="hf-splash-card relative flex flex-col items-center text-center space-y-3.5">
+      <div class="p-1.5 rounded-3xl bg-white shadow-xl border border-[#E2E8F0]">
+        <svg class="w-20 h-20 rounded-2xl shrink-0" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="hfBg_splash" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0F1E4A"/>
+              <stop offset="55%" stop-color="#172554"/>
+              <stop offset="100%" stop-color="#0F3B5E"/>
+            </linearGradient>
+            <linearGradient id="hfWave_splash" x1="0" y1="0.5" x2="1" y2="0.2">
+              <stop offset="0%" stop-color="#F59E0B"/>
+              <stop offset="45%" stop-color="#FBBF24"/>
+              <stop offset="70%" stop-color="#14B8A6"/>
+              <stop offset="100%" stop-color="#0D9488"/>
+            </linearGradient>
+            <linearGradient id="hfCap_splash" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#0F766E"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="116" fill="url(#hfBg_splash)"/>
+          <path d="M138 168 h58 v198 h-58 z M316 146 h58 v220 h-58 z M176 244 h160 v46 h-160 z" fill="#FFFFFF" opacity="0.96"/>
+          <polygon points="108,154 206,112 304,148 206,188" fill="url(#hfCap_splash)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M150 166 v30 c0 16 112 16 112 0 v-30" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="4"/>
+          <line x1="122" y1="158" x2="114" y2="210" stroke="#FBBF24" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="114" cy="214" r="10" fill="#F59E0B"/>
+          <path d="M84 328 C164 274, 240 248, 428 192 C356 244, 248 292, 92 360 Z" fill="url(#hfWave_splash)"/>
+          <path d="M104 358 C196 312, 296 276, 420 228 C346 278, 232 326, 120 378 Z" fill="#14B8A6" opacity="0.88"/>
+        </svg>
       </div>
       <div>
-        <div class="font-sans tracking-tight font-extrabold text-2xl sm:text-3xl text-white">HablaFlow</div>
-        <div class="text-xs sm:text-sm font-medium text-white/85 mt-0.5">Tu app personal para aprender español</div>
+        <div class="font-sans tracking-tight font-extrabold text-2xl sm:text-3xl text-[#172554]">Habla<span class="text-[#0F766E]">Flow</span></div>
+        <div class="text-xs sm:text-sm font-semibold text-[#0F766E] mt-0.5">Tu app personal para aprender español</div>
       </div>
-      <div class="w-36 h-1 rounded-full bg-white/20 overflow-hidden mt-2">
-        <div class="hf-splash-bar h-full w-full bg-white rounded-full"></div>
+      <div class="w-40 h-1.5 rounded-full bg-[#E2E8F0] overflow-hidden mt-1">
+        <div class="hf-splash-bar h-full w-full bg-gradient-to-r from-[#172554] via-[#0F766E] to-[#F59E0B] rounded-full"></div>
       </div>
     </div>
   </div>
@@ -176,11 +208,37 @@
 
       <!-- Clean Compact Brand Header -->
       <div class="flex flex-col items-center text-center space-y-2">
-        <div class="w-12 h-12 rounded-2xl bg-[#172554] text-white flex items-center justify-center shadow-md">
-          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        <div class="p-1 rounded-2xl bg-white shadow-md border border-[#E2E8F0]">
+          <svg class="w-12 h-12 rounded-xl shrink-0" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="hfBg_gate" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0F1E4A"/>
+              <stop offset="55%" stop-color="#172554"/>
+              <stop offset="100%" stop-color="#0F3B5E"/>
+            </linearGradient>
+            <linearGradient id="hfWave_gate" x1="0" y1="0.5" x2="1" y2="0.2">
+              <stop offset="0%" stop-color="#F59E0B"/>
+              <stop offset="45%" stop-color="#FBBF24"/>
+              <stop offset="70%" stop-color="#14B8A6"/>
+              <stop offset="100%" stop-color="#0D9488"/>
+            </linearGradient>
+            <linearGradient id="hfCap_gate" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#0F766E"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="116" fill="url(#hfBg_gate)"/>
+          <path d="M138 168 h58 v198 h-58 z M316 146 h58 v220 h-58 z M176 244 h160 v46 h-160 z" fill="#FFFFFF" opacity="0.96"/>
+          <polygon points="108,154 206,112 304,148 206,188" fill="url(#hfCap_gate)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M150 166 v30 c0 16 112 16 112 0 v-30" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="4"/>
+          <line x1="122" y1="158" x2="114" y2="210" stroke="#FBBF24" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="114" cy="214" r="10" fill="#F59E0B"/>
+          <path d="M84 328 C164 274, 240 248, 428 192 C356 244, 248 292, 92 360 Z" fill="url(#hfWave_gate)"/>
+          <path d="M104 358 C196 312, 296 276, 420 228 C346 278, 232 326, 120 378 Z" fill="#14B8A6" opacity="0.88"/>
+        </svg>
         </div>
         <div>
-          <div class="font-sans tracking-tight font-bold text-2xl text-indigoDeep tracking-tight">HablaFlow</div>
+          <div class="font-sans tracking-tight font-extrabold text-2xl text-[#172554]">Habla<span class="text-[#0F766E]">Flow</span></div>
           <h2 id="gate-heading" class="text-xs font-semibold text-[#64748B] mt-0.5">Create your student account</h2>
         </div>
       </div>
@@ -547,15 +605,45 @@
   <!-- ========================================================= -->
   <!-- 4. TOP HEADER (NO "DEVICE" BUTTON NEAR MENU)              -->
   <!-- ========================================================= -->
-  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-[#E2E8F0]">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <button id="brand-home-btn" type="button" class="flex items-center gap-2 text-left group min-w-0 flex-1">
-        <div class="w-9 h-9 rounded-xl bg-[#172554] text-white flex items-center justify-center shadow-sm group-hover:bg-[#1E3A8A] transition-colors shrink-0">
-          <i data-lucide="sparkles" class="w-5 h-5"></i>
-        </div>
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] overflow-hidden">
+    <!-- Subtle top-right Sagrada Familia silhouette & teal/gold ribbon accent -->
+    <svg class="pointer-events-none absolute right-0 top-0 h-full w-48 opacity-20 dark:opacity-10" viewBox="0 0 220 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M90 64 V34 L96 18 L102 34 V64 M110 64 V22 L117 6 L124 22 V64 M132 64 V28 L138 14 L144 28 V64 M152 64 V38 L157 26 L162 38 V64" stroke="#94A3B8" stroke-width="2" fill="#CBD5E1"/>
+      <path d="M120 64 Q170 46 220 26 L220 64 Z" fill="#0F766E" opacity="0.45"/>
+      <path d="M145 64 Q188 52 220 38 L220 64 Z" fill="#F59E0B" opacity="0.6"/>
+    </svg>
+    <div class="relative max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <button id="brand-home-btn" type="button" class="flex items-center gap-2.5 text-left group min-w-0 flex-1">
+        <svg class="w-9 h-9 rounded-xl shadow-sm shrink-0" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="hfBg_hdr" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0F1E4A"/>
+              <stop offset="55%" stop-color="#172554"/>
+              <stop offset="100%" stop-color="#0F3B5E"/>
+            </linearGradient>
+            <linearGradient id="hfWave_hdr" x1="0" y1="0.5" x2="1" y2="0.2">
+              <stop offset="0%" stop-color="#F59E0B"/>
+              <stop offset="45%" stop-color="#FBBF24"/>
+              <stop offset="70%" stop-color="#14B8A6"/>
+              <stop offset="100%" stop-color="#0D9488"/>
+            </linearGradient>
+            <linearGradient id="hfCap_hdr" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#0F766E"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="116" fill="url(#hfBg_hdr)"/>
+          <path d="M138 168 h58 v198 h-58 z M316 146 h58 v220 h-58 z M176 244 h160 v46 h-160 z" fill="#FFFFFF" opacity="0.96"/>
+          <polygon points="108,154 206,112 304,148 206,188" fill="url(#hfCap_hdr)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M150 166 v30 c0 16 112 16 112 0 v-30" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="4"/>
+          <line x1="122" y1="158" x2="114" y2="210" stroke="#FBBF24" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="114" cy="214" r="10" fill="#F59E0B"/>
+          <path d="M84 328 C164 274, 240 248, 428 192 C356 244, 248 292, 92 360 Z" fill="url(#hfWave_hdr)"/>
+          <path d="M104 358 C196 312, 296 276, 420 228 C346 278, 232 326, 120 378 Z" fill="#14B8A6" opacity="0.88"/>
+        </svg>
         <div class="leading-tight min-w-0">
           <div class="flex items-baseline gap-1.5 flex-wrap sm:flex-nowrap min-w-0">
-            <span id="brand-title-text" class="font-sans tracking-tight font-extrabold text-base sm:text-lg text-indigoDeep shrink-0">HablaFlow</span>
+            <span id="brand-title-text" class="font-sans tracking-tight font-extrabold text-base sm:text-lg text-[#172554] shrink-0">HablaFlow</span>
             <span id="brand-slogan-text" class="text-[10px] sm:text-xs font-medium text-[#0F766E] truncate">Tu app personal para aprender español</span>
           </div>
         </div>
@@ -695,21 +783,21 @@
 
       <!-- 1. THREE SLIM RECTANGULAR EDTECH CARDS IN A SINGLE TOP ROW -->
       <section class="grid grid-cols-3 gap-2 sm:gap-3.5 max-w-3xl mx-auto">
-        <button id="home-col-library" type="button" class="ed-card group rounded-xl px-2 py-2.5 sm:px-4 sm:py-3.5 hover:border-[#0F766E] transition-all flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 overflow-hidden">
+        <button id="home-col-library" type="button" class="ed-card group rounded-2xl px-2 py-2.5 sm:px-4 sm:py-3.5 border-[#0F766E]/35 border-b-2 border-b-[#0F766E] hover:border-[#0F766E] transition-all flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 overflow-hidden">
           <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#CCFBF1] text-[#0F766E] flex items-center justify-center shrink-0">
             <i data-lucide="folder-open" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
           </span>
           <span class="font-bold text-[11px] sm:text-sm text-[#172554] group-hover:text-[#0F766E] tracking-tight truncate">Library</span>
         </button>
 
-        <button id="home-col-quiz" type="button" class="ed-card group rounded-xl px-2 py-2.5 sm:px-4 sm:py-3.5 hover:border-[#0F766E] transition-all flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 overflow-hidden">
+        <button id="home-col-quiz" type="button" class="ed-card group rounded-2xl px-2 py-2.5 sm:px-4 sm:py-3.5 border-[#F59E0B]/40 border-b-2 border-b-[#F59E0B] hover:border-[#F59E0B] transition-all flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 overflow-hidden">
           <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shrink-0">
             <i data-lucide="flame" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
           </span>
           <span class="font-bold text-[11px] sm:text-sm text-[#172554] group-hover:text-[#0F766E] tracking-tight truncate">Quiz</span>
         </button>
 
-        <button id="home-col-gramatica" type="button" class="ed-card group rounded-xl px-2 py-2.5 sm:px-4 sm:py-3.5 hover:border-[#0F766E] transition-all flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 overflow-hidden">
+        <button id="home-col-gramatica" type="button" class="ed-card group rounded-2xl px-2 py-2.5 sm:px-4 sm:py-3.5 border-[#172554]/35 border-b-2 border-b-[#172554] hover:border-[#172554] transition-all flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 overflow-hidden">
           <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#DBEAFE] text-[#1E3A8A] flex items-center justify-center shrink-0">
             <i data-lucide="pen-tool" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
           </span>
@@ -757,18 +845,6 @@
         </button>
         <span class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Library</span>
       </div>
-
-      <!-- AI-POWERED SEARCH BAR IN LIBRARY -->
-      <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-3.5 sm:p-4 space-y-2.5">
-        <form class="ai-search-form flex items-center gap-2" data-scope="library">
-          <div class="relative flex-1">
-            <i data-lucide="sparkles" class="w-4 h-4 text-crimson absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input type="text" class="ai-search-input w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-ivory/70 text-sm focus:outline-none focus:border-crimson focus:bg-white" placeholder="AI Search across Aula, Gramática, Vocabulario, Dictionary & Otros..." />
-          </div>
-          <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold shrink-0">Ask AI</button>
-        </form>
-        <div id="ai-results-library" class="hidden rounded-2xl bg-ivory border border-[#E2E8F0] p-4 space-y-3 animate-in"></div>
-      </section>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <button data-goto="folder:aula" class="drawer-nav-btn group text-left ed-card rounded-xl shadow-sm hover:shadow-md p-5 transition-all flex flex-col justify-between gap-4">
@@ -885,18 +961,6 @@
           <button id="quiz-subtab-fc" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-[#475569]">Flashcards</button>
         </div>
       </div>
-
-      <!-- AI-POWERED SEARCH BAR AT TOP OF QUIZ -->
-      <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-3.5 sm:p-4 space-y-2.5">
-        <form class="ai-search-form flex items-center gap-2" data-scope="quiz">
-          <div class="relative flex-1">
-            <i data-lucide="sparkles" class="w-4 h-4 text-crimson absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input type="text" class="ai-search-input w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-ivory/70 text-sm focus:outline-none focus:border-crimson focus:bg-white" placeholder="Ask AI any Spanish doubt before practicing..." />
-          </div>
-          <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold shrink-0">Ask AI</button>
-        </form>
-        <div id="ai-results-quiz" class="hidden rounded-2xl bg-ivory border border-[#E2E8F0] p-4 space-y-3 animate-in"></div>
-      </section>
 
       <!-- DON'T CONFUSE THESE! TRAP CARD (LIBRARY + AI) -->
       <section id="dont-confuse-card" class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4 sm:p-5 space-y-3.5">
@@ -1253,6 +1317,20 @@
               </a>
             </div>
             <p id="acc-install-guide" class="hidden text-xs text-[#475569] bg-white border border-[#E2E8F0] rounded-xl p-3 leading-relaxed"></p>
+
+            <!-- Always-visible Step-by-Step iOS / iPhone Install Guide -->
+            <div class="rounded-xl bg-white border border-[#E2E8F0] p-3.5 space-y-2">
+              <div class="text-xs font-bold text-[#172554] flex items-center gap-1.5">
+                <i data-lucide="smartphone" class="w-3.5 h-3.5 text-[#0F766E]"></i>
+                <span>How to Install on iPhone / iPad (iOS Safari)</span>
+              </div>
+              <ol class="list-decimal list-inside space-y-1 text-[11px] sm:text-xs text-[#475569] leading-relaxed">
+                <li>Open <strong>HablaFlow</strong> in the <strong>Safari</strong> browser (not inside Instagram/WhatsApp).</li>
+                <li>Tap the <strong>Share</strong> button <span class="inline-block px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#172554] font-bold">↑</span> at the bottom of Safari.</li>
+                <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+                <li>Tap <strong>Add</strong> at the top-right — the HablaFlow icon will appear on your Home Screen and open like a native app (with notifications support).</li>
+              </ol>
+            </div>
 
             <!-- Admin-only optional APK URL config -->
             <form id="acc-admin-apk-form" class="hidden pt-2 border-t border-[#E2E8F0] space-y-2">

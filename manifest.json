@@ -1,11 +1,11 @@
 {
   "name": "HablaFlow — Español Interactivo",
   "short_name": "HablaFlow",
-  "description": "Spanish Learning Web App with Aula Internacional, Gramática, Dictionary & Groq AI Quizzes.",
+  "description": "Tu app personal para aprender español — Library, Gramática & AI Quizzes.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FAF7F2",
-  "theme_color": "#161B33",
+  "background_color": "#F4F8FB",
+  "theme_color": "#172554",
   "icons": [
     {
       "src": "icon.svg",
