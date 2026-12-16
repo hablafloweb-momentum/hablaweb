@@ -1624,10 +1624,40 @@
       return null;
     }
 
+    function getDeviceId() {
+      const k = "hablaflow_device_id_v1";
+      try {
+        let id = localStorage.getItem(k);
+        if (!id) {
+          id = "dev_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+          localStorage.setItem(k, id);
+        }
+        return id;
+      } catch (e) {
+        return "dev_mem";
+      }
+    }
+
+    function formatConsistentDateTime(ms, fallback = "") {
+      if (!ms || isNaN(ms)) return fallback;
+      try {
+        return new Date(ms).toLocaleString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true
+        }).replace(" am", " AM").replace(" pm", " PM");
+      } catch (e) {
+        return fallback || new Date(ms).toLocaleString();
+      }
+    }
+
     function getUserUniqueKey(userObj) {
       if (!userObj) return "";
       const raw = String(userObj.username || userObj.name || "").trim().replace(/^@+/, "").toLowerCase();
-      return `${userObj.role || "student"}:${raw}`;
+      return `${userObj.role || "student"}:${raw}::${getDeviceId()}`;
     }
 
     function saveSession(userObj) {
@@ -1681,7 +1711,7 @@
       const key = getUserUniqueKey(userObj);
       const rawUser = String(userObj.username || userObj.name || "").trim().replace(/^@+/, "").toLowerCase();
       const nowMs = Date.now();
-      const nowStr = new Date(nowMs).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+      const nowStr = formatConsistentDateTime(nowMs);
       const entry = {
         key, username: rawUser, name: userObj.name.trim(), role: userObj.role,
         device: detectDeviceLabel(), lastSeen: nowStr, ts: nowMs,
@@ -1701,7 +1731,7 @@
       const key = getUserUniqueKey(state.user);
       const fbKey = safeFbKey(key);
       const nowMs = Date.now();
-      const nowStr = new Date(nowMs).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+      const nowStr = formatConsistentDateTime(nowMs);
       const existing = state.usersLog.find(u => u.key === key);
       if (existing) {
         existing.lastSeenTs = nowMs;
@@ -2670,8 +2700,8 @@
             if (uObj && typeof uObj === "object") {
               const list = Object.values(uObj)
                 .filter(x => x && x.name && x.key !== "student:student account")
-                .sort((a, b) => (b.ts || 0) - (a.ts || 0));
-              if (list.length !== state.usersLog.length || (list[0]?.ts !== state.usersLog[0]?.ts)) {
+                .sort((a, b) => ((b.lastSeenTs || b.ts || 0) - (a.lastSeenTs || a.ts || 0)));
+              if (JSON.stringify(list) !== JSON.stringify(state.usersLog || [])) {
                 state.usersLog = list;
                 changed = true;
               }
@@ -2692,10 +2722,32 @@
       if (state.user && !isAdmin()) {
         try {
           const myKey = safeFbKey(getUserUniqueKey(state.user));
-          const [bRes, rRes] = await Promise.all([
+          const rawName = String(state.user.username || state.user.name || "").trim().replace(/^@+/, "").toLowerCase();
+          const legacyKey = safeFbKey(`${state.user.role || "student"}:${rawName}`);
+          const [bRes, rRes, bLegRes, rLegRes] = await Promise.all([
             fetch(`${base}/hablaflow_v7/blocked/${myKey}.json`, { cache: "no-store" }),
-            fetch(`${base}/hablaflow_v7/removed/${myKey}.json`, { cache: "no-store" })
+            fetch(`${base}/hablaflow_v7/removed/${myKey}.json`, { cache: "no-store" }),
+            fetch(`${base}/hablaflow_v7/blocked/${legacyKey}.json`, { cache: "no-store" }),
+            fetch(`${base}/hablaflow_v7/removed/${legacyKey}.json`, { cache: "no-store" })
           ]);
+          if (bLegRes.ok) {
+            const bLeg = await bLegRes.json();
+            if (bLeg && bLeg.blocked) {
+              clearSession();
+              showToast("Your account has been blocked by the administrator.", "err");
+              location.reload();
+              return;
+            }
+          }
+          if (rLegRes.ok) {
+            const rLeg = await rLegRes.json();
+            if (rLeg && rLeg.removed && (rLeg.removedAt || 0) >= (state.user.loginTs || 0)) {
+              clearSession();
+              showToast("Your session was removed by the administrator.", "err");
+              location.reload();
+              return;
+            }
+          }
           if (bRes.ok) {
             const bData = await bRes.json();
             if (bData && bData.blocked === true) {
@@ -5667,7 +5719,7 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
         const initial = String(u.name || "U").replace(/^@/, "").charAt(0).toUpperCase() || "U";
         const lastActiveMs = u.lastSeenTs || u.ts || 0;
         const isOnlineNow = (nowMs - lastActiveMs) <= 90000;
-        const lastSeenLabel = u.lastSeenActive || u.lastSeen || "";
+        const lastSeenLabel = formatConsistentDateTime(lastActiveMs, u.lastSeenActive || u.lastSeen || "");
         return `
         <div class="p-3.5 rounded-xl bg-white border ${isBlocked ? "border-[#DC2626]/40 bg-[#FEF2F2]/40" : "border-[#E2E8F0]"} flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
