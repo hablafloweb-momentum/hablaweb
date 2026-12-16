@@ -1657,7 +1657,25 @@
     function getUserUniqueKey(userObj) {
       if (!userObj) return "";
       const raw = String(userObj.username || userObj.name || "").trim().replace(/^@+/, "").toLowerCase();
-      return `${userObj.role || "student"}:${raw}::${getDeviceId()}`;
+      return `${userObj.role || "student"}:${raw}`;
+    }
+
+    function dedupeUsersList(rawList) {
+      const byUnique = new Map();
+      (Array.isArray(rawList) ? rawList : []).forEach(u => {
+        if (!u || !u.name) return;
+        const raw = String(u.username || u.name || "").trim().replace(/^@+/, "").toLowerCase();
+        if (!raw || raw === "student account") return;
+        const role = u.role === "admin" ? "admin" : "student";
+        const canonKey = `${role}:${raw}`;
+        const prev = byUnique.get(canonKey);
+        const curTs = u.lastSeenTs || u.ts || 0;
+        const prevTs = prev ? (prev.lastSeenTs || prev.ts || 0) : -1;
+        if (!prev || curTs >= prevTs) {
+          byUnique.set(canonKey, { ...u, key: canonKey, username: raw, role });
+        }
+      });
+      return Array.from(byUnique.values()).sort((a, b) => ((b.lastSeenTs || b.ts || 0) - (a.lastSeenTs || a.ts || 0)));
     }
 
     function saveSession(userObj) {
@@ -2698,9 +2716,7 @@
           if (uRes.ok) {
             const uObj = await uRes.json();
             if (uObj && typeof uObj === "object") {
-              const list = Object.values(uObj)
-                .filter(x => x && x.name && x.key !== "student:student account")
-                .sort((a, b) => ((b.lastSeenTs || b.ts || 0) - (a.lastSeenTs || a.ts || 0)));
+              const list = dedupeUsersList(Object.values(uObj));
               if (JSON.stringify(list) !== JSON.stringify(state.usersLog || [])) {
                 state.usersLog = list;
                 changed = true;
@@ -5703,6 +5719,7 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
 
     function renderUsersView() {
       const box = document.getElementById("users-list-box");
+      state.usersLog = dedupeUsersList(state.usersLog);
       document.getElementById("users-total-pill").textContent = `${state.usersLog.length} User${state.usersLog.length === 1 ? "" : "s"}`;
       if (!isAdmin()) {
         box.innerHTML = `<p class="text-sm text-[#DC2626] font-semibold">Admin access required.</p>`;
