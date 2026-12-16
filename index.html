@@ -325,6 +325,31 @@
     </form>
   </div>
 
+  <!-- 3A-2. ADMIN GRAMÁTICA CATEGORY / SUBCATEGORY MODAL        -->
+  <!-- ========================================================= -->
+  <div id="gram-cat-modal" class="hidden fixed inset-0 z-[82] bg-indigoDeep/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <form id="gram-cat-form" class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-[#E2E8F0] p-5 sm:p-6 space-y-4 my-auto animate-in">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#E2E8F0]">
+        <div>
+          <h3 id="gc-modal-heading" class="font-sans tracking-tight text-lg font-bold text-[#172554]">Create New Category</h3>
+          <p id="gc-modal-sub" class="text-xs text-[#64748B]">Gramática</p>
+        </div>
+        <button id="gc-modal-close" type="button" class="p-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569] hover:bg-[#F1F5F9]">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div>
+        <label for="gc-modal-name" class="block text-xs font-bold text-[#172554] mb-1">Category Name *</label>
+        <input id="gc-modal-name" type="text" required placeholder="e.g. Perífrasis, Subjuntivo, Estar + Gerundio..." class="w-full px-3 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#0F766E] focus:bg-white" />
+      </div>
+      <p id="gc-modal-error" class="hidden text-xs font-semibold text-[#DC2626] bg-[#FEE2E2] border border-[#DC2626]/30 rounded-xl px-3 py-2"></p>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="gc-modal-cancel" type="button" class="px-4 py-2 rounded-xl bg-[#F1F5F9] text-[#475569] text-xs font-bold">Cancel</button>
+        <button id="gc-modal-submit" type="submit" class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold">Save Category</button>
+      </div>
+    </form>
+  </div>
+
   <!-- 3B. ADMIN CHAPTER EDITOR MODAL (ADD / EDIT)              -->
   <!-- ========================================================= -->
   <div id="chapter-editor-modal" class="hidden fixed inset-0 z-[82] bg-indigoDeep/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
@@ -572,7 +597,7 @@
           <button id="drawer-logout-btn" type="button" class="w-full px-3 py-3 rounded-xl text-left flex items-center gap-3 text-sm font-semibold text-indigoDeep hover:bg-parchment transition-colors">
             <i data-lucide="log-out" class="w-4 h-4 text-crimson"></i> Log out
           </button>
-          <div class="px-3 pt-2 text-[10px] font-semibold text-[#64748B]">HablaFlow v11 · Gemini AI + Drive + Supabase</div>
+          <div class="px-3 pt-2 text-[10px] font-semibold text-[#64748B]">HablaFlow v12 · Gemini AI + Drive + Supabase</div>
         </div>
       </div>
     </aside>
@@ -582,6 +607,27 @@
   <!-- MAIN CONTENT CONTAINER                                    -->
   <!-- ========================================================= -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-7 space-y-5">
+
+    <!-- Enable Notifications Banner (shown on open for signed-in users until enabled or dismissed) -->
+    <div id="push-enable-banner" class="hidden rounded-2xl bg-gradient-to-r from-[#172554] to-[#0F766E] text-white p-3.5 sm:p-4 shadow-md flex items-center justify-between gap-3 animate-in">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+          <i data-lucide="bell-ring" class="w-4 h-4 text-white"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs sm:text-sm font-bold leading-snug">Get instant alerts on this device</div>
+          <div class="text-[11px] text-white/80 truncate">Know immediately when new books, PDFs or grammar notes are uploaded.</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="push-banner-enable-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white text-[#172554] hover:bg-[#F1F5F9] text-xs font-extrabold shadow-sm transition-colors">
+          Enable
+        </button>
+        <button id="push-banner-close-btn" type="button" aria-label="Dismiss notification prompt" title="Dismiss" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition-colors">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
 
     <!-- ======================================================= -->
     <!-- HOME VIEW: 3 RECTANGULAR COLUMNS IN ONE ROW ABOVE SEARCH -->
@@ -680,11 +726,11 @@
         <button data-goto="gramatica" class="drawer-nav-btn group text-left ed-card rounded-xl shadow-sm hover:shadow-md p-5 transition-all flex flex-col justify-between gap-4">
           <div class="flex items-start justify-between">
             <div class="w-11 h-11 rounded-2xl bg-gold-light text-indigoDeep flex items-center justify-center "><i data-lucide="pen-tool" class="w-5 h-5"></i></div>
-            <span id="lib-count-gramatica" class="px-2.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#0F766E] text-[11px] font-bold border border-[#E2E8F0]">6 Sections</span>
+            <span id="lib-count-gramatica" class="px-2.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#0F766E] text-[11px] font-bold border border-[#E2E8F0]">2+ Sections</span>
           </div>
           <div>
             <h3 class="font-sans tracking-tight text-xl font-bold text-indigoDeep ">Gramática</h3>
-            <p class="text-xs text-[#64748B] mt-1">Tiempos Verbales (all tenses), Conectores, Marcadores Temporales, Grammar Rules, Verbs &amp; Otros.</p>
+            <p class="text-xs text-[#64748B] mt-1">Tiempos Verbales, Otros &amp; custom grammar categories with searchable PDFs and Drive links.</p>
           </div>
         </button>
 
@@ -724,95 +770,18 @@
     </div>
 
     <!-- ======================================================= -->
-    <!-- GRAMÁTICA HUB VIEW (6 SUB-COLUMNS)                      -->
+    <!-- GRAMÁTICA VIEW (SEARCH + 2 PERMANENT + NESTED CATEGORIES)-->
     <!-- ======================================================= -->
     <div id="view-gramatica" class="hidden space-y-5 animate-in">
       <div class="flex items-center justify-between gap-2">
-        <button data-back="library" class="back-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#E2E8F0] hover:bg-parchment text-xs font-bold text-indigoDeep">
-          <i data-lucide="arrow-left" class="w-4 h-4 text-crimson"></i> Back to Library
+        <button id="gram-back-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#E2E8F0] hover:bg-parchment text-xs font-bold text-indigoDeep">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-[#0F766E]"></i> <span id="gram-back-label">Back to Library</span>
         </button>
         <span class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Gramática</span>
       </div>
 
-      <!-- AI Search Bar inside Gramática -->
-      <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-3.5 sm:p-4 space-y-2.5">
-        <form class="ai-search-form flex items-center gap-2" data-scope="gramatica">
-          <div class="relative flex-1">
-            <i data-lucide="sparkles" class="w-4 h-4 text-crimson absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input type="text" class="ai-search-input w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-ivory/70 text-sm focus:outline-none focus:border-crimson focus:bg-white" placeholder="Ask Gemini AI about tenses, conectores, marcadores temporales, verbs..." />
-          </div>
-          <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold shrink-0">Ask AI</button>
-        </form>
-        <div id="ai-results-gramatica" class="hidden rounded-2xl bg-ivory border border-[#E2E8F0] p-4 space-y-3 animate-in"></div>
-      </section>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <button data-goto="folder:tiempos" class="drawer-nav-btn group text-left ed-card rounded-xl shadow-sm hover:shadow-md p-5 transition-all flex flex-col justify-between gap-3">
-          <div class="flex items-start justify-between">
-            <div class="w-10 h-10 rounded-xl bg-crimson-light text-crimson flex items-center justify-center "><i data-lucide="clock" class="w-5 h-5"></i></div>
-            <span id="gram-count-tiempos" class="px-2.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#0F766E] text-[11px] font-bold border border-[#E2E8F0]">11 Tenses</span>
-          </div>
-          <div>
-            <h3 class="font-sans tracking-tight text-lg font-bold text-indigoDeep ">Tiempos Verbales</h3>
-            <p class="text-xs text-[#64748B] mt-1">All Spanish tenses organized individually (Presente, Indefinido, Imperfecto, Subjuntivo...).</p>
-          </div>
-        </button>
-
-        <button data-goto="folder:conectores" class="drawer-nav-btn group text-left ed-card rounded-xl shadow-sm hover:shadow-md p-5 transition-all flex flex-col justify-between gap-3">
-          <div class="flex items-start justify-between">
-            <div class="w-10 h-10 rounded-xl bg-gold-light text-indigoDeep flex items-center justify-center "><i data-lucide="link-2" class="w-5 h-5"></i></div>
-            <span id="gram-count-conectores" class="px-2.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#0F766E] text-[11px] font-bold border border-[#E2E8F0]">0 items</span>
-          </div>
-          <div>
-            <h3 class="font-sans tracking-tight text-lg font-bold text-indigoDeep ">Conectores</h3>
-            <p class="text-xs text-[#64748B] mt-1">Discourse connectors (sin embargo, además, por lo tanto, aunque...).</p>
-          </div>
-        </button>
-
-        <button data-goto="folder:marcadores" class="drawer-nav-btn group text-left ed-card rounded-xl shadow-sm hover:shadow-md p-5 transition-all flex flex-col justify-between gap-3">
-          <div class="flex items-start justify-between">
-            <div class="w-10 h-10 rounded-xl bg-parchment text-indigoDeep flex items-center justify-center "><i data-lucide="calendar-clock" class="w-5 h-5"></i></div>
-            <span id="gram-count-marcadores" class="px-2.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#0F766E] text-[11px] font-bold border border-[#E2E8F0]">0 items</span>
-          </div>
-          <div>
-            <h3 class="font-sans tracking-tight text-lg font-bold text-indigoDeep ">Marcadores Temporales</h3>
-            <p class="text-xs text-[#64748B] mt-1">Time markers &amp; expressions (ayer, siempre, ya, todavía, desde hace...).</p>
-          </div>
-        </button>
-
-        <button data-goto="folder:rules" class="drawer-nav-btn group text-left ed-card rounded-xl shadow-sm hover:shadow-md p-5 transition-all flex flex-col justify-between gap-3">
-          <div class="flex items-start justify-between">
-            <div class="w-10 h-10 rounded-xl bg-indigoDeep/10 text-indigoDeep flex items-center justify-center "><i data-lucide="scroll-text" class="w-5 h-5"></i></div>
-            <span id="gram-count-rules" class="px-2.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#0F766E] text-[11px] font-bold border border-[#E2E8F0]">0 items</span>
-          </div>
-          <div>
-            <h3 class="font-sans tracking-tight text-lg font-bold text-indigoDeep ">Grammar Rules</h3>
-            <p class="text-xs text-[#64748B] mt-1">Core Spanish grammar rules, por/para, ser/estar, pronouns &amp; notes.</p>
-          </div>
-        </button>
-
-        <button data-goto="folder:verbs" class="drawer-nav-btn group text-left ed-card rounded-xl shadow-sm hover:shadow-md p-5 transition-all flex flex-col justify-between gap-3">
-          <div class="flex items-start justify-between">
-            <div class="w-10 h-10 rounded-xl bg-crimson-light text-crimson flex items-center justify-center "><i data-lucide="zap" class="w-5 h-5"></i></div>
-            <span id="gram-count-verbs" class="px-2.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#0F766E] text-[11px] font-bold border border-[#E2E8F0]">0 items</span>
-          </div>
-          <div>
-            <h3 class="font-sans tracking-tight text-lg font-bold text-indigoDeep ">Verbs</h3>
-            <p class="text-xs text-[#64748B] mt-1">Regular, irregular, reflexive verb lists &amp; conjugation PDFs.</p>
-          </div>
-        </button>
-
-        <button data-goto="folder:gram_otros" class="drawer-nav-btn group text-left ed-card rounded-xl shadow-sm hover:shadow-md p-5 transition-all flex flex-col justify-between gap-3">
-          <div class="flex items-start justify-between">
-            <div class="w-10 h-10 rounded-xl bg-parchment text-indigoDeep flex items-center justify-center "><i data-lucide="folder-plus" class="w-5 h-5"></i></div>
-            <span id="gram-count-gram_otros" class="px-2.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#0F766E] text-[11px] font-bold border border-[#E2E8F0]">0 items</span>
-          </div>
-          <div>
-            <h3 class="font-sans tracking-tight text-lg font-bold text-indigoDeep ">Otros</h3>
-            <p class="text-xs text-[#64748B] mt-1">Additional grammar worksheets, cheat sheets &amp; reference PDFs.</p>
-          </div>
-        </button>
-      </div>
+      <!-- Dynamic Gramática Container (renders Hub OR Nested Category View) -->
+      <div id="gramatica-dynamic-root" class="space-y-5"></div>
     </div>
 
     <!-- ======================================================= -->
@@ -1137,6 +1106,50 @@
             <i data-lucide="chevron-right" class="w-4 h-4 text-[#64748B]"></i>
           </button>
         </div>
+
+        <!-- Device Push Notifications Control (User can turn ON / OFF anytime) -->
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-[#CCFBF1] text-[#0F766E] flex items-center justify-center shrink-0">
+              <i data-lucide="bell" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-[#172554]">Device Notifications</div>
+              <div id="acc-push-status" class="text-xs text-[#64748B] truncate">Checking status...</div>
+            </div>
+          </div>
+          <button id="acc-push-toggle" type="button" aria-label="Toggle Device Notifications" class="w-11 h-6 rounded-full bg-stone-300 relative transition-colors flex items-center px-0.5 shrink-0">
+            <span id="acc-push-knob" class="w-5 h-5 rounded-full bg-white shadow transform transition-transform"></span>
+          </button>
+        </div>
+
+        <!-- Admin-Only: Send Push Notification to All Devices -->
+        <form id="acc-admin-push-form" class="hidden bg-white rounded-2xl border border-[#0F766E]/30 shadow-sm p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-xl bg-[#172554] text-white flex items-center justify-center">
+                <i data-lucide="megaphone" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="font-sans tracking-tight text-sm font-bold text-[#172554]">Send Notification to Users</h3>
+                <p id="adm-push-subcount" class="text-[11px] text-[#64748B]">Broadcast to subscribed devices</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-push-preset="book" class="adm-push-preset px-2.5 py-1 rounded-lg bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#172554] text-[11px] font-bold">New Book Uploaded</button>
+            <button type="button" data-push-preset="gram" class="adm-push-preset px-2.5 py-1 rounded-lg bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#172554] text-[11px] font-bold">New Gramática Data</button>
+            <button type="button" data-push-preset="quiz" class="adm-push-preset px-2.5 py-1 rounded-lg bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#172554] text-[11px] font-bold">New Quiz Ready</button>
+          </div>
+          <div class="space-y-2">
+            <input id="adm-push-title" type="text" required placeholder="Title (e.g. New Book Uploaded!)" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold focus:outline-none focus:border-[#0F766E] focus:bg-white" />
+            <textarea id="adm-push-body" rows="2" required placeholder="Message (e.g. Aula Internacional 3 PDF is now live in Library.)" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs focus:outline-none focus:border-[#0F766E] focus:bg-white"></textarea>
+          </div>
+          <p id="adm-push-status" class="hidden text-xs font-semibold rounded-xl px-3 py-2"></p>
+          <button id="adm-push-send-btn" type="submit" class="w-full py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i> Send Notification to All Devices
+          </button>
+        </form>
       </div>
 
       <!-- Sub-panel 1: Settings (Dark Mode + Install App Android/iOS) -->
@@ -1339,6 +1352,10 @@
       supabaseUrl: "",
       supabaseKey: "",
       supabaseActive: false,
+      vapidPublicKey: "",
+      pushSubscribed: false,
+      pushSupported: false,
+      pushSubCount: null,
       pollTimer: null,
 
       view: "home",
@@ -1348,6 +1365,9 @@
       showArchivedBooks: false,
       openAulaUnitId: null,
       openTenseId: null,
+      activeGramCatPath: [],
+      gramSearchQuery: "",
+      gramCategories: [],
 
       aulaBooks: JSON.parse(JSON.stringify(DEFAULT_AULA_BOOKS)),
       tenses: JSON.parse(JSON.stringify(DEFAULT_TENSES)),
@@ -1643,6 +1663,7 @@
         vocabPdfs: state.vocabPdfs,
         dictionaryPdfs: state.dictionaryPdfs,
         otrosPdfs: state.otrosPdfs,
+        gramCategories: state.gramCategories,
         cards: state.cards,
         usersLog: state.usersLog,
         cloudDbUrl: state.cloudDbUrl,
@@ -1806,6 +1827,17 @@
         .sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0));
     }
 
+    function normalizeGramCategories(rawCats) {
+      return toSafeArray(rawCats).map((c, idx) => ({
+        id: c.id || ("gc_" + Date.now().toString(36) + "_" + idx),
+        name: String(c.name || "Untitled Category").trim(),
+        items: toSafeArray(c.items).map((p, i) => normalizeLibItem(p, i)),
+        subcategories: normalizeGramCategories(c.subcategories),
+        created_at: c.created_at || Date.now(),
+        updated_at: c.updated_at || Date.now()
+      }));
+    }
+
     function normalizeLibItem(p, idx = 0) {
       const now = Date.now();
       const rawUrl = (p.google_drive_url || p.pdfDataUrl || "").trim();
@@ -1845,6 +1877,7 @@
       ["conectoresPdfs", "marcadoresPdfs", "rulesPdfs", "verbsPdfs", "gramOtrosPdfs", "vocabPdfs", "dictionaryPdfs", "otrosPdfs"].forEach(k => {
         if (saved[k] !== undefined) state[k] = toSafeArray(saved[k]).map((p, i) => normalizeLibItem(p, i));
       });
+      if (saved.gramCategories !== undefined) state.gramCategories = normalizeGramCategories(saved.gramCategories);
       if (saved.cards !== undefined) state.cards = toSafeArray(saved.cards);
       if (saved.usersLog !== undefined) state.usersLog = toSafeArray(saved.usersLog);
       state.cloudDbUrl = DEFAULT_CLOUD_DB_URL;
@@ -2229,6 +2262,20 @@
         });
       });
 
+      function walkGramCatsForContext(cats, prefix) {
+        toSafeArray(cats).forEach(cat => {
+          const pathName = prefix ? `${prefix} > ${cat.name}` : cat.name;
+          toSafeArray(cat.items).filter(p => isAdmin() || p.status !== "draft").forEach(p => {
+            const notes = `${p.title} ${p.description || ""} ${p.ai_notes || ""} ${p.pdfText || ""}`.trim();
+            if (!ql || (`${pathName} ${notes}`).toLowerCase().includes(ql)) {
+              if (notes) textContext += `\n[Gramática · ${pathName} - ${p.title}]: ${notes.slice(0, 800)}`;
+            }
+          });
+          walkGramCatsForContext(cat.subcategories, pathName);
+        });
+      }
+      walkGramCatsForContext(state.gramCategories, "");
+
       return { matches: matches.slice(0, 6), textContext: textContext.slice(0, 2200) };
     }
 
@@ -2353,6 +2400,9 @@
         const res = await fetch("/api/config", { cache: "no-store" });
         if (!res.ok) return;
         const cfg = await res.json();
+        if (cfg && cfg.vapidPublicKey) {
+          state.vapidPublicKey = cfg.vapidPublicKey;
+        }
         if (cfg && cfg.supabaseConfigured && cfg.supabaseUrl && cfg.supabasePublishableKey) {
           state.supabaseUrl = cfg.supabaseUrl.replace(/\/+$/, "");
           state.supabaseKey = cfg.supabasePublishableKey;
@@ -2547,6 +2597,7 @@
         activeAulaBookId: state.activeAulaBookId,
         openAulaUnitId: state.openAulaUnitId,
         openTenseId: state.openTenseId,
+        activeGramCatPath: state.activeGramCatPath,
         quizSubTab: state.quizSubTab,
         accountSub: state.accountSub
       };
@@ -2573,6 +2624,7 @@
         if (snap.activeAulaBookId !== undefined) state.activeAulaBookId = snap.activeAulaBookId;
         if (snap.openAulaUnitId !== undefined) state.openAulaUnitId = snap.openAulaUnitId;
         if (snap.openTenseId !== undefined) state.openTenseId = snap.openTenseId;
+        if (Array.isArray(snap.activeGramCatPath)) state.activeGramCatPath = snap.activeGramCatPath;
         if (snap.quizSubTab === "fc" || snap.quizSubTab === "quiz") state.quizSubTab = snap.quizSubTab;
         if (["main", "settings", "privacy", "subscription"].includes(snap.accountSub)) state.accountSub = snap.accountSub;
       } catch (e) {}
@@ -2608,7 +2660,14 @@
         const parent = state.activeFolder === "aula" ? "library" : (state.activeFolder === "tiempos" ? "gramatica" : (FOLDER_META[state.activeFolder]?.parent || "library"));
         state.view = parent; renderAll(); return true;
       }
-      if (state.view === "gramatica") { state.view = "library"; renderAll(); return true; }
+      if (state.view === "gramatica") {
+        if (Array.isArray(state.activeGramCatPath) && state.activeGramCatPath.length > 0) {
+          state.activeGramCatPath = state.activeGramCatPath.slice(0, -1);
+          renderAll();
+          return true;
+        }
+        state.view = "library"; renderAll(); return true;
+      }
       if (state.view !== "home") { state.view = "home"; renderAll(); return true; }
       return false;
     }
@@ -2628,6 +2687,7 @@
           state.activeAulaBookId = snap.activeAulaBookId ?? null;
           state.openAulaUnitId = snap.openAulaUnitId ?? null;
           state.openTenseId = snap.openTenseId ?? null;
+          state.activeGramCatPath = Array.isArray(snap.activeGramCatPath) ? snap.activeGramCatPath : [];
           state.quizSubTab = snap.quizSubTab || "quiz";
           state.accountSub = snap.accountSub || "main";
           renderAll();
@@ -2656,6 +2716,9 @@
         if (target === "account" && !opts.keepAccountSub) {
           state.accountSub = "main";
         }
+        if (target === "gramatica" && !opts.keepGramPath) {
+          state.activeGramCatPath = [];
+        }
       }
       saveNavState(true);
       renderAll();
@@ -2663,6 +2726,7 @@
     }
 
     function updateHeaderAndCounts() {
+      updatePushBannerVisibility();
       const aiStatusText = state.serverGroqActive ? "Gemini Live (All Users)" : (state.aiApiKey ? "Gemini AI Active" : "Smart Built-in");
       document.getElementById("drawer-ai-status").textContent = aiStatusText;
       document.getElementById("drawer-ai-key").value = state.aiApiKey || "";
@@ -2699,13 +2763,9 @@
       document.getElementById("lib-count-dictionary").textContent = `${state.dictionaryPdfs.length} items`;
       document.getElementById("lib-count-otros").textContent = `${state.otrosPdfs.length} items`;
 
-      const tenseTotal = state.tenses.reduce((s, t) => s + (t.items || []).length, 0);
-      document.getElementById("gram-count-tiempos").textContent = `${state.tenses.length} Tenses · ${tenseTotal} files`;
-      document.getElementById("gram-count-conectores").textContent = `${state.conectoresPdfs.length} items`;
-      document.getElementById("gram-count-marcadores").textContent = `${state.marcadoresPdfs.length} items`;
-      document.getElementById("gram-count-rules").textContent = `${state.rulesPdfs.length} items`;
-      document.getElementById("gram-count-verbs").textContent = `${state.verbsPdfs.length} items`;
-      document.getElementById("gram-count-gram_otros").textContent = `${state.gramOtrosPdfs.length} items`;
+      const gramCatCount = 2 + toSafeArray(state.gramCategories).length;
+      const libGramEl = document.getElementById("lib-count-gramatica");
+      if (libGramEl) libGramEl.textContent = `${gramCatCount} Categories`;
 
       document.getElementById("cs-db-url").value = state.cloudDbUrl || "";
       document.getElementById("cs-status-msg").textContent = state.cloudDbUrl ? `Connected: ${state.cloudDbUrl}` : "Not connected yet — saving locally on this device.";
@@ -2722,6 +2782,7 @@
         if (el) el.classList.toggle("hidden", state.view !== v);
       });
       updateHeaderAndCounts();
+      if (state.view === "gramatica") renderGramaticaView();
       if (state.view === "folder") renderFolderView();
       if (state.view === "quiz") renderQuizView();
       if (state.view === "account") renderAccountView();
@@ -3182,6 +3243,40 @@
             }
           }
           saveState(); updateHeaderAndCounts(); renderGenericFolder(ctx.folderKey);
+        } else if (ctx.mode === "gram_cat") {
+          const catNode = findGramCatByPath(ctx.catPath);
+          if (catNode) {
+            catNode.items = toSafeArray(catNode.items);
+            const finalUrl = rawUrl || uploadedDataUrl;
+            if (ex) {
+              const target = catNode.items.find(p => p.id === ex.id);
+              if (target) {
+                target.title = title;
+                target.description = desc;
+                target.tag = tag;
+                target.google_drive_url = rawUrl;
+                target.uploaded_file_url = uploadedDataUrl;
+                target.pdfDataUrl = finalUrl;
+                target.thumbnail_url = thumbUrl;
+                target.ai_notes = aiNotes;
+                target.fileName = fileName;
+                target.sizeLabel = sizeLabel;
+                target.pdfText = pdfText;
+                target.status = status;
+                target.updated_at = now;
+              }
+            } else {
+              catNode.items.unshift(normalizeLibItem({
+                id: "gc_doc_" + now.toString(36) + "_" + Math.random().toString(36).slice(2, 5),
+                title, description: desc, tag,
+                google_drive_url: rawUrl, uploaded_file_url: uploadedDataUrl,
+                pdfDataUrl: finalUrl, thumbnail_url: thumbUrl, ai_notes: aiNotes,
+                fileName, sizeLabel, pdfText, status, created_at: now, updated_at: now
+              }));
+            }
+            catNode.updated_at = now;
+          }
+          saveState(); updateHeaderAndCounts(); renderGramaticaView();
         }
 
         const syncRes = await pushCloud(true);
@@ -4010,6 +4105,737 @@
       if (window.lucide) lucide.createIcons();
     }
 
+
+    // =========================================================================
+    // 8B. GRAMÁTICA REDESIGN (SEARCH + 2 PERMANENT + UNLIMITED NESTED CATS)
+    // =========================================================================
+    function foldSpanishText(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function levenshteinDist(a, b) {
+      if (a === b) return 0;
+      if (!a.length) return b.length;
+      if (!b.length) return a.length;
+      const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+          );
+        }
+      }
+      return dp[a.length][b.length];
+    }
+
+    function fuzzyMatchesWord(queryToken, text) {
+      if (!queryToken) return false;
+      const hay = foldSpanishText(text);
+      if (!hay) return false;
+      if (hay.includes(queryToken)) return true;
+      if (queryToken.length < 4) return false;
+      const words = hay.split(/[^a-z0-9]+/).filter(w => w.length >= 3);
+      const maxDist = queryToken.length >= 7 ? 3 : 2;
+      for (const w of words) {
+        if (Math.abs(w.length - queryToken.length) <= maxDist && levenshteinDist(queryToken, w) <= maxDist) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function matchesGramSearch(rawQuery, ...fields) {
+      const qNorm = foldSpanishText(rawQuery);
+      if (!qNorm) return false;
+      const combined = fields.filter(Boolean).join(" ");
+      if (foldSpanishText(combined).includes(qNorm)) return true;
+      const tokens = qNorm.split(/\s+/).filter(Boolean);
+      return tokens.length > 0 && tokens.every(tok => fuzzyMatchesWord(tok, combined));
+    }
+
+    function findGramCatByPath(pathIds) {
+      const path = toSafeArray(pathIds);
+      if (!path.length) return null;
+      let list = toSafeArray(state.gramCategories);
+      let node = null;
+      for (const id of path) {
+        node = list.find(c => c.id === id) || null;
+        if (!node) return null;
+        list = toSafeArray(node.subcategories);
+      }
+      return node;
+    }
+
+    function getGramBreadcrumbNodes(pathIds) {
+      const path = toSafeArray(pathIds);
+      const nodes = [];
+      let list = toSafeArray(state.gramCategories);
+      for (const id of path) {
+        const found = list.find(c => c.id === id);
+        if (!found) break;
+        nodes.push(found);
+        list = toSafeArray(found.subcategories);
+      }
+      return nodes;
+    }
+
+    function countGramNodeItems(node) {
+      const admin = isAdmin();
+      const ownItems = toSafeArray(node.items).filter(p => admin || p.status !== "draft").length;
+      const subCount = toSafeArray(node.subcategories).reduce((sum, s) => sum + countGramNodeItems(s), 0);
+      return ownItems + subCount;
+    }
+
+    function searchGramaticaContent(rawQuery) {
+      const q = (rawQuery || "").trim();
+      if (!q) return [];
+      const admin = isAdmin();
+      const results = [];
+
+      // 1. Dynamic categories & nested subcategories + documents
+      function walkCats(cats, pathIds, pathNames) {
+        toSafeArray(cats).forEach(cat => {
+          const nextIds = [...pathIds, cat.id];
+          const nextNames = [...pathNames, cat.name];
+          const breadcrumb = nextNames.join(" › ");
+
+          if (matchesGramSearch(q, cat.name)) {
+            results.push({
+              kind: pathIds.length === 0 ? "Category" : "Subcategory",
+              title: cat.name,
+              sub: `Gramática › ${breadcrumb}`,
+              action: () => {
+                state.activeGramCatPath = nextIds;
+                saveNavState(true);
+                renderGramaticaView();
+              }
+            });
+          }
+
+          toSafeArray(cat.items).filter(p => admin || p.status !== "draft").forEach(p => {
+            if (matchesGramSearch(q, p.title, p.description, p.tag, p.fileName)) {
+              const url = p.google_drive_url || p.pdfDataUrl || "";
+              results.push({
+                kind: "Document",
+                title: p.title,
+                sub: `${breadcrumb}${p.description ? " · " + p.description : ""}`,
+                action: () => {
+                  if (url) openSavedPdf(url, p.title || p.fileName);
+                  else {
+                    state.activeGramCatPath = nextIds;
+                    saveNavState(true);
+                    renderGramaticaView();
+                  }
+                }
+              });
+            }
+          });
+
+          walkCats(cat.subcategories, nextIds, nextNames);
+        });
+      }
+      walkCats(state.gramCategories, [], []);
+
+      // 2. Permanent Category 1: Tiempos Verbales
+      if (matchesGramSearch(q, "Tiempos Verbales", "tenses")) {
+        results.push({
+          kind: "Category",
+          title: "Tiempos Verbales",
+          sub: "Gramática › Permanent Category",
+          action: () => navigate("folder:tiempos")
+        });
+      }
+      toSafeArray(state.tenses).forEach(t => {
+        if (matchesGramSearch(q, t.name, t.desc)) {
+          results.push({
+            kind: "Tense",
+            title: t.name,
+            sub: "Tiempos Verbales",
+            action: () => { state.openTenseId = t.id; navigate("folder:tiempos"); }
+          });
+        }
+        toSafeArray(t.items).filter(p => admin || p.status !== "draft").forEach(p => {
+          if (matchesGramSearch(q, p.title, p.description, p.tag, p.fileName)) {
+            const url = p.google_drive_url || p.pdfDataUrl || "";
+            results.push({
+              kind: "Document",
+              title: p.title,
+              sub: `Tiempos Verbales › ${t.name}`,
+              action: () => url ? openSavedPdf(url, p.title || p.fileName) : (state.openTenseId = t.id, navigate("folder:tiempos"))
+            });
+          }
+        });
+      });
+
+      // 3. Permanent Category 2: Otros (+ any legacy uploaded items in older Gramática arrays)
+      if (matchesGramSearch(q, "Otros", "extra")) {
+        results.push({
+          kind: "Category",
+          title: "Otros",
+          sub: "Gramática › Permanent Category",
+          action: () => navigate("folder:gram_otros")
+        });
+      }
+      const legacyFolders = [
+        { key: "gram_otros", label: "Otros", arr: "gramOtrosPdfs" },
+        { key: "conectores", label: "Conectores", arr: "conectoresPdfs" },
+        { key: "marcadores", label: "Marcadores Temporales", arr: "marcadoresPdfs" },
+        { key: "rules", label: "Grammar Rules", arr: "rulesPdfs" },
+        { key: "verbs", label: "Verbs", arr: "verbsPdfs" }
+      ];
+      legacyFolders.forEach(lf => {
+        toSafeArray(state[lf.arr]).filter(p => admin || p.status !== "draft").forEach(p => {
+          if (matchesGramSearch(q, p.title, p.description, p.tag, p.fileName, lf.label)) {
+            const url = p.google_drive_url || p.pdfDataUrl || "";
+            results.push({
+              kind: "Document",
+              title: p.title,
+              sub: `Gramática › ${lf.label}`,
+              action: () => url ? openSavedPdf(url, p.title || p.fileName) : navigate(`folder:${lf.key}`)
+            });
+          }
+        });
+      });
+
+      return results.slice(0, 20);
+    }
+
+    let activeGramCatModalCtx = null;
+
+    function openGramCatModal(ctx) {
+      if (!isAdmin()) return;
+      activeGramCatModalCtx = ctx;
+      const isRename = ctx.mode === "rename";
+      document.getElementById("gc-modal-heading").textContent = isRename
+        ? "Rename Category"
+        : (ctx.parentPath && ctx.parentPath.length ? "Create New Subcategory" : "Create New Category");
+      document.getElementById("gc-modal-sub").textContent = ctx.subtitle || "Gramática";
+      document.getElementById("gc-modal-name").value = isRename ? (ctx.currentName || "") : "";
+      document.getElementById("gc-modal-submit").textContent = isRename ? "Save Name" : "Create Category";
+      document.getElementById("gc-modal-error").classList.add("hidden");
+      document.getElementById("gram-cat-modal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("gc-modal-name").focus(), 40);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeGramCatModal() {
+      activeGramCatModalCtx = null;
+      document.getElementById("gram-cat-modal").classList.add("hidden");
+    }
+
+    function bindGramCatModalOnce() {
+      if (window._gramCatModalBound) return;
+      window._gramCatModalBound = true;
+      document.getElementById("gc-modal-close").addEventListener("click", closeGramCatModal);
+      document.getElementById("gc-modal-cancel").addEventListener("click", closeGramCatModal);
+      document.getElementById("gram-cat-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!isAdmin() || !activeGramCatModalCtx) return;
+        const errEl = document.getElementById("gc-modal-error");
+        errEl.classList.add("hidden");
+        const name = document.getElementById("gc-modal-name").value.trim();
+        if (!name) {
+          errEl.textContent = "Category name is required.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+
+        const ctx = activeGramCatModalCtx;
+        const btn = document.getElementById("gc-modal-submit");
+        btn.disabled = true;
+
+        if (ctx.mode === "rename") {
+          const target = findGramCatByPath(ctx.targetPath);
+          if (target) {
+            target.name = name;
+            target.updated_at = Date.now();
+          }
+        } else {
+          const parentNode = ctx.parentPath && ctx.parentPath.length ? findGramCatByPath(ctx.parentPath) : null;
+          const targetList = parentNode ? (parentNode.subcategories = toSafeArray(parentNode.subcategories)) : (state.gramCategories = toSafeArray(state.gramCategories));
+          const dup = targetList.find(c => foldSpanishText(c.name) === foldSpanishText(name));
+          if (dup) {
+            btn.disabled = false;
+            errEl.textContent = `"${name}" already exists here.`;
+            errEl.classList.remove("hidden");
+            return;
+          }
+          const now = Date.now();
+          targetList.push({
+            id: "gc_" + now.toString(36) + "_" + Math.random().toString(36).slice(2, 5),
+            name,
+            items: [],
+            subcategories: [],
+            created_at: now,
+            updated_at: now
+          });
+        }
+
+        saveState();
+        updateHeaderAndCounts();
+        renderGramaticaView();
+        const syncRes = await pushCloud(true);
+        btn.disabled = false;
+        closeGramCatModal();
+        showToast(syncRes.ok ? `"${name}" saved & synced!` : `"${name}" saved locally.`, syncRes.ok ? "ok" : "err");
+      });
+    }
+
+    function renderGramSearchResultsHtml(q) {
+      const results = searchGramaticaContent(q);
+      if (!q.trim()) return "";
+      if (results.length === 0) {
+        return `<div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 text-xs text-[#64748B]">No uploaded Gramática category or document matched "<strong>${esc(q)}</strong>".</div>`;
+      }
+      return `
+        <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">${results.length} Match${results.length === 1 ? "" : "es"} Found</div>
+          <div class="space-y-1.5">
+            ${results.map((r, i) => `
+              <button type="button" data-gram-res-idx="${i}" class="gram-search-res-btn w-full text-left px-3 py-2.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0F766E] flex items-center justify-between gap-2 transition-colors">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="px-2 py-0.5 rounded bg-[#172554] text-white text-[10px] font-bold uppercase">${esc(r.kind)}</span>
+                    <span class="font-bold text-xs sm:text-sm text-[#172554] truncate">${esc(r.title)}</span>
+                  </div>
+                  <div class="text-[11px] text-[#64748B] truncate mt-0.5">${esc(r.sub)}</div>
+                </div>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-[#0F766E] shrink-0"></i>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindGramSearchResultsEvents(rootEl, q) {
+      const results = searchGramaticaContent(q);
+      rootEl.querySelectorAll(".gram-search-res-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = results[Number(btn.dataset.gramResIdx)];
+          if (item && item.action) item.action();
+        });
+      });
+    }
+
+    function renderGramaticaView() {
+      bindEditorModalsOnce();
+      bindGramCatModalOnce();
+      state.gramCategories = normalizeGramCategories(state.gramCategories);
+
+      const root = document.getElementById("gramatica-dynamic-root");
+      const backBtn = document.getElementById("gram-back-btn");
+      const backLabel = document.getElementById("gram-back-label");
+      const admin = isAdmin();
+
+      const activePath = toSafeArray(state.activeGramCatPath);
+      const currentNode = activePath.length ? findGramCatByPath(activePath) : null;
+      if (activePath.length && !currentNode) {
+        state.activeGramCatPath = [];
+      }
+
+      if (!currentNode) {
+        // -------------------------------------------------------------------
+        // GRAMÁTICA HUB: SEARCH BAR + 2 PERMANENT SQUARE CARDS + RECT ROWS
+        // -------------------------------------------------------------------
+        if (backLabel) backLabel.textContent = "Back to Library";
+        if (backBtn) backBtn.onclick = () => navigate("library");
+
+        const tenseFilesTotal = toSafeArray(state.tenses).reduce((s, t) => s + toSafeArray(t.items).filter(p => admin || p.status !== "draft").length, 0);
+        const otrosCount = toSafeArray(state.gramOtrosPdfs).filter(p => admin || p.status !== "draft").length;
+        const cats = state.gramCategories;
+        const sq = state.gramSearchQuery || "";
+
+        root.innerHTML = `
+          <!-- Content Search Bar (Uploaded Gramática Content Only) -->
+          <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-3.5 sm:p-4 space-y-2.5">
+            <form id="gram-content-search-form" class="flex items-center gap-2">
+              <div class="relative flex-1 min-w-0">
+                <i data-lucide="search" class="w-4 h-4 text-[#0F766E] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="gram-content-search-input" type="text" value="${esc(sq)}" placeholder="Search uploaded grammar categories, PDFs & topics..." class="w-full pl-10 pr-8 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#0F766E] focus:bg-white" />
+                ${sq ? `<button id="gram-search-clear" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#172554]"><i data-lucide="x" class="w-4 h-4"></i></button>` : ""}
+              </div>
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold shrink-0">Search</button>
+            </form>
+            <div id="gram-content-search-results" class="${sq.trim() ? "" : "hidden"}">${renderGramSearchResultsHtml(sq)}</div>
+          </section>
+
+          <!-- Two Permanent Equal-Sized Square Categories -->
+          <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-2xl">
+            <button type="button" id="gram-perm-tiempos" class="group text-left ed-card rounded-2xl p-4 sm:p-5 aspect-square flex flex-col justify-between transition-all hover:border-[#0F766E]">
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-11 h-11 rounded-xl bg-[#172554] text-white flex items-center justify-center shadow-sm group-hover:bg-[#0F766E] transition-colors">
+                  <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <span class="px-2 py-0.5 rounded-md bg-[#CCFBF1] text-[#0F766E] text-[10px] sm:text-[11px] font-bold">${tenseFilesTotal} file${tenseFilesTotal === 1 ? "" : "s"}</span>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-sans tracking-tight text-base sm:text-lg font-bold text-[#172554] group-hover:text-[#0F766E] transition-colors">Tiempos Verbales</h3>
+                <p class="text-[11px] sm:text-xs text-[#64748B] mt-0.5 line-clamp-2">All Spanish verb tenses &amp; Drive resources</p>
+              </div>
+            </button>
+
+            <button type="button" id="gram-perm-otros" class="group text-left ed-card rounded-2xl p-4 sm:p-5 aspect-square flex flex-col justify-between transition-all hover:border-[#0F766E]">
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-11 h-11 rounded-xl bg-[#0F766E] text-white flex items-center justify-center shadow-sm group-hover:bg-[#172554] transition-colors">
+                  <i data-lucide="folder-open" class="w-5 h-5"></i>
+                </div>
+                <span class="px-2 py-0.5 rounded-md bg-[#F1F5F9] text-[#172554] text-[10px] sm:text-[11px] font-bold">${otrosCount} item${otrosCount === 1 ? "" : "s"}</span>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-sans tracking-tight text-base sm:text-lg font-bold text-[#172554] group-hover:text-[#0F766E] transition-colors">Otros</h3>
+                <p class="text-[11px] sm:text-xs text-[#64748B] mt-0.5 line-clamp-2">Additional grammar files &amp; Drive links</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Dynamic Rectangular Categories Section -->
+          <section class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Grammar Categories (${cats.length})</h3>
+              ${admin ? `
+                <button id="gram-create-cat-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold shadow-sm inline-flex items-center gap-1.5">
+                  <i data-lucide="plus" class="w-4 h-4"></i> + Create New Category
+                </button>
+              ` : ""}
+            </div>
+
+            ${cats.length === 0 ? `
+              <div class="bg-white rounded-2xl border border-dashed border-[#CBD5E1] p-6 text-center text-xs text-[#64748B]">
+                No custom grammar categories yet.${admin ? ` Tap <strong>+ Create New Category</strong> to add one.` : ""}
+              </div>
+            ` : `
+              <div class="space-y-2">
+                ${cats.map(c => {
+                  const total = countGramNodeItems(c);
+                  const subLen = toSafeArray(c.subcategories).length;
+                  return `
+                    <div data-open-gcat="${esc(c.id)}" class="gram-cat-row bg-white rounded-xl border border-[#E2E8F0] hover:border-[#0F766E] hover:shadow-sm px-4 py-3 flex items-center justify-between gap-3 cursor-pointer transition-all">
+                      <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-8 h-8 rounded-lg bg-[#F1F5F9] text-[#172554] flex items-center justify-center shrink-0">
+                          <i data-lucide="folder" class="w-4 h-4 text-[#0F766E]"></i>
+                        </div>
+                        <span class="font-sans font-bold text-sm sm:text-base text-[#172554] truncate">${esc(c.name)}</span>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-[11px] font-semibold text-[#64748B] hidden sm:inline">${subLen ? `${subLen} sub · ` : ""}${total} item${total === 1 ? "" : "s"}</span>
+                        ${admin ? `
+                          <button type="button" data-rename-gcat="${esc(c.id)}" class="gram-rename-cat px-2 py-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#172554] text-[#172554] text-[10px] font-bold">Rename</button>
+                          <button type="button" data-del-gcat="${esc(c.id)}" class="gram-del-cat px-2 py-1 rounded-lg border border-[#DC2626]/30 bg-[#FEE2E2] text-[#DC2626] text-[10px] font-bold">Delete</button>
+                        ` : ""}
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-[#0F766E]"></i>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `}
+          </section>
+        `;
+
+        // Search bindings (live + submit)
+        const sForm = document.getElementById("gram-content-search-form");
+        const sInp = document.getElementById("gram-content-search-input");
+        const sResBox = document.getElementById("gram-content-search-results");
+        const updateSearchUI = (val) => {
+          state.gramSearchQuery = val;
+          if (!val.trim()) {
+            sResBox.classList.add("hidden");
+            sResBox.innerHTML = "";
+            return;
+          }
+          sResBox.classList.remove("hidden");
+          sResBox.innerHTML = renderGramSearchResultsHtml(val);
+          bindGramSearchResultsEvents(sResBox, val);
+          if (window.lucide) lucide.createIcons();
+        };
+        if (sInp) sInp.addEventListener("input", () => updateSearchUI(sInp.value));
+        if (sForm) sForm.addEventListener("submit", e => { e.preventDefault(); updateSearchUI(sInp.value); });
+        const sClr = document.getElementById("gram-search-clear");
+        if (sClr) sClr.addEventListener("click", () => { sInp.value = ""; updateSearchUI(""); renderGramaticaView(); });
+        if (sq.trim()) bindGramSearchResultsEvents(sResBox, sq);
+
+        // Permanent card clicks
+        document.getElementById("gram-perm-tiempos").addEventListener("click", () => navigate("folder:tiempos"));
+        document.getElementById("gram-perm-otros").addEventListener("click", () => navigate("folder:gram_otros"));
+
+        // Admin Create Category
+        const createBtn = document.getElementById("gram-create-cat-btn");
+        if (createBtn) createBtn.addEventListener("click", () => openGramCatModal({ mode: "create", parentPath: [], subtitle: "Gramática" }));
+
+        // Open dynamic category
+        root.querySelectorAll(".gram-cat-row").forEach(row => row.addEventListener("click", e => {
+          if (e.target.closest(".gram-rename-cat, .gram-del-cat")) return;
+          state.activeGramCatPath = [row.dataset.openGcat];
+          saveNavState(true);
+          renderGramaticaView();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }));
+
+        // Rename root dynamic category
+        root.querySelectorAll(".gram-rename-cat").forEach(btn => btn.addEventListener("click", e => {
+          e.stopPropagation();
+          const c = state.gramCategories.find(x => x.id === btn.dataset.renameGcat);
+          if (c) openGramCatModal({ mode: "rename", targetPath: [c.id], currentName: c.name, subtitle: "Gramática" });
+        }));
+
+        // Delete root dynamic category (2-tap confirmation)
+        root.querySelectorAll(".gram-del-cat").forEach(btn => btn.addEventListener("click", async e => {
+          e.stopPropagation();
+          if (!isAdmin()) return;
+          if (btn.dataset.armed === "1") {
+            const cid = btn.dataset.delGcat;
+            state.gramCategories = state.gramCategories.filter(x => x.id !== cid);
+            saveState(); updateHeaderAndCounts(); renderGramaticaView();
+            await pushCloud(true);
+            showToast("Category deleted!");
+          } else {
+            btn.dataset.armed = "1";
+            btn.textContent = "Confirm?";
+            btn.className = "gram-del-cat px-2 py-1 rounded-lg bg-[#DC2626] text-white text-[10px] font-bold";
+            setTimeout(() => {
+              if (btn.isConnected && btn.dataset.armed === "1") {
+                btn.dataset.armed = "0";
+                btn.textContent = "Delete";
+                btn.className = "gram-del-cat px-2 py-1 rounded-lg border border-[#DC2626]/30 bg-[#FEE2E2] text-[#DC2626] text-[10px] font-bold";
+              }
+            }, 4000);
+          }
+        }));
+
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      // ---------------------------------------------------------------------
+      // NESTED CATEGORY / SUBCATEGORY VIEW (UNLIMITED DEPTH)
+      // ---------------------------------------------------------------------
+      const crumbs = getGramBreadcrumbNodes(activePath);
+      const parentName = crumbs.length > 1 ? crumbs[crumbs.length - 2].name : "Gramática";
+      if (backLabel) backLabel.textContent = `Back to ${parentName}`;
+      if (backBtn) backBtn.onclick = () => {
+        state.activeGramCatPath = activePath.slice(0, -1);
+        saveNavState(true);
+        renderGramaticaView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      const subcats = toSafeArray(currentNode.subcategories);
+      const docs = toSafeArray(currentNode.items).filter(p => admin || p.status !== "draft");
+      const fullCrumbTitle = crumbs.map(n => n.name).join(" › ");
+
+      root.innerHTML = `
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4 sm:p-5 space-y-4">
+          <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#64748B] flex-wrap">
+            <button type="button" id="gram-bc-root" class="hover:text-[#172554]">Gramática</button>
+            ${crumbs.map((node, idx) => `
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              ${idx === crumbs.length - 1
+                ? `<span class="text-[#0F766E]">${esc(node.name)}</span>`
+                : `<button type="button" data-bc-depth="${idx + 1}" class="gram-bc-node hover:text-[#172554]">${esc(node.name)}</button>`
+              }
+            `).join("")}
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h2 class="font-sans tracking-tight text-xl sm:text-2xl font-bold text-[#172554] truncate">${esc(currentNode.name)}</h2>
+              <p class="text-xs text-[#64748B] mt-0.5">${subcats.length} subcategor${subcats.length === 1 ? "y" : "ies"} · ${docs.length} document${docs.length === 1 ? "" : "s"}</p>
+            </div>
+            ${admin ? `
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button id="gram-cur-upload-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold inline-flex items-center gap-1.5">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Data
+                </button>
+                <button id="gram-cur-subcat-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold inline-flex items-center gap-1.5">
+                  <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i> Create New Subcategory
+                </button>
+                <button id="gram-cur-rename-btn" type="button" class="px-3 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#172554] text-xs font-bold">Rename</button>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+
+        <!-- Subcategories (Rectangular Rows) -->
+        ${subcats.length > 0 ? `
+          <section class="space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Subcategories (${subcats.length})</h3>
+            <div class="space-y-2">
+              ${subcats.map(sc => {
+                const scTotal = countGramNodeItems(sc);
+                return `
+                  <div data-open-gsub="${esc(sc.id)}" class="gram-sub-row bg-white rounded-xl border border-[#E2E8F0] hover:border-[#0F766E] hover:shadow-sm px-4 py-3 flex items-center justify-between gap-3 cursor-pointer transition-all">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-8 h-8 rounded-lg bg-[#CCFBF1] text-[#0F766E] flex items-center justify-center shrink-0">
+                        <i data-lucide="folder" class="w-4 h-4"></i>
+                      </div>
+                      <span class="font-sans font-bold text-sm text-[#172554] truncate">${esc(sc.name)}</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="text-[11px] font-semibold text-[#64748B] hidden sm:inline">${scTotal} item${scTotal === 1 ? "" : "s"}</span>
+                      ${admin ? `
+                        <button type="button" data-rename-gsub="${esc(sc.id)}" class="gram-rename-sub px-2 py-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#172554] text-[10px] font-bold">Rename</button>
+                        <button type="button" data-del-gsub="${esc(sc.id)}" class="gram-del-sub px-2 py-1 rounded-lg border border-[#DC2626]/30 bg-[#FEE2E2] text-[#DC2626] text-[10px] font-bold">Delete</button>
+                      ` : ""}
+                      <i data-lucide="arrow-right" class="w-4 h-4 text-[#0F766E]"></i>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        ` : ""}
+
+        <!-- Uploaded Documents inside this Category -->
+        <section class="space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Uploaded Documents (${docs.length})</h3>
+          ${docs.length === 0 ? `
+            <div class="bg-white rounded-2xl border border-dashed border-[#CBD5E1] p-6 text-center text-xs text-[#64748B]">
+              No documents uploaded in <strong>${esc(currentNode.name)}</strong> yet.${admin ? ` Tap <strong>Upload Data</strong> above to attach a PDF or Google Drive link.` : ""}
+            </div>
+          ` : `
+            <div class="space-y-2.5">
+              ${docs.map(p => {
+                const dLink = parseDriveLinks(p.google_drive_url || p.pdfDataUrl || "");
+                return `
+                  <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3 min-w-0">
+                      ${p.thumbnail_url
+                        ? `<img src="${esc(p.thumbnail_url)}" alt="" class="w-11 h-11 rounded-xl object-cover border border-[#E2E8F0] shrink-0" />`
+                        : `<div class="w-10 h-10 rounded-xl bg-[#CCFBF1] text-[#0F766E] flex items-center justify-center shrink-0"><i data-lucide="file-text" class="w-5 h-5"></i></div>`}
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          ${p.tag ? `<span class="px-2 py-0.5 rounded-md bg-[#172554] text-white text-[10px] font-bold uppercase">${esc(p.tag)}</span>` : ""}
+                          ${dLink && dLink.isDrive ? `<span class="px-2 py-0.5 rounded-md bg-[#CCFBF1] text-[#0F766E] text-[10px] font-bold">Google Drive</span>` : ""}
+                          ${admin && p.status === "draft" ? `<span class="px-2 py-0.5 rounded-md bg-[#FEF3C7] text-[#B45309] text-[10px] font-bold uppercase">Draft</span>` : ""}
+                        </div>
+                        <h4 class="font-sans tracking-tight text-base font-bold text-[#172554] mt-0.5 truncate">${esc(p.title)}</h4>
+                        ${p.description ? `<p class="text-xs text-[#64748B] mt-0.5">${esc(p.description)}</p>` : ""}
+                        <p class="text-[11px] text-[#64748B] truncate">${esc(p.fileName)} ${p.sizeLabel ? `· ${esc(p.sizeLabel)}` : ""}</p>
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                      <button data-open-gdoc="${esc(p.id)}" type="button" class="gc-open-doc px-3 py-1.5 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> Open</button>
+                      ${dLink ? `<a href="${esc(dLink.viewUrl)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0F766E] text-[#0F766E] text-xs font-bold inline-flex items-center gap-1"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Drive</a>` : ""}
+                      ${!(dLink && dLink.isFolder) ? `<button data-dl-gdoc="${esc(p.id)}" type="button" class="gc-dl-doc px-3 py-1.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="${downloadedPdfIds.has(p.id) ? "check-circle-2" : "download"}" class="w-3.5 h-3.5"></i> ${downloadedPdfIds.has(p.id) ? "Saved" : "Download"}</button>` : ""}
+                      ${admin ? `
+                        <button data-edit-gdoc="${esc(p.id)}" type="button" class="gc-edit-doc px-2.5 py-1.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#172554] text-[#172554] text-[11px] font-bold">Edit</button>
+                        <button data-del-gdoc="${esc(p.id)}" type="button" class="gc-del-doc px-2.5 py-1.5 rounded-xl border border-[#DC2626]/30 bg-[#FEE2E2] text-[#DC2626] text-[11px] font-bold">Delete</button>
+                      ` : ""}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `}
+        </section>
+      `;
+
+      // Breadcrumb clicks
+      document.getElementById("gram-bc-root").addEventListener("click", () => {
+        state.activeGramCatPath = [];
+        saveNavState(true);
+        renderGramaticaView();
+      });
+      root.querySelectorAll(".gram-bc-node").forEach(b => b.addEventListener("click", () => {
+        state.activeGramCatPath = activePath.slice(0, Number(b.dataset.bcDepth));
+        saveNavState(true);
+        renderGramaticaView();
+      }));
+
+      // Admin actions on current category
+      const upBtn = document.getElementById("gram-cur-upload-btn");
+      if (upBtn) upBtn.addEventListener("click", () => {
+        openResourceEditorModal({ mode: "gram_cat", catPath: [...activePath], subtitle: `Gramática › ${fullCrumbTitle}` });
+      });
+      const subBtn = document.getElementById("gram-cur-subcat-btn");
+      if (subBtn) subBtn.addEventListener("click", () => {
+        openGramCatModal({ mode: "create", parentPath: [...activePath], subtitle: `Inside: ${fullCrumbTitle}` });
+      });
+      const renBtn = document.getElementById("gram-cur-rename-btn");
+      if (renBtn) renBtn.addEventListener("click", () => {
+        openGramCatModal({ mode: "rename", targetPath: [...activePath], currentName: currentNode.name, subtitle: `Gramática › ${fullCrumbTitle}` });
+      });
+
+      // Subcategory row events
+      root.querySelectorAll(".gram-sub-row").forEach(row => row.addEventListener("click", e => {
+        if (e.target.closest(".gram-rename-sub, .gram-del-sub")) return;
+        state.activeGramCatPath = [...activePath, row.dataset.openGsub];
+        saveNavState(true);
+        renderGramaticaView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
+      root.querySelectorAll(".gram-rename-sub").forEach(btn => btn.addEventListener("click", e => {
+        e.stopPropagation();
+        const sc = subcats.find(x => x.id === btn.dataset.renameGsub);
+        if (sc) openGramCatModal({ mode: "rename", targetPath: [...activePath, sc.id], currentName: sc.name, subtitle: `Gramática › ${fullCrumbTitle}` });
+      }));
+      root.querySelectorAll(".gram-del-sub").forEach(btn => btn.addEventListener("click", async e => {
+        e.stopPropagation();
+        if (!isAdmin()) return;
+        if (btn.dataset.armed === "1") {
+          currentNode.subcategories = toSafeArray(currentNode.subcategories).filter(x => x.id !== btn.dataset.delGsub);
+          saveState(); updateHeaderAndCounts(); renderGramaticaView();
+          await pushCloud(true);
+          showToast("Subcategory deleted!");
+        } else {
+          btn.dataset.armed = "1";
+          btn.textContent = "Confirm?";
+          btn.className = "gram-del-sub px-2 py-1 rounded-lg bg-[#DC2626] text-white text-[10px] font-bold";
+          setTimeout(() => {
+            if (btn.isConnected && btn.dataset.armed === "1") {
+              btn.dataset.armed = "0";
+              btn.textContent = "Delete";
+              btn.className = "gram-del-sub px-2 py-1 rounded-lg border border-[#DC2626]/30 bg-[#FEE2E2] text-[#DC2626] text-[10px] font-bold";
+            }
+          }, 4000);
+        }
+      }));
+
+      // Document events
+      root.querySelectorAll(".gc-open-doc").forEach(b => b.addEventListener("click", () => {
+        const p = docs.find(x => x.id === b.dataset.openGdoc);
+        if (p) openSavedPdf(p.google_drive_url || p.pdfDataUrl, p.title || p.fileName);
+      }));
+      root.querySelectorAll(".gc-dl-doc").forEach(b => b.addEventListener("click", () => {
+        const p = docs.find(x => x.id === b.dataset.dlGdoc);
+        if (p) downloadFileToDevice(p.id, p.google_drive_url || p.pdfDataUrl, p.fileName, () => renderGramaticaView());
+      }));
+      root.querySelectorAll(".gc-edit-doc").forEach(b => b.addEventListener("click", () => {
+        const p = docs.find(x => x.id === b.dataset.editGdoc);
+        if (p) openResourceEditorModal({ mode: "gram_cat", catPath: [...activePath], existing: p, subtitle: `Gramática › ${fullCrumbTitle}` });
+      }));
+      root.querySelectorAll(".gc-del-doc").forEach(b => b.addEventListener("click", async () => {
+        if (!isAdmin()) return;
+        if (b.dataset.armed === "1") {
+          currentNode.items = toSafeArray(currentNode.items).filter(x => x.id !== b.dataset.delGdoc);
+          saveState(); updateHeaderAndCounts(); renderGramaticaView();
+          await pushCloud(true);
+          showToast("Document deleted!");
+        } else {
+          b.dataset.armed = "1";
+          b.textContent = "Confirm?";
+          b.className = "gc-del-doc px-2.5 py-1.5 rounded-xl bg-[#DC2626] text-white text-[11px] font-bold";
+          setTimeout(() => {
+            if (b.isConnected && b.dataset.armed === "1") {
+              b.dataset.armed = "0";
+              b.textContent = "Delete";
+              b.className = "gc-del-doc px-2.5 py-1.5 rounded-xl border border-[#DC2626]/30 bg-[#FEE2E2] text-[#DC2626] text-[11px] font-bold";
+            }
+          }, 4000);
+        }
+      }));
+
+      if (window.lucide) lucide.createIcons();
+    }
+
     function renderFolderView() {
       const k = state.activeFolder;
       const backBtn = document.getElementById("folder-back-btn");
@@ -4352,6 +5178,167 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
       renderDontConfuseCard();
     }
 
+    // =========================================================================
+    // WEB PUSH NOTIFICATIONS (SUPABASE + VERCEL)
+    // =========================================================================
+    const PUSH_DISMISS_KEY = "hablaflow_push_dismissed_v1";
+    const PUSH_OPTOUT_KEY = "hablaflow_push_optout_v1";
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+      const rawData = window.atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+      return outputArray;
+    }
+
+    async function getActivePushSubscription() {
+      if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+        state.pushSupported = false;
+        state.pushSubscribed = false;
+        return null;
+      }
+      state.pushSupported = true;
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        const sub = await reg.pushManager.getSubscription();
+        state.pushSubscribed = Boolean(sub);
+        return sub;
+      } catch (e) {
+        state.pushSubscribed = false;
+        return null;
+      }
+    }
+
+    function updatePushBannerVisibility() {
+      const banner = document.getElementById("push-enable-banner");
+      if (!banner) return;
+      let dismissed = false;
+      try { dismissed = localStorage.getItem(PUSH_DISMISS_KEY) === "1"; } catch (e) {}
+      const supported = ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window);
+      const denied = supported && Notification.permission === "denied";
+      const shouldShow = Boolean(state.user) && supported && !state.pushSubscribed && !denied && !dismissed;
+      banner.classList.toggle("hidden", !shouldShow);
+      if (shouldShow && window.lucide) lucide.createIcons();
+    }
+
+    function updateAccountPushUI() {
+      const statusEl = document.getElementById("acc-push-status");
+      const toggleEl = document.getElementById("acc-push-toggle");
+      const knobEl = document.getElementById("acc-push-knob");
+      if (!statusEl || !toggleEl || !knobEl) return;
+
+      const supported = ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window);
+      if (!supported) {
+        statusEl.textContent = "Not supported in this browser (on iPhone, Add to Home Screen first)";
+        toggleEl.disabled = true;
+        toggleEl.className = "w-11 h-6 rounded-full bg-stone-200 relative flex items-center px-0.5 shrink-0 opacity-60 cursor-not-allowed";
+        knobEl.style.transform = "translateX(0px)";
+        return;
+      }
+      toggleEl.disabled = false;
+      if (Notification.permission === "denied") {
+        statusEl.textContent = "Blocked in browser settings — allow notifications to turn on";
+        toggleEl.className = "w-11 h-6 rounded-full bg-stone-300 relative transition-colors flex items-center px-0.5 shrink-0";
+        knobEl.style.transform = "translateX(0px)";
+      } else if (state.pushSubscribed) {
+        statusEl.textContent = "Enabled — you will receive upload alerts on this device";
+        toggleEl.className = "w-11 h-6 rounded-full bg-[#0F766E] relative transition-colors flex items-center px-0.5 shrink-0";
+        knobEl.style.transform = "translateX(20px)";
+      } else {
+        statusEl.textContent = "Off — tap to enable upload notifications";
+        toggleEl.className = "w-11 h-6 rounded-full bg-stone-300 relative transition-colors flex items-center px-0.5 shrink-0";
+        knobEl.style.transform = "translateX(0px)";
+      }
+    }
+
+    async function enableDevicePush() {
+      if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+        showToast("On iPhone, tap Share → Add to Home Screen first to enable notifications.", "err");
+        return false;
+      }
+      try {
+        if (!state.vapidPublicKey) {
+          const cfgRes = await fetch("/api/notify", { cache: "no-store" });
+          if (cfgRes.ok) {
+            const d = await cfgRes.json();
+            if (d.vapidPublicKey) state.vapidPublicKey = d.vapidPublicKey;
+          }
+        }
+        if (!state.vapidPublicKey) {
+          showToast("Push notifications are not configured on the server yet.", "err");
+          return false;
+        }
+        const perm = await Notification.requestPermission();
+        if (perm !== "granted") {
+          showToast("Notification permission was not granted.", "err");
+          updatePushBannerVisibility();
+          updateAccountPushUI();
+          return false;
+        }
+        const reg = await navigator.serviceWorker.ready;
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(state.vapidPublicKey)
+          });
+        }
+        const res = await fetch("/api/notify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "subscribe",
+            subscription: sub.toJSON ? sub.toJSON() : sub,
+            username: state.user ? (state.user.username || state.user.name || "") : "",
+            role: isAdmin() ? "admin" : "student"
+          })
+        });
+        if (!res.ok) throw new Error("Failed to save subscription");
+        state.pushSubscribed = true;
+        try {
+          localStorage.removeItem(PUSH_DISMISS_KEY);
+          localStorage.removeItem(PUSH_OPTOUT_KEY);
+        } catch (e) {}
+        updatePushBannerVisibility();
+        updateAccountPushUI();
+        showToast("Notifications enabled on this device!");
+        return true;
+      } catch (err) {
+        showToast("Could not enable notifications right now.", "err");
+        return false;
+      }
+    }
+
+    async function disableDevicePush() {
+      try {
+        const sub = await getActivePushSubscription();
+        if (sub) {
+          const endpoint = sub.endpoint;
+          await sub.unsubscribe();
+          await fetch("/api/notify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "unsubscribe", endpoint })
+          }).catch(() => {});
+        }
+        state.pushSubscribed = false;
+        try { localStorage.setItem(PUSH_OPTOUT_KEY, "1"); } catch (e) {}
+        updatePushBannerVisibility();
+        updateAccountPushUI();
+        showToast("Device notifications turned off.");
+      } catch (e) {
+        showToast("Could not turn off notifications.", "err");
+      }
+    }
+
+    async function refreshPushState() {
+      await getActivePushSubscription();
+      updatePushBannerVisibility();
+      updateAccountPushUI();
+    }
+
     function renderAccountView() {
       const name = state.user ? state.user.name : "@student";
       const rawUser = state.user ? String(state.user.username || state.user.name || "").replace(/^@+/, "") : "student";
@@ -4414,6 +5401,21 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
       if (isAdmin()) {
         document.getElementById("acc-sub-title-input").value = state.subscriptionTitle || "";
         document.getElementById("acc-sub-body-input").value = state.subscriptionBody || "";
+      }
+      updateAccountPushUI();
+      const admPushForm = document.getElementById("acc-admin-push-form");
+      if (admPushForm) {
+        admPushForm.classList.toggle("hidden", !isAdmin());
+        if (isAdmin() && window.location.protocol.startsWith("http")) {
+          fetch("/api/notify", { cache: "no-store" })
+            .then(r => r.ok ? r.json() : null)
+            .then(d => {
+              const cntEl = document.getElementById("adm-push-subcount");
+              if (cntEl && d && typeof d.subscriberCount === "number") {
+                cntEl.textContent = `${d.subscriberCount} subscribed device(s)`;
+              }
+            }).catch(() => {});
+        }
       }
       if (window.lucide) lucide.createIcons();
     }
@@ -4782,6 +5784,74 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
         applyDarkMode(!document.body.classList.contains("dark-mode"));
       });
 
+      // Push Notification Banner & Account Toggle & Admin Sender
+      const pushBannerEnable = document.getElementById("push-banner-enable-btn");
+      if (pushBannerEnable) pushBannerEnable.addEventListener("click", () => { enableDevicePush(); });
+      const pushBannerClose = document.getElementById("push-banner-close-btn");
+      if (pushBannerClose) pushBannerClose.addEventListener("click", () => {
+        try { localStorage.setItem(PUSH_DISMISS_KEY, "1"); } catch (e) {}
+        updatePushBannerVisibility();
+      });
+      const accPushToggle = document.getElementById("acc-push-toggle");
+      if (accPushToggle) accPushToggle.addEventListener("click", async () => {
+        if (state.pushSubscribed) await disableDevicePush();
+        else await enableDevicePush();
+      });
+      document.querySelectorAll(".adm-push-preset").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const t = document.getElementById("adm-push-title");
+          const b = document.getElementById("adm-push-body");
+          if (btn.dataset.pushPreset === "book") {
+            t.value = "New Book Uploaded!";
+            b.value = "A new Spanish book has been added to Library. Open HablaFlow to read it.";
+          } else if (btn.dataset.pushPreset === "gram") {
+            t.value = "New Gramática Notes Uploaded!";
+            b.value = "Fresh grammar material has been uploaded in the Gramática section.";
+          } else if (btn.dataset.pushPreset === "quiz") {
+            t.value = "New Quiz Available!";
+            b.value = "Test your Spanish with newly added practice questions on HablaFlow.";
+          }
+        });
+      });
+      const admPushForm = document.getElementById("acc-admin-push-form");
+      if (admPushForm) admPushForm.addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!isAdmin()) return;
+        const title = document.getElementById("adm-push-title").value.trim();
+        const message = document.getElementById("adm-push-body").value.trim();
+        const statusEl = document.getElementById("adm-push-status");
+        const sendBtn = document.getElementById("adm-push-send-btn");
+        if (!title || !message) return;
+        sendBtn.disabled = true;
+        statusEl.classList.add("hidden");
+        try {
+          const res = await fetch("/api/notify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "send",
+              adminPassword: ADMIN_PASSWORD,
+              title,
+              message,
+              url: "/"
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "Send failed");
+          statusEl.className = "text-xs font-semibold rounded-xl px-3 py-2 bg-[#DCFCE7] text-[#15803D] border border-[#15803D]/20";
+          statusEl.textContent = `Notification sent to ${data.sent} of ${data.total} subscribed device(s).`;
+          statusEl.classList.remove("hidden");
+          document.getElementById("adm-push-title").value = "";
+          document.getElementById("adm-push-body").value = "";
+        } catch (err) {
+          statusEl.className = "text-xs font-semibold rounded-xl px-3 py-2 bg-[#FEE2E2] text-[#DC2626] border border-[#DC2626]/20";
+          statusEl.textContent = err.message || "Could not send notification.";
+          statusEl.classList.remove("hidden");
+        } finally {
+          sendBtn.disabled = false;
+        }
+      });
+
       document.getElementById("acc-install-app-btn").addEventListener("click", async () => {
         const guide = document.getElementById("acc-install-guide");
         if (deferredInstallPrompt) {
@@ -4945,6 +6015,7 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
       renderAll();
       restoreSavedAiSearches();
       await initSupabaseConfig();
+      await refreshPushState();
       pullCloud(true);
       sendPresenceHeartbeat();
       startPolling();

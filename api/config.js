@@ -6,10 +6,13 @@ module.exports = async function handler(req, res) {
 
   const supabaseUrl = (process.env.SUPABASE_URL || "").trim().replace(/\/+$/, "");
   const supabasePublishableKey = (process.env.SUPABASE_PUBLISHABLE_KEY || "").trim();
+  const vapidPublicKey = (process.env.VAPID_PUBLIC_KEY || "").trim();
 
   return res.status(200).json({
     supabaseConfigured: Boolean(supabaseUrl && supabasePublishableKey),
     supabaseUrl: supabaseUrl || "",
-    supabasePublishableKey: supabasePublishableKey || ""
+    supabasePublishableKey: supabasePublishableKey || "",
+    pushConfigured: Boolean(vapidPublicKey && process.env.VAPID_PRIVATE_KEY),
+    vapidPublicKey: vapidPublicKey || ""
   });
 };
