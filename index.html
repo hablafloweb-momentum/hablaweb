@@ -96,17 +96,118 @@
     body.dark-mode .dc-box-b { background-color: rgba(220, 38, 38, 0.16) !important; border-color: rgba(248, 113, 113, 0.28) !important; }
     body.dark-mode .acc-row:hover { background-color: #334155 !important; }
 
-    /* Dark Mode Theme */
-    body.dark-mode, html.dark-mode { background-color: #0B1120 !important; color: #F8FAFC !important; }
-    body.dark-mode .bg-ivory, body.dark-mode .bg-ivory\/95, body.dark-mode .bg-ivory\/70, body.dark-mode .bg-ivory\/60, body.dark-mode .bg-ivory\/50 { background-color: #111827 !important; color: #F8FAFC !important; }
-    body.dark-mode .bg-white, body.dark-mode .bg-white\/95, body.dark-mode .ed-card { background-color: #1E293B !important; color: #F8FAFC !important; border-color: #334155 !important; }
-    body.dark-mode .bg-parchment, body.dark-mode .bg-parchment\/60 { background-color: #1E293B !important; color: #E2E8F0 !important; }
-    body.dark-mode .text-indigoDeep, body.dark-mode .text-\[\#172554\], body.dark-mode .text-\[\#0F172A\] { color: #F8FAFC !important; }
-    body.dark-mode .text-[#475569], body.dark-mode .text-[#64748B], body.dark-mode .text-[#0F172A], body.dark-mode .text-slate-500, body.dark-mode .text-slate-600 { color: #94A3B8 !important; }
-    body.dark-mode .border-[#E2E8F0], body.dark-mode .border-slate-200, body.dark-mode .border-\[\#E2E8F0\], body.dark-mode .divide-[#E2E8F0] > * + * { border-color: #334155 !important; }
-    body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background-color: #0F172A !important; color: #F8FAFC !important; border-color: #334155 !important; }
-    body.dark-mode .bg-\[\#F8FAFC\], body.dark-mode .bg-\[\#F1F5F9\] { background-color: #0F172A !important; color: #E2E8F0 !important; }
-    body.dark-mode .hover\:bg-parchment:hover, body.dark-mode .hover\:bg-ivory\/60:hover, body.dark-mode .hover\:bg-\[\#F8FAFC\]:hover { background-color: #334155 !important; }
+    /* Complete Midnight Blue + Teal Dark Mode (ONLY active when body.dark-mode is toggled ON) */
+    body.dark-mode {
+      --dm-bg: #101A36;
+      --dm-bg-2: #14213D;
+      --dm-card: #192747;
+      --dm-elevated: #243654;
+      --dm-navy: #263B66;
+      --dm-teal: #42B7A5;
+      --dm-teal-light: #75D4C4;
+      --dm-gold: #F2C66D;
+      --dm-text: #E8EEF8;
+      --dm-text-2: #AAB8CE;
+      --dm-muted: #8292AA;
+      --dm-border: #30415F;
+      --dm-success: #4DBB85;
+      --dm-error: #F07878;
+      background-color: var(--dm-bg) !important;
+      background-image:
+        radial-gradient(circle at 92% 4%, rgba(66, 183, 165, 0.08) 0%, transparent 34%),
+        radial-gradient(circle at 8% 92%, rgba(242, 198, 109, 0.06) 0%, transparent 34%) !important;
+      color: var(--dm-text) !important;
+    }
+    html.dark-mode { background-color: #101A36 !important; color: #E8EEF8 !important; }
+    body.dark-mode #hf-launch-splash { background-color: #101A36 !important; }
+    body.dark-mode header {
+      background-color: rgba(20, 33, 61, 0.96) !important;
+      border-color: #30415F !important;
+    }
+    body.dark-mode nav.fixed {
+      background-color: rgba(20, 33, 61, 0.98) !important;
+      border-color: #30415F !important;
+    }
+    body.dark-mode nav.fixed .mob-btn.text-crimson { color: #42B7A5 !important; }
+    body.dark-mode nav.fixed .mob-btn:not(.text-crimson) { color: #8292AA !important; }
+    body.dark-mode .bg-ivory, body.dark-mode .bg-ivory\/95, body.dark-mode .bg-ivory\/70, body.dark-mode .bg-ivory\/60, body.dark-mode .bg-ivory\/50 {
+      background-color: #14213D !important;
+      color: #E8EEF8 !important;
+    }
+    body.dark-mode .bg-white, body.dark-mode .bg-white\/95, body.dark-mode .ed-card {
+      background-color: #192747 !important;
+      color: #E8EEF8 !important;
+      border-color: #30415F !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22) !important;
+    }
+    body.dark-mode .ed-card:hover {
+      background-color: #243654 !important;
+      border-color: #42B7A5 !important;
+    }
+    body.dark-mode .bg-parchment, body.dark-mode .bg-parchment\/60, body.dark-mode .bg-\[\#F8FAFC\], body.dark-mode .bg-\[\#F1F5F9\], body.dark-mode .bg-\[\#F4F8FB\] {
+      background-color: #14213D !important;
+      color: #E8EEF8 !important;
+      border-color: #30415F !important;
+    }
+    body.dark-mode .bg-\[\#172554\], body.dark-mode .bg-indigoDeep {
+      background-color: #263B66 !important;
+      color: #E8EEF8 !important;
+    }
+    body.dark-mode .bg-\[\#0F766E\], body.dark-mode .bg-crimson {
+      background-color: #42B7A5 !important;
+      color: #101A36 !important;
+    }
+    body.dark-mode .bg-\[\#CCFBF1\], body.dark-mode .bg-crimson-light {
+      background-color: rgba(66, 183, 165, 0.16) !important;
+      color: #75D4C4 !important;
+    }
+    body.dark-mode .bg-\[\#FEF3C7\], body.dark-mode .bg-gold-light {
+      background-color: rgba(242, 198, 109, 0.16) !important;
+      color: #F2C66D !important;
+    }
+    body.dark-mode .bg-\[\#DBEAFE\] {
+      background-color: rgba(38, 59, 102, 0.55) !important;
+      color: #75D4C4 !important;
+    }
+    body.dark-mode .bg-\[\#DCFCE7\] {
+      background-color: rgba(77, 187, 133, 0.16) !important;
+      color: #4DBB85 !important;
+    }
+    body.dark-mode .bg-\[\#FEE2E2\] {
+      background-color: rgba(240, 120, 120, 0.16) !important;
+      color: #F07878 !important;
+    }
+    body.dark-mode .text-indigoDeep, body.dark-mode .text-\[\#172554\], body.dark-mode .text-\[\#0F172A\] {
+      color: #E8EEF8 !important;
+    }
+    body.dark-mode .text-crimson, body.dark-mode .text-\[\#0F766E\] {
+      color: #75D4C4 !important;
+    }
+    body.dark-mode .text-\[\#475569\], body.dark-mode .text-\[\#334155\] {
+      color: #AAB8CE !important;
+    }
+    body.dark-mode .text-\[\#64748B\], body.dark-mode .text-slate-500, body.dark-mode .text-slate-600 {
+      color: #8292AA !important;
+    }
+    body.dark-mode .text-\[\#15803D\] { color: #4DBB85 !important; }
+    body.dark-mode .text-\[\#DC2626\] { color: #F07878 !important; }
+    body.dark-mode .text-\[\#B45309\], body.dark-mode .text-\[\#D97706\] { color: #F2C66D !important; }
+    body.dark-mode .border-\[\#E2E8F0\], body.dark-mode .border-\[\#CBD5E1\], body.dark-mode .border-slate-200, body.dark-mode .border-zinc-200, body.dark-mode .divide-\[\#E2E8F0\] > * + * {
+      border-color: #30415F !important;
+    }
+    body.dark-mode input, body.dark-mode select, body.dark-mode textarea {
+      background-color: #14213D !important;
+      color: #E8EEF8 !important;
+      border-color: #30415F !important;
+    }
+    body.dark-mode input::placeholder, body.dark-mode textarea::placeholder {
+      color: #8292AA !important;
+    }
+    body.dark-mode .hover\:bg-parchment:hover, body.dark-mode .hover\:bg-ivory\/60:hover, body.dark-mode .hover\:bg-\[\#F8FAFC\]:hover, body.dark-mode .hover\:bg-\[\#F1F5F9\]:hover, body.dark-mode .acc-row:hover {
+      background-color: #243654 !important;
+    }
+    body.dark-mode .dc-box-a { background-color: rgba(66, 183, 165, 0.14) !important; border-color: rgba(117, 212, 196, 0.3) !important; }
+    body.dark-mode .dc-box-b { background-color: rgba(240, 120, 120, 0.14) !important; border-color: rgba(240, 120, 120, 0.3) !important; }
     @keyframes hfSplashPop {
       0% { opacity: 0; transform: scale(0.84) translateY(10px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
@@ -927,14 +1028,14 @@
         <button id="folder-back-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#E2E8F0] hover:bg-parchment text-xs font-bold text-indigoDeep">
           <i data-lucide="arrow-left" class="w-4 h-4 text-crimson"></i> <span id="folder-back-label">Back to Library</span>
         </button>
-        <div class="inline-flex rounded-xl bg-parchment p-1 border border-[#E2E8F0]">
+        <div id="folder-tabs-pill" class="inline-flex rounded-xl bg-parchment p-1 border border-[#E2E8F0]">
           <button id="folder-tab-materials" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-crimson shadow-sm">Materials</button>
           <button id="folder-tab-quiz" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-[#475569]">Built-in Quiz</button>
         </div>
       </div>
 
-      <!-- AI-Powered Search Bar inside Folder -->
-      <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-3.5 space-y-2.5">
+      <!-- AI-Powered Search Bar inside Folder (hidden for Aula, Dictionary, Otros, Vocab) -->
+      <section id="folder-ai-search-wrap" class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-3.5 space-y-2.5">
         <form class="ai-search-form flex items-center gap-2" data-scope="folder">
           <div class="relative flex-1">
             <i data-lucide="sparkles" class="w-4 h-4 text-crimson absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -943,6 +1044,20 @@
           <button type="submit" class="px-4 py-2 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold shrink-0">Ask AI</button>
         </form>
         <div id="ai-results-folder" class="hidden rounded-2xl bg-ivory border border-[#E2E8F0] p-4 space-y-3 animate-in"></div>
+      </section>
+
+      <!-- Uploaded-Content Search Bar (for Aula, Dictionary, Otros & Vocabulario) -->
+      <section id="folder-local-search-wrap" class="hidden bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-3.5 space-y-2.5">
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-[#0F766E] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="folder-local-search-input" type="text" class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-[#E2E8F0] bg-ivory/70 text-sm focus:outline-none focus:border-[#0F766E] focus:bg-white" placeholder="Search uploaded PDFs by name..." />
+            <button id="folder-local-search-clear" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[#64748B] hover:text-[#172554]" aria-label="Clear search">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <div id="folder-local-search-results" class="hidden rounded-xl bg-ivory border border-[#E2E8F0] p-3 space-y-2 animate-in"></div>
       </section>
 
       <div id="folder-content" class="space-y-5"></div>
@@ -1192,42 +1307,95 @@
 
       <!-- Main Account Overview -->
       <div id="acc-main-panel" class="space-y-5">
-        <!-- Top Profile Logo & Username -->
+        <!-- 1. User Profile Card -->
         <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-6 flex flex-col items-center text-center space-y-2.5">
-          <div id="acc-profile-logo" class="w-20 h-20 rounded-full bg-[#172554] text-white flex items-center justify-center font-sans font-extrabold text-3xl shadow-md ring-4 ring-[#0F766E]/15">
-            U
+          <div id="acc-profile-avatar-wrap" class="relative">
+            <div id="acc-profile-logo" class="w-20 h-20 rounded-full bg-[#172554] text-white flex items-center justify-center font-sans font-extrabold text-3xl shadow-md ring-4 ring-[#0F766E]/15 overflow-hidden">
+              U
+            </div>
           </div>
           <div>
             <h2 id="acc-profile-username" class="font-sans tracking-tight text-xl font-bold text-[#172554]">@student</h2>
-            <p id="acc-profile-role-label" class="text-xs font-semibold text-[#64748B] mt-0.5">HablaFlow Account</p>
+            <p id="acc-profile-fullname" class="hidden text-xs font-semibold text-[#0F766E] mt-0.5"></p>
+            <div class="flex items-center justify-center gap-2 mt-1 flex-wrap">
+              <p id="acc-profile-role-label" class="text-xs font-semibold text-[#64748B]">HablaFlow Account</p>
+              <span id="acc-profile-level-badge" class="px-2 py-0.5 rounded-md bg-[#CCFBF1] text-[#0F766E] text-[10px] font-bold">Level A1</span>
+            </div>
           </div>
         </div>
 
-        <!-- Clean Minimal List (Only Settings, Account & Privacy, Subscription) -->
-        <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden divide-y divide-[#E2E8F0]">
-          <button id="acc-open-settings" type="button" class="acc-row w-full px-4 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#F8FAFC] transition-colors">
-            <span class="flex items-center gap-3.5">
-              <i data-lucide="settings" class="w-5 h-5 text-[#172554]"></i>
-              <span class="text-sm sm:text-base font-semibold text-[#0F172A]">Settings</span>
-            </span>
-            <i data-lucide="chevron-right" class="w-4 h-4 text-[#64748B]"></i>
-          </button>
+        <!-- 2. Personal User Dashboard (ONLY 4 options: Bookmarks, User Preferences, Quiz History, My Profile) -->
+        <div class="space-y-2">
+          <div class="px-1 text-[11px] font-bold uppercase tracking-wider text-[#64748B]">Personal Dashboard</div>
+          <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden divide-y divide-[#E2E8F0]">
+            <button id="acc-open-bookmarks" type="button" class="acc-row w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F8FAFC] transition-colors">
+              <span class="flex items-center gap-3.5">
+                <i data-lucide="bookmark" class="w-5 h-5 text-[#0F766E]"></i>
+                <span class="text-sm sm:text-base font-semibold text-[#0F172A]">Bookmarks</span>
+              </span>
+              <span class="flex items-center gap-2">
+                <span id="acc-bookmarks-count" class="px-2 py-0.5 rounded-md bg-[#F1F5F9] text-[#0F766E] text-[11px] font-bold">0</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-[#64748B]"></i>
+              </span>
+            </button>
 
-          <button id="acc-open-privacy" type="button" class="acc-row w-full px-4 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#F8FAFC] transition-colors">
-            <span class="flex items-center gap-3.5">
-              <i data-lucide="shield-check" class="w-5 h-5 text-[#172554]"></i>
-              <span class="text-sm sm:text-base font-semibold text-[#0F172A]">Account and privacy</span>
-            </span>
-            <i data-lucide="chevron-right" class="w-4 h-4 text-[#64748B]"></i>
-          </button>
+            <button id="acc-open-preferences" type="button" class="acc-row w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F8FAFC] transition-colors">
+              <span class="flex items-center gap-3.5">
+                <i data-lucide="sliders-horizontal" class="w-5 h-5 text-[#0F766E]"></i>
+                <span class="text-sm sm:text-base font-semibold text-[#0F172A]">User Preferences</span>
+              </span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-[#64748B]"></i>
+            </button>
 
-          <button id="acc-open-subscription" type="button" class="acc-row w-full px-4 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#F8FAFC] transition-colors">
-            <span class="flex items-center gap-3.5">
-              <i data-lucide="credit-card" class="w-5 h-5 text-[#172554]"></i>
-              <span class="text-sm sm:text-base font-semibold text-[#0F172A]">Subscription</span>
-            </span>
-            <i data-lucide="chevron-right" class="w-4 h-4 text-[#64748B]"></i>
-          </button>
+            <button id="acc-open-history" type="button" class="acc-row w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F8FAFC] transition-colors">
+              <span class="flex items-center gap-3.5">
+                <i data-lucide="history" class="w-5 h-5 text-[#0F766E]"></i>
+                <span class="text-sm sm:text-base font-semibold text-[#0F172A]">Quiz History</span>
+              </span>
+              <span class="flex items-center gap-2">
+                <span id="acc-history-count" class="px-2 py-0.5 rounded-md bg-[#F1F5F9] text-[#0F766E] text-[11px] font-bold">0</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-[#64748B]"></i>
+              </span>
+            </button>
+
+            <button id="acc-open-profile" type="button" class="acc-row w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F8FAFC] transition-colors">
+              <span class="flex items-center gap-3.5">
+                <i data-lucide="user-pen" class="w-5 h-5 text-[#0F766E]"></i>
+                <span class="text-sm sm:text-base font-semibold text-[#0F172A]">My Profile</span>
+              </span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-[#64748B]"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Existing Account Settings, Account & Privacy, Subscription -->
+        <div class="space-y-2">
+          <div class="px-1 text-[11px] font-bold uppercase tracking-wider text-[#64748B]">App &amp; Account</div>
+          <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden divide-y divide-[#E2E8F0]">
+            <button id="acc-open-settings" type="button" class="acc-row w-full px-4 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#F8FAFC] transition-colors">
+              <span class="flex items-center gap-3.5">
+                <i data-lucide="settings" class="w-5 h-5 text-[#172554]"></i>
+                <span class="text-sm sm:text-base font-semibold text-[#0F172A]">Settings</span>
+              </span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-[#64748B]"></i>
+            </button>
+
+            <button id="acc-open-privacy" type="button" class="acc-row w-full px-4 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#F8FAFC] transition-colors">
+              <span class="flex items-center gap-3.5">
+                <i data-lucide="shield-check" class="w-5 h-5 text-[#172554]"></i>
+                <span class="text-sm sm:text-base font-semibold text-[#0F172A]">Account and privacy</span>
+              </span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-[#64748B]"></i>
+            </button>
+
+            <button id="acc-open-subscription" type="button" class="acc-row w-full px-4 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#F8FAFC] transition-colors">
+              <span class="flex items-center gap-3.5">
+                <i data-lucide="credit-card" class="w-5 h-5 text-[#172554]"></i>
+                <span class="text-sm sm:text-base font-semibold text-[#0F172A]">Subscription</span>
+              </span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-[#64748B]"></i>
+            </button>
+          </div>
         </div>
 
         <!-- Device Push Notifications Control (User can turn ON / OFF anytime) -->
@@ -1406,6 +1574,117 @@
             </div>
           </form>
         </div>
+      </div>
+
+      <!-- Sub-panel 4: Bookmarks -->
+      <div id="acc-bookmarks-panel" class="hidden space-y-4 animate-in">
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-sans tracking-tight text-lg font-bold text-[#172554]">Bookmarks</h3>
+              <p class="text-xs text-[#64748B] mt-0.5">Your saved grammar topics, vocabulary, and learning materials.</p>
+            </div>
+          </div>
+          <div id="acc-bookmarks-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Sub-panel 5: User Preferences -->
+      <div id="acc-preferences-panel" class="hidden space-y-4 animate-in">
+        <form id="acc-prefs-form" class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 space-y-4">
+          <div>
+            <h3 class="font-sans tracking-tight text-lg font-bold text-[#172554]">User Preferences</h3>
+            <p class="text-xs text-[#64748B] mt-0.5">Saved separately for your personal account.</p>
+          </div>
+          <div class="space-y-1.5">
+            <label for="acc-pref-level" class="block text-xs font-bold text-[#172554]">Spanish Learning Level</label>
+            <select id="acc-pref-level" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm font-semibold focus:outline-none focus:border-[#0F766E]">
+              <option value="A1">A1 — Beginner</option>
+              <option value="A2">A2 — Elementary</option>
+              <option value="B1">B1 — Intermediate</option>
+              <option value="B2">B2 — Upper Intermediate</option>
+              <option value="C1">C1 — Advanced</option>
+              <option value="C2">C2 — Mastery</option>
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <label for="acc-pref-lang" class="block text-xs font-bold text-[#172554]">Preferred Interface Language</label>
+            <select id="acc-pref-lang" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm font-semibold focus:outline-none focus:border-[#0F766E]">
+              <option value="English">English</option>
+              <option value="Español">Español</option>
+              <option value="Hinglish">English + Hindi</option>
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <label for="acc-pref-focus" class="block text-xs font-bold text-[#172554]">Personal Learning Focus</label>
+            <input id="acc-pref-focus" type="text" placeholder="e.g. Speaking fluency, DELE B1, Tenses, Vocabulary..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#0F766E] focus:bg-white" />
+          </div>
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+            <div>
+              <div class="text-xs font-bold text-[#172554]">Study &amp; Upload Alerts</div>
+              <div class="text-[11px] text-[#64748B]">Prefer receiving alerts when new materials are uploaded</div>
+            </div>
+            <input id="acc-pref-notif" type="checkbox" class="w-4 h-4 accent-[#0F766E]" />
+          </div>
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold">Save Preferences</button>
+        </form>
+      </div>
+
+      <!-- Sub-panel 6: Quiz History -->
+      <div id="acc-history-panel" class="hidden space-y-4 animate-in">
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 space-y-4">
+          <div>
+            <h3 class="font-sans tracking-tight text-lg font-bold text-[#172554]">Quiz History</h3>
+            <p class="text-xs text-[#64748B] mt-0.5">Your recent quiz attempts (newest first). Tap any attempt to review answers.</p>
+          </div>
+          <div id="acc-history-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Sub-panel 7: My Profile -->
+      <div id="acc-profile-panel" class="hidden space-y-4 animate-in">
+        <form id="acc-profile-form" class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 space-y-4">
+          <div>
+            <h3 class="font-sans tracking-tight text-lg font-bold text-[#172554]">My Profile</h3>
+            <p class="text-xs text-[#64748B] mt-0.5">Manage your personal details and profile photo.</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <div id="acc-edit-avatar-preview" class="w-16 h-16 rounded-full bg-[#172554] text-white flex items-center justify-center font-extrabold text-2xl overflow-hidden shrink-0">U</div>
+            <div class="space-y-1.5">
+              <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#172554] text-white text-xs font-bold cursor-pointer">
+                <i data-lucide="camera" class="w-3.5 h-3.5"></i> Change Photo
+                <input id="acc-profile-avatar-input" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="acc-profile-avatar-clear" type="button" class="ml-1.5 px-2.5 py-2 rounded-xl bg-[#F1F5F9] text-[#475569] text-xs font-bold">Reset</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label for="acc-prof-username" class="block text-xs font-bold text-[#172554]">Username</label>
+              <input id="acc-prof-username" type="text" disabled class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] text-xs font-semibold text-[#64748B]" />
+            </div>
+            <div class="space-y-1">
+              <label for="acc-prof-fullname" class="block text-xs font-bold text-[#172554]">Full Name</label>
+              <input id="acc-prof-fullname" type="text" placeholder="Your full name" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs focus:outline-none focus:border-[#0F766E] focus:bg-white" />
+            </div>
+            <div class="space-y-1">
+              <label for="acc-prof-email" class="block text-xs font-bold text-[#172554]">Email Address</label>
+              <input id="acc-prof-email" type="email" placeholder="you@example.com" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs focus:outline-none focus:border-[#0F766E] focus:bg-white" />
+            </div>
+            <div class="space-y-1">
+              <label for="acc-prof-level" class="block text-xs font-bold text-[#172554]">Spanish Level</label>
+              <select id="acc-prof-level" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold focus:outline-none focus:border-[#0F766E]">
+                <option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option>
+                <option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs">
+            <div><span class="text-[#64748B] block text-[10px] font-bold uppercase">Account Type</span><strong id="acc-prof-type" class="text-[#172554]">Student Account</strong></div>
+            <div><span class="text-[#64748B] block text-[10px] font-bold uppercase">Member Since</span><strong id="acc-prof-created" class="text-[#172554]">—</strong></div>
+          </div>
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold">Save Profile</button>
+        </form>
       </div>
     </div>
 
@@ -1678,20 +1957,44 @@
       return Array.from(byUnique.values()).sort((a, b) => ((b.lastSeenTs || b.ts || 0) - (a.lastSeenTs || a.ts || 0)));
     }
 
+    async function loadSessionFromIDB() {
+      try {
+        const db = await openDB();
+        return await new Promise(resolve => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get("hablaflow_session_backup");
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) { return null; }
+    }
+
+    function saveSessionToIDB(sessionObj) {
+      openDB().then(db => {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        if (sessionObj) tx.objectStore(IDB_STORE).put(sessionObj, "hablaflow_session_backup");
+        else tx.objectStore(IDB_STORE).delete("hablaflow_session_backup");
+      }).catch(() => {});
+    }
+
     function saveSession(userObj) {
       const normalized = {
         ...userObj,
         username: String(userObj.username || userObj.name || "").trim().replace(/^@+/, "").toLowerCase(),
-        loginTs: userObj.loginTs || Date.now()
+        loginTs: userObj.loginTs || Date.now(),
+        createdAt: userObj.createdAt || userObj.loginTs || Date.now()
       };
       state.user = normalized;
       try { localStorage.setItem(SESSION_KEY, JSON.stringify(normalized)); } catch (e) {}
+      saveSessionToIDB(normalized);
       recordUserLogin(normalized);
+      syncUserDataFromCloud();
     }
 
     function clearSession() {
       state.user = null;
       try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+      saveSessionToIDB(null);
     }
 
     function detectDeviceLabel() {
@@ -2042,6 +2345,15 @@
         created_at: c.created_at || Date.now(),
         updated_at: c.updated_at || Date.now()
       }));
+    }
+
+    function sortOldestFirst(arr) {
+      return toSafeArray(arr).slice().sort((a, b) => {
+        const ta = Number(a && a.created_at) || 0;
+        const tb = Number(b && b.created_at) || 0;
+        if (ta !== tb) return ta - tb;
+        return 0;
+      });
     }
 
     function normalizeLibItem(p, idx = 0) {
@@ -3426,7 +3738,7 @@
                 target.updated_at = now;
               }
             } else {
-              t.items.unshift(normalizeLibItem({
+              t.items.push(normalizeLibItem({
                 id: "tp_" + now.toString(36),
                 title, description: desc, tag,
                 google_drive_url: rawUrl, uploaded_file_url: uploadedDataUrl,
@@ -3459,7 +3771,7 @@
                 target.updated_at = now;
               }
             } else {
-              state[meta.arr].unshift(normalizeLibItem({
+              state[meta.arr].push(normalizeLibItem({
                 id: "p_" + now.toString(36),
                 title, description: desc, tag,
                 google_drive_url: rawUrl, uploaded_file_url: uploadedDataUrl,
@@ -3492,7 +3804,7 @@
                 target.updated_at = now;
               }
             } else {
-              catNode.items.unshift(normalizeLibItem({
+              catNode.items.push(normalizeLibItem({
                 id: "gc_doc_" + now.toString(36) + "_" + Math.random().toString(36).slice(2, 5),
                 title, description: desc, tag,
                 google_drive_url: rawUrl, uploaded_file_url: uploadedDataUrl,
@@ -3848,7 +4160,14 @@
                       ` : ""}
                     </div>
 
-                    ${RESOURCE_SECTIONS.map(sec => {
+                    ${(() => {
+                      const visibleSecs = admin
+                        ? RESOURCE_SECTIONS
+                        : RESOURCE_SECTIONS.filter(sec => allRes.some(r => r.resource_type === sec.type));
+                      if (!admin && visibleSecs.length === 0) {
+                        return `<div class="rounded-xl bg-[#F8FAFC] border border-dashed border-[#CBD5E1] p-4 text-center text-xs text-[#64748B]">No materials uploaded for this chapter yet.</div>`;
+                      }
+                      return visibleSecs.map(sec => {
                       const items = allRes.filter(r => r.resource_type === sec.type);
                       return `
                         <div class="bg-white rounded-xl border border-[#E2E8F0] p-3.5 space-y-2.5">
@@ -3932,7 +4251,8 @@
                           }).join("")}
                         </div>
                       `;
-                    }).join("")}
+                    }).join("");
+                    })()}
                   </div>
                 ` : ""}
               </div>
@@ -4118,7 +4438,7 @@
         <div class="space-y-2.5">
           ${state.tenses.map(t => {
             const isOpen = state.openTenseId === t.id;
-            const items = toSafeArray(t.items).filter(p => admin || p.status !== "draft");
+            const items = sortOldestFirst(t.items).filter(p => admin || p.status !== "draft");
             return `
               <div class="bg-white rounded-2xl border ${isOpen ? "border-[#0F766E] shadow-md" : "border-[#E2E8F0] shadow-sm"} overflow-hidden">
                 <div class="p-4 flex items-center justify-between gap-3 cursor-pointer tv-toggle hover:bg-[#F8FAFC]" data-tense="${esc(t.id)}">
@@ -4241,7 +4561,7 @@
       const box = document.getElementById("folder-content");
       const meta = FOLDER_META[folderKey];
       const admin = isAdmin();
-      const pdfs = toSafeArray(state[meta.arr]).filter(p => admin || p.status !== "draft");
+      const pdfs = sortOldestFirst(state[meta.arr]).filter(p => admin || p.status !== "draft");
       const cards = state.cards.filter(c => c.deck === folderKey);
 
       box.innerHTML = `
@@ -4264,6 +4584,46 @@
             </div>
           ` : pdfs.map(p => {
             const dLink = parseDriveLinks(p.google_drive_url || p.pdfDataUrl || "");
+            const bmId = `${folderKey}:${p.id}`;
+            const isBm = isItemBookmarked(bmId);
+            if (folderKey === "vocab") {
+              const isExp = state.expandedVocabId === p.id;
+              return `
+                <div class="bg-white rounded-xl border ${isExp ? "border-[#0F766E]" : "border-[#E2E8F0]"} shadow-sm overflow-hidden transition-all">
+                  <div class="flex items-center justify-between gap-2 px-4 py-3">
+                    <button type="button" data-toggle-vocab="${esc(p.id)}" class="vocab-row-toggle flex-1 min-w-0 text-left flex items-center gap-2.5">
+                      <span class="w-2 h-2 rounded-full bg-[#0F766E] shrink-0"></span>
+                      <div class="min-w-0">
+                        <div class="font-sans tracking-tight text-sm font-bold text-[#172554] truncate">${esc(p.title)}</div>
+                        ${p.tag || (admin && p.status === "draft") ? `<div class="flex items-center gap-1.5 mt-0.5">${p.tag ? `<span class="text-[10px] font-semibold text-[#0F766E]">${esc(p.tag)}</span>` : ""}${admin && p.status === "draft" ? `<span class="px-1.5 py-0.2 rounded bg-[#FEF3C7] text-[#B45309] text-[9px] font-bold uppercase">Draft</span>` : ""}</div>` : ""}
+                      </div>
+                    </button>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" data-bm-id="${esc(bmId)}" data-bm-title="${esc(p.title)}" data-bm-cat="Vocabulario" data-bm-target="folder:vocab" data-bm-url="${esc(p.google_drive_url || p.pdfDataUrl || "")}" class="hf-bm-btn p-1.5 rounded-lg ${isBm ? "text-[#F59E0B] bg-[#FEF3C7]" : "text-[#64748B] hover:bg-[#F1F5F9]"}" title="${isBm ? "Remove Bookmark" : "Bookmark"}">
+                        <i data-lucide="bookmark" class="w-4 h-4"></i>
+                      </button>
+                      <button type="button" data-toggle-vocab="${esc(p.id)}" class="vocab-row-toggle w-7 h-7 rounded-lg bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#172554] flex items-center justify-center transition-transform ${isExp ? "rotate-180" : ""}" aria-label="Show options">
+                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                  </div>
+                  ${isExp ? `
+                    <div class="px-4 pb-3.5 pt-2.5 border-t border-[#E2E8F0] bg-[#F8FAFC] space-y-2.5 animate-in">
+                      ${p.description ? `<p class="text-xs text-[#475569]">${esc(p.description)}</p>` : ""}
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <button data-open-gpdf="${esc(p.id)}" type="button" class="gf-open-pdf px-3 py-1.5 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> Open</button>
+                        ${dLink ? `<a href="${esc(dLink.viewUrl)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0F766E] text-[#0F766E] text-xs font-bold inline-flex items-center gap-1"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Drive</a>` : ""}
+                        ${!(dLink && dLink.isFolder) ? `<button data-dl-gpdf="${esc(p.id)}" type="button" class="gf-dl-pdf px-3 py-1.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="${downloadedPdfIds.has(p.id) ? "check-circle-2" : "download"}" class="w-3.5 h-3.5"></i> ${downloadedPdfIds.has(p.id) ? "Saved" : "Download"}</button>` : ""}
+                        ${admin ? `
+                          <button data-edit-gpdf="${esc(p.id)}" type="button" class="gf-edit-pdf px-2.5 py-1.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#172554] text-[#172554] text-[11px] font-bold">Edit Link</button>
+                          <button data-del-gpdf="${esc(p.id)}" type="button" class="gf-del-pdf px-2.5 py-1.5 rounded-xl border border-[#DC2626]/30 bg-[#FEE2E2] text-[#DC2626] text-[11px] font-bold">Remove</button>
+                        ` : ""}
+                      </div>
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }
             return `
               <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex items-start gap-3 min-w-0">
@@ -4282,6 +4642,9 @@
                   </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <button type="button" data-bm-id="${esc(bmId)}" data-bm-title="${esc(p.title)}" data-bm-cat="${esc(meta.title)}" data-bm-target="folder:${esc(folderKey)}" data-bm-url="${esc(p.google_drive_url || p.pdfDataUrl || "")}" class="hf-bm-btn p-1.5 rounded-xl border border-[#E2E8F0] ${isBm ? "text-[#F59E0B] bg-[#FEF3C7]" : "text-[#64748B] hover:bg-[#F1F5F9]"}" title="${isBm ? "Remove Bookmark" : "Bookmark"}">
+                    <i data-lucide="bookmark" class="w-4 h-4"></i>
+                  </button>
                   <button data-open-gpdf="${esc(p.id)}" type="button" class="gf-open-pdf px-3 py-1.5 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> Open</button>
                   ${dLink ? `<a href="${esc(dLink.viewUrl)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0F766E] text-[#0F766E] text-xs font-bold inline-flex items-center gap-1"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Drive</a>` : ""}
                   ${!(dLink && dLink.isFolder) ? `<button data-dl-gpdf="${esc(p.id)}" type="button" class="gf-dl-pdf px-3 py-1.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="${downloadedPdfIds.has(p.id) ? "check-circle-2" : "download"}" class="w-3.5 h-3.5"></i> ${downloadedPdfIds.has(p.id) ? "Saved" : "Download"}</button>` : ""}
@@ -4296,6 +4659,12 @@
         </div>
       `;
 
+      box.querySelectorAll(".vocab-row-toggle").forEach(btn => btn.addEventListener("click", () => {
+        const vid = btn.dataset.toggleVocab;
+        state.expandedVocabId = state.expandedVocabId === vid ? null : vid;
+        renderGenericFolder(folderKey);
+      }));
+      bindBookmarkButtons(box, () => renderGenericFolder(folderKey));
       const addBtn = document.getElementById("gf-open-add-btn");
       if (addBtn) addBtn.addEventListener("click", () => {
         openResourceEditorModal({ mode: "generic", folderKey, subtitle: meta.title });
@@ -4676,7 +5045,7 @@
 
         const tenseFilesTotal = toSafeArray(state.tenses).reduce((s, t) => s + toSafeArray(t.items).filter(p => admin || p.status !== "draft").length, 0);
         const otrosCount = toSafeArray(state.gramOtrosPdfs).filter(p => admin || p.status !== "draft").length;
-        const cats = state.gramCategories;
+        const cats = sortOldestFirst(state.gramCategories);
         const sq = state.gramSearchQuery || "";
 
         root.innerHTML = `
@@ -4853,8 +5222,8 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       };
 
-      const subcats = toSafeArray(currentNode.subcategories);
-      const docs = toSafeArray(currentNode.items).filter(p => admin || p.status !== "draft");
+      const subcats = sortOldestFirst(currentNode.subcategories);
+      const docs = sortOldestFirst(currentNode.items).filter(p => admin || p.status !== "draft");
       const fullCrumbTitle = crumbs.map(n => n.name).join(" › ");
 
       root.innerHTML = `
@@ -5062,6 +5431,229 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    function searchFolderUploadedContent(folderKey, rawQuery) {
+      const q = String(rawQuery || "").trim();
+      if (!q) return [];
+      const admin = isAdmin();
+      const results = [];
+      if (folderKey === "aula") {
+        getVisibleAulaBooks().forEach(book => {
+          if (matchesGramSearch(q, book.title, book.level, book.description)) {
+            results.push({ type: "aula_book", title: `${book.title} (${book.level})`, sub: "Aula Internacional Book", bookId: book.id });
+          }
+          toSafeArray(book.chapters).forEach(ch => {
+            if (matchesGramSearch(q, ch.unitNum, ch.title)) {
+              results.push({ type: "aula_ch", title: `${ch.unitNum}: ${ch.title}`, sub: `${book.title}`, bookId: book.id, unitId: ch.id });
+            }
+            toSafeArray(ch.resources).filter(r => admin || r.status !== "draft").forEach(r => {
+              if (matchesGramSearch(q, r.title, r.fileName, r.description, r.ai_notes)) {
+                results.push({
+                  type: "doc",
+                  title: r.title || r.fileName,
+                  sub: `${book.title} › ${ch.unitNum}`,
+                  url: r.google_drive_url || r.pdfDataUrl || ""
+                });
+              }
+            });
+          });
+        });
+      } else {
+        const meta = FOLDER_META[folderKey];
+        if (meta) {
+          toSafeArray(state[meta.arr]).filter(p => admin || p.status !== "draft").forEach(p => {
+            if (matchesGramSearch(q, p.title, p.tag, p.description, p.fileName, p.ai_notes, p.pdfText)) {
+              results.push({
+                type: "doc",
+                title: p.title || p.fileName,
+                sub: p.description || meta.title,
+                url: p.google_drive_url || p.pdfDataUrl || "",
+                itemId: p.id
+              });
+            }
+          });
+        }
+      }
+      return results.slice(0, 20);
+    }
+
+    function renderFolderLocalSearchResults(folderKey, q) {
+      const resBox = document.getElementById("folder-local-search-results");
+      const clrBtn = document.getElementById("folder-local-search-clear");
+      if (!resBox) return;
+      const trimmed = String(q || "").trim();
+      if (clrBtn) clrBtn.classList.toggle("hidden", !trimmed);
+      if (!trimmed) {
+        resBox.classList.add("hidden");
+        resBox.innerHTML = "";
+        return;
+      }
+      const hits = searchFolderUploadedContent(folderKey, trimmed);
+      resBox.classList.remove("hidden");
+      if (!hits.length) {
+        resBox.innerHTML = `<p class="text-xs text-[#64748B] py-1">No uploaded items matched "<strong>${esc(trimmed)}</strong>".</p>`;
+        return;
+      }
+      resBox.innerHTML = `
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">${hits.length} match${hits.length === 1 ? "" : "es"}</div>
+        <div class="space-y-1.5">
+          ${hits.map((h, i) => `
+            <button type="button" data-fls-idx="${i}" class="fls-hit-btn w-full text-left px-3 py-2 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0F766E] flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-bold text-[#172554] truncate">${esc(h.title)}</div>
+                <div class="text-[11px] text-[#64748B] truncate">${esc(h.sub)}</div>
+              </div>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-[#0F766E] shrink-0"></i>
+            </button>
+          `).join("")}
+        </div>
+      `;
+      resBox.querySelectorAll(".fls-hit-btn").forEach(btn => btn.addEventListener("click", () => {
+        const hit = hits[Number(btn.dataset.flsIdx)];
+        if (!hit) return;
+        if (hit.type === "aula_book") {
+          state.activeAulaBookId = hit.bookId;
+          state.openAulaUnitId = null;
+          renderAulaFolder();
+        } else if (hit.type === "aula_ch") {
+          state.activeAulaBookId = hit.bookId;
+          state.openAulaUnitId = hit.unitId;
+          renderAulaFolder();
+        } else if (hit.url) {
+          openSavedPdf(hit.url, hit.title);
+        }
+      }));
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderVocabAiQuiz() {
+      const box = document.getElementById("folder-content");
+      const vocabItems = sortOldestFirst(state.vocabPdfs).filter(p => isAdmin() || p.status !== "draft");
+      box.innerHTML = `
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 space-y-4">
+          <div>
+            <h2 class="font-sans tracking-tight text-xl font-bold text-[#172554]">AI Vocabulary Quiz</h2>
+            <p class="text-xs text-[#64748B] mt-0.5">Write which uploaded vocabulary topic you want to practice and what you need — AI will build a custom quiz from your uploaded vocabulary.</p>
+          </div>
+          ${vocabItems.length ? `
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">Uploaded Topics (tap to fill):</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${vocabItems.slice(0, 12).map(v => `<button type="button" data-vq-chip="${esc(v.title)}" class="vq-topic-chip px-2.5 py-1 rounded-lg bg-[#CCFBF1] text-[#0F766E] hover:bg-[#0F766E] hover:text-white text-[11px] font-bold transition-colors">${esc(v.title)}</button>`).join("")}
+              </div>
+            </div>
+          ` : ""}
+          <form id="vq-gen-form" class="space-y-3">
+            <div>
+              <label for="vq-topic-input" class="block text-xs font-bold text-[#172554] mb-1">Vocabulary Topic *</label>
+              <input id="vq-topic-input" type="text" required placeholder="e.g. El medio ambiente, Los datos, Travel words..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#0F766E] focus:bg-white" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="vq-need-input" class="block text-xs font-bold text-[#172554] mb-1">Your Focus / Need (optional)</label>
+                <input id="vq-need-input" type="text" placeholder="e.g. Meaning in English, fill in the blanks, synonyms..." class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs focus:outline-none focus:border-[#0F766E] focus:bg-white" />
+              </div>
+              <div>
+                <label for="vq-count-select" class="block text-xs font-bold text-[#172554] mb-1">Questions</label>
+                <select id="vq-count-select" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold">
+                  <option value="5">5 Questions</option>
+                  <option value="8" selected>8 Questions</option>
+                  <option value="10">10 Questions</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Generate Vocabulary Quiz
+            </button>
+          </form>
+          <div id="vq-stage" class="space-y-3"></div>
+        </div>
+      `;
+
+      box.querySelectorAll(".vq-topic-chip").forEach(btn => btn.addEventListener("click", () => {
+        document.getElementById("vq-topic-input").value = btn.dataset.vqChip;
+      }));
+
+      document.getElementById("vq-gen-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        const topic = document.getElementById("vq-topic-input").value.trim();
+        const need = document.getElementById("vq-need-input").value.trim();
+        const count = Number(document.getElementById("vq-count-select").value) || 8;
+        const stage = document.getElementById("vq-stage");
+        stage.innerHTML = `<div class="p-6 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-center space-y-2"><i data-lucide="loader-2" class="w-6 h-6 animate-spin text-[#0F766E] mx-auto"></i><p class="text-xs font-bold text-[#172554]">Generating AI Vocabulary Quiz for "${esc(topic)}"...</p></div>`;
+        if (window.lucide) lucide.createIcons();
+
+        const matchedVocab = vocabItems.filter(v => matchesGramSearch(topic, v.title, v.tag, v.description, v.ai_notes, v.pdfText));
+        const vocabContext = matchedVocab.map(v => `${v.title}: ${v.description || ""} ${v.ai_notes || ""} ${v.pdfText || ""}`).join("\n").slice(0, 3200);
+        const fullTopic = `Spanish Vocabulary — ${topic}${need ? ` (Focus: ${need})` : ""}${vocabContext ? ` [Uploaded Vocab: ${vocabContext.slice(0, 600)}]` : ""}`;
+
+        const userLevel = (loadCurrentUserData().preferences && loadCurrentUserData().preferences.level) || "Mixed";
+        const { questions } = await generateQuizSet({ topic: fullTopic, source: "vocab", level: userLevel, count });
+        let idx = 0, score = 0, answered = false;
+        const startedAt = Date.now();
+        const reviewLog = [];
+
+        function drawVocabQ() {
+          if (idx >= questions.length) {
+            const pct = Math.round((score / Math.max(1, questions.length)) * 100);
+            const durationSec = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
+            recordUserQuizAttempt({
+              quizName: `Vocabulario: ${topic}`,
+              total: questions.length,
+              correct: score,
+              incorrect: questions.length - score,
+              percentage: pct,
+              durationSec,
+              details: reviewLog
+            });
+            stage.innerHTML = `
+              <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#0F766E]/30 text-center space-y-2.5">
+                <div class="text-2xl font-extrabold text-[#172554]">${score} / ${questions.length} (${pct}%)</div>
+                <p class="text-xs text-[#64748B]">Saved to your Quiz History! Time: ${durationSec}s</p>
+                <button id="vq-retry-btn" type="button" class="px-4 py-2 rounded-xl bg-[#0F766E] text-white text-xs font-bold">New Questions on "${esc(topic)}" →</button>
+              </div>
+            `;
+            document.getElementById("vq-retry-btn").addEventListener("click", () => {
+              document.getElementById("vq-gen-form").dispatchEvent(new Event("submit"));
+            });
+            return;
+          }
+          const q = questions[idx];
+          stage.innerHTML = `
+            <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-3">
+              <div class="flex items-center justify-between text-xs font-bold text-[#64748B]">
+                <span class="px-2 py-0.5 rounded bg-[#CCFBF1] text-[#0F766E]">${esc(q.tag || topic)}</span>
+                <span>Q ${idx + 1}/${questions.length} · Score: ${score}</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-[#172554]">${esc(q.prompt)}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${q.options.map(o => `<button type="button" data-vopt="${esc(o)}" class="vq-opt text-left px-3.5 py-2.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0F766E] text-xs sm:text-sm font-semibold text-[#0F172A]">${esc(o)}</button>`).join("")}
+              </div>
+              <div id="vq-fb" class="hidden pt-2 border-t border-[#E2E8F0] flex items-center justify-between gap-2 text-xs font-bold"></div>
+            </div>
+          `;
+          stage.querySelectorAll(".vq-opt").forEach(btn => btn.addEventListener("click", () => {
+            if (answered) return;
+            answered = true;
+            const chosen = btn.dataset.vopt;
+            const ok = chosen === q.answer;
+            if (ok) score++;
+            reviewLog.push({ prompt: q.prompt, chosen, answer: q.answer, ok });
+            stage.querySelectorAll(".vq-opt").forEach(b => {
+              b.disabled = true;
+              if (b.dataset.vopt === q.answer) b.className = "vq-opt text-left px-3.5 py-2.5 rounded-xl bg-[#DCFCE7] border-2 border-[#15803D] text-xs sm:text-sm font-bold text-[#15803D]";
+              else if (b === btn && !ok) b.className = "vq-opt text-left px-3.5 py-2.5 rounded-xl bg-[#FEE2E2] border-2 border-[#DC2626] text-xs sm:text-sm font-bold text-[#DC2626]";
+            });
+            const fb = document.getElementById("vq-fb");
+            fb.classList.remove("hidden");
+            fb.innerHTML = `<span class="${ok ? "text-[#15803D]" : "text-[#DC2626]"}">${ok ? "Correct!" : `Answer: ${esc(q.answer)}`}</span><button id="vq-next" type="button" class="px-3.5 py-1.5 rounded-lg bg-[#172554] text-white text-xs font-bold">Next →</button>`;
+            document.getElementById("vq-next").addEventListener("click", () => { idx++; answered = false; drawVocabQ(); });
+          }));
+        }
+        drawVocabQ();
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
     function renderFolderView() {
       const k = state.activeFolder;
       const backBtn = document.getElementById("folder-back-btn");
@@ -5070,11 +5662,55 @@
       backLabel.textContent = parent === "gramatica" ? "Back to Gramática" : "Back to Library";
       backBtn.onclick = () => navigate(parent);
 
+      const noQuizFolders = ["aula", "dictionary", "otros"];
+      const localSearchFolders = ["aula", "dictionary", "otros", "vocab"];
+      const tabsPill = document.getElementById("folder-tabs-pill");
+      const aiSearchWrap = document.getElementById("folder-ai-search-wrap");
+      const localSearchWrap = document.getElementById("folder-local-search-wrap");
+      const localSearchInput = document.getElementById("folder-local-search-input");
+      const localSearchClear = document.getElementById("folder-local-search-clear");
+
+      if (noQuizFolders.includes(k)) {
+        state.folderSubTab = "materials";
+        if (tabsPill) tabsPill.classList.add("hidden");
+      } else {
+        if (tabsPill) tabsPill.classList.remove("hidden");
+      }
+
+      const tabQuizBtn = document.getElementById("folder-tab-quiz");
+      if (tabQuizBtn) tabQuizBtn.textContent = k === "vocab" ? "AI Vocab Quiz" : "Built-in Quiz";
+
+      if (localSearchFolders.includes(k)) {
+        if (aiSearchWrap) aiSearchWrap.classList.add("hidden");
+        if (localSearchWrap) localSearchWrap.classList.remove("hidden");
+        if (localSearchInput) {
+          const phMap = {
+            aula: "Search Aula books, chapters, or uploaded PDFs...",
+            dictionary: "Search uploaded Dictionary PDFs by name...",
+            otros: "Search uploaded Books & Stories PDFs by name...",
+            vocab: "Search vocabulary topics, headings, or related words..."
+          };
+          localSearchInput.placeholder = phMap[k] || "Search uploaded files...";
+          localSearchInput.oninput = () => renderFolderLocalSearchResults(k, localSearchInput.value);
+          if (localSearchClear) {
+            localSearchClear.onclick = () => {
+              localSearchInput.value = "";
+              renderFolderLocalSearchResults(k, "");
+            };
+          }
+          renderFolderLocalSearchResults(k, localSearchInput.value);
+        }
+      } else {
+        if (aiSearchWrap) aiSearchWrap.classList.remove("hidden");
+        if (localSearchWrap) localSearchWrap.classList.add("hidden");
+      }
+
       document.getElementById("folder-tab-materials").className = `px-3 py-1.5 rounded-lg text-xs font-bold ${state.folderSubTab === "materials" ? "bg-white text-crimson shadow-sm" : "text-[#475569]"}`;
       document.getElementById("folder-tab-quiz").className = `px-3 py-1.5 rounded-lg text-xs font-bold ${state.folderSubTab === "quiz" ? "bg-white text-crimson shadow-sm" : "text-[#475569]"}`;
 
       if (state.folderSubTab === "quiz") {
-        renderFolderBuiltInQuiz(k);
+        if (k === "vocab") renderVocabAiQuiz();
+        else renderFolderBuiltInQuiz(k);
       } else if (k === "aula") {
         renderAulaFolder();
       } else if (k === "tiempos") {
@@ -5158,6 +5794,10 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
       state.quizIdx = 0;
       state.quizScore = 0;
       state.quizAnswered = false;
+      state.quizCurrentName = topic || (source === "all" ? "Full Spanish Quiz" : `Quiz (${source})`);
+      state.quizStartTs = Date.now();
+      state.quizReviewLog = [];
+      state.quizHistoryRecorded = false;
       document.getElementById("qz-set-badge").textContent = `Set #${state.quizSetNum} · ${poweredBy}`;
       renderQuizStage();
     }
@@ -5170,6 +5810,19 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
       }
       if (state.quizIdx >= state.quizDeck.length) {
         const pct = Math.round((state.quizScore / state.quizDeck.length) * 100);
+        if (!state.quizHistoryRecorded) {
+          state.quizHistoryRecorded = true;
+          const durSec = state.quizStartTs ? Math.max(1, Math.round((Date.now() - state.quizStartTs) / 1000)) : 0;
+          recordUserQuizAttempt({
+            quizName: state.quizCurrentName || `AI Quiz Set #${state.quizSetNum}`,
+            total: state.quizDeck.length,
+            correct: state.quizScore,
+            incorrect: state.quizDeck.length - state.quizScore,
+            percentage: pct,
+            durationSec: durSec,
+            details: state.quizReviewLog || []
+          });
+        }
         stage.innerHTML = `
           <div class="p-6 rounded-2xl bg-ivory border border-gold/40 text-center space-y-3">
             <div class="text-3xl font-sans tracking-tight font-bold text-indigoDeep">${state.quizScore} / ${state.quizDeck.length} (${pct}%)</div>
@@ -5209,6 +5862,9 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
         const chosen = btn.dataset.opt;
         const ok = chosen === q.answer;
         if (ok) state.quizScore++;
+        if (Array.isArray(state.quizReviewLog)) {
+          state.quizReviewLog.push({ prompt: q.prompt, chosen, answer: q.answer, ok });
+        }
         stage.querySelectorAll(".qz-opt-btn").forEach(b => {
           b.disabled = true;
           if (b.dataset.opt === q.answer) b.className = "qz-opt-btn text-left px-4 py-3 rounded-xl bg-[#DCFCE7] border-2 border-[#15803D] text-sm font-bold text-[#15803D]";
@@ -5444,7 +6100,9 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
       try { dismissed = localStorage.getItem(PUSH_DISMISS_KEY) === "1"; } catch (e) {}
       const supported = ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window);
       const denied = supported && Notification.permission === "denied";
-      const shouldShow = Boolean(state.user) && supported && !state.pushSubscribed && !denied && !dismissed;
+      const ud = loadCurrentUserData();
+      const userOptedOut = Boolean(ud && ud.pushOptOut);
+      const shouldShow = Boolean(state.user) && supported && !state.pushSubscribed && !denied && !dismissed && !userOptedOut;
       banner.classList.toggle("hidden", !shouldShow);
       if (shouldShow && window.lucide) lucide.createIcons();
     }
@@ -5523,6 +6181,10 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
         });
         if (!res.ok) throw new Error("Failed to save subscription");
         state.pushSubscribed = true;
+        const udEn = loadCurrentUserData();
+        udEn.pushOptOut = false;
+        udEn.preferences.notifyPref = true;
+        saveCurrentUserData(udEn);
         try {
           localStorage.removeItem(PUSH_DISMISS_KEY);
           localStorage.removeItem(PUSH_OPTOUT_KEY);
@@ -5550,6 +6212,10 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
           }).catch(() => {});
         }
         state.pushSubscribed = false;
+        const udDis = loadCurrentUserData();
+        udDis.pushOptOut = true;
+        udDis.preferences.notifyPref = false;
+        saveCurrentUserData(udDis);
         try { localStorage.setItem(PUSH_OPTOUT_KEY, "1"); } catch (e) {}
         updatePushBannerVisibility();
         updateAccountPushUI();
@@ -5565,22 +6231,308 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
       updateAccountPushUI();
     }
 
+    // =========================================================================
+    // PER-USER PERSONAL DASHBOARD (BOOKMARKS, PREFS, QUIZ HISTORY, PROFILE)
+    // =========================================================================
+    function getCurrentUserDataKey() {
+      if (!state.user) return "guest";
+      return safeFbKey(getUserUniqueKey(state.user));
+    }
+
+    function getDefaultUserData() {
+      const rawUser = state.user ? String(state.user.username || state.user.name || "").replace(/^@+/, "") : "student";
+      return {
+        bookmarks: [],
+        preferences: { level: "A1", lang: "English", focus: "", notifyPref: true },
+        quizHistory: [],
+        profile: {
+          fullName: "",
+          email: "",
+          avatar: "",
+          level: "A1",
+          createdAt: (state.user && (state.user.createdAt || state.user.loginTs)) || Date.now(),
+          username: rawUser
+        },
+        pushOptOut: false
+      };
+    }
+
+    function loadCurrentUserData() {
+      const uk = getCurrentUserDataKey();
+      const lsKey = `hablaflow_user_data_v1_${uk}`;
+      const def = getDefaultUserData();
+      try {
+        const raw = localStorage.getItem(lsKey);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...def,
+            ...parsed,
+            preferences: { ...def.preferences, ...(parsed.preferences || {}) },
+            profile: { ...def.profile, ...(parsed.profile || {}) },
+            bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
+            quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : []
+          };
+        }
+      } catch (e) {}
+      return def;
+    }
+
+    function saveCurrentUserData(data) {
+      const uk = getCurrentUserDataKey();
+      const lsKey = `hablaflow_user_data_v1_${uk}`;
+      try { localStorage.setItem(lsKey, JSON.stringify(data)); } catch (e) {}
+      if (state.user && state.cloudDbUrl) {
+        const base = state.cloudDbUrl.replace(/\/+$/, "");
+        fetch(`${base}/hablaflow_v7/user_data/${uk}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        }).catch(() => {});
+      }
+    }
+
+    async function syncUserDataFromCloud() {
+      if (!state.user || !state.cloudDbUrl) return;
+      const uk = getCurrentUserDataKey();
+      const base = state.cloudDbUrl.replace(/\/+$/, "");
+      try {
+        const res = await fetch(`${base}/hablaflow_v7/user_data/${uk}.json`, { cache: "no-store" });
+        if (res.ok) {
+          const remote = await res.json();
+          if (remote && typeof remote === "object") {
+            const local = loadCurrentUserData();
+            const merged = {
+              ...local,
+              ...remote,
+              preferences: { ...local.preferences, ...(remote.preferences || {}) },
+              profile: { ...local.profile, ...(remote.profile || {}) },
+              bookmarks: Array.isArray(remote.bookmarks) && remote.bookmarks.length >= local.bookmarks.length ? remote.bookmarks : local.bookmarks,
+              quizHistory: Array.isArray(remote.quizHistory) && remote.quizHistory.length >= local.quizHistory.length ? remote.quizHistory : local.quizHistory
+            };
+            try { localStorage.setItem(`hablaflow_user_data_v1_${uk}`, JSON.stringify(merged)); } catch (e) {}
+            if (state.view === "account") renderAccountView();
+          }
+        }
+      } catch (e) {}
+    }
+
+    function isItemBookmarked(bmId) {
+      const ud = loadCurrentUserData();
+      return ud.bookmarks.some(b => b.id === bmId);
+    }
+
+    function toggleUserBookmark({ id, title, category, target, url }) {
+      const ud = loadCurrentUserData();
+      const exists = ud.bookmarks.some(b => b.id === id);
+      if (exists) {
+        ud.bookmarks = ud.bookmarks.filter(b => b.id !== id);
+        saveCurrentUserData(ud);
+        showToast("Removed from Bookmarks");
+      } else {
+        ud.bookmarks.unshift({ id, title, category: category || "Library", target: target || "library", url: url || "", savedAt: Date.now() });
+        saveCurrentUserData(ud);
+        showToast("Saved to Bookmarks!");
+      }
+    }
+
+    function bindBookmarkButtons(container, onUpdate) {
+      if (!container) return;
+      container.querySelectorAll(".hf-bm-btn").forEach(btn => btn.addEventListener("click", e => {
+        e.stopPropagation();
+        toggleUserBookmark({
+          id: btn.dataset.bmId,
+          title: btn.dataset.bmTitle,
+          category: btn.dataset.bmCat,
+          target: btn.dataset.bmTarget,
+          url: btn.dataset.bmUrl
+        });
+        if (typeof onUpdate === "function") onUpdate();
+      }));
+    }
+
+    function recordUserQuizAttempt({ quizName, total, correct, incorrect, percentage, durationSec, details }) {
+      const ud = loadCurrentUserData();
+      ud.quizHistory.unshift({
+        id: "qh_" + Date.now().toString(36),
+        quizName: quizName || "Spanish Quiz",
+        date: Date.now(),
+        total: total || 0,
+        correct: correct || 0,
+        incorrect: incorrect || 0,
+        percentage: percentage || 0,
+        durationSec: durationSec || 0,
+        details: Array.isArray(details) ? details : []
+      });
+      ud.quizHistory = ud.quizHistory.slice(0, 60);
+      saveCurrentUserData(ud);
+    }
+
+    function renderAccountSubPanels(ud) {
+      // Bookmarks panel
+      const bmBox = document.getElementById("acc-bookmarks-list");
+      if (bmBox) {
+        if (!ud.bookmarks.length) {
+          bmBox.innerHTML = `<div class="rounded-xl bg-[#F8FAFC] border border-dashed border-[#CBD5E1] p-6 text-center text-xs text-[#64748B]">No bookmarks yet. Tap the bookmark icon on any vocabulary, dictionary, or learning material to save it here.</div>`;
+        } else {
+          const grouped = {};
+          ud.bookmarks.forEach(b => {
+            const c = b.category || "Library";
+            if (!grouped[c]) grouped[c] = [];
+            grouped[c].push(b);
+          });
+          bmBox.innerHTML = Object.entries(grouped).map(([cat, items]) => `
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">${esc(cat)}</div>
+              ${items.map(b => `
+                <div class="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between gap-2">
+                  <button type="button" data-open-bm="${esc(b.id)}" class="acc-bm-open flex-1 min-w-0 text-left">
+                    <div class="text-xs sm:text-sm font-bold text-[#172554] truncate">${esc(b.title)}</div>
+                    <div class="text-[10px] text-[#64748B]">Saved ${formatConsistentDateTime(b.savedAt)}</div>
+                  </button>
+                  <button type="button" data-del-bm="${esc(b.id)}" class="acc-bm-del px-2.5 py-1.5 rounded-lg bg-[#FEE2E2] text-[#DC2626] text-[11px] font-bold shrink-0">Remove</button>
+                </div>
+              `).join("")}
+            </div>
+          `).join("");
+          bmBox.querySelectorAll(".acc-bm-open").forEach(btn => btn.addEventListener("click", () => {
+            const item = ud.bookmarks.find(x => x.id === btn.dataset.openBm);
+            if (!item) return;
+            if (item.url) openSavedPdf(item.url, item.title);
+            else if (item.target && item.target.startsWith("folder:")) {
+              state.activeFolder = item.target.slice(7);
+              state.folderSubTab = "materials";
+              navigate("folder");
+            } else {
+              navigate(item.target || "library");
+            }
+          }));
+          bmBox.querySelectorAll(".acc-bm-del").forEach(btn => btn.addEventListener("click", () => {
+            const next = loadCurrentUserData();
+            next.bookmarks = next.bookmarks.filter(x => x.id !== btn.dataset.delBm);
+            saveCurrentUserData(next);
+            renderAccountView();
+            showToast("Bookmark removed.");
+          }));
+        }
+      }
+
+      // Preferences panel
+      const pLvl = document.getElementById("acc-pref-level");
+      const pLang = document.getElementById("acc-pref-lang");
+      const pFocus = document.getElementById("acc-pref-focus");
+      const pNotif = document.getElementById("acc-pref-notif");
+      if (pLvl) pLvl.value = ud.preferences.level || "A1";
+      if (pLang) pLang.value = ud.preferences.lang || "English";
+      if (pFocus) pFocus.value = ud.preferences.focus || "";
+      if (pNotif) pNotif.checked = ud.preferences.notifyPref !== false;
+
+      // Quiz History panel
+      const qhBox = document.getElementById("acc-history-list");
+      if (qhBox) {
+        if (!ud.quizHistory.length) {
+          qhBox.innerHTML = `<div class="rounded-xl bg-[#F8FAFC] border border-dashed border-[#CBD5E1] p-6 text-center text-xs text-[#64748B]">No quiz attempts recorded yet. Complete a quiz to track your score and review mistakes here.</div>`;
+        } else {
+          qhBox.innerHTML = ud.quizHistory.map((h, i) => {
+            const wrong = (h.details || []).filter(d => !d.ok);
+            return `
+              <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-sm font-bold text-[#172554] truncate">${esc(h.quizName)}</div>
+                    <div class="text-[11px] text-[#64748B]">${formatConsistentDateTime(h.date)}${h.durationSec ? ` · ${h.durationSec}s` : ""}</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg ${h.percentage >= 70 ? "bg-[#DCFCE7] text-[#15803D]" : "bg-[#FEF3C7] text-[#B45309]"} text-xs font-extrabold shrink-0">${h.correct}/${h.total} (${h.percentage}%)</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-[#475569]">
+                  <span>Correct: <strong class="text-[#15803D]">${h.correct}</strong> · Incorrect: <strong class="text-[#DC2626]">${h.incorrect}</strong></span>
+                  ${(h.details && h.details.length) ? `<button type="button" data-qh-idx="${i}" class="qh-review-toggle text-[#0F766E] font-bold underline">Review (${wrong.length} wrong)</button>` : ""}
+                </div>
+                <div id="qh-rev-${i}" class="hidden pt-2 border-t border-[#E2E8F0] space-y-1.5">
+                  ${(h.details || []).map(d => `
+                    <div class="p-2 rounded-lg text-[11px] ${d.ok ? "bg-[#DCFCE7]/50 text-[#15803D]" : "bg-[#FEE2E2]/70 text-[#DC2626]"}">
+                      <div class="font-bold">${esc(d.prompt)}</div>
+                      <div>Your answer: <strong>${esc(d.chosen)}</strong>${!d.ok ? ` · Correct: <strong>${esc(d.answer)}</strong>` : " ✓"}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `;
+          }).join("");
+          qhBox.querySelectorAll(".qh-review-toggle").forEach(btn => btn.addEventListener("click", () => {
+            const panel = document.getElementById("qh-rev-" + btn.dataset.qhIdx);
+            if (panel) panel.classList.toggle("hidden");
+          }));
+        }
+      }
+
+      // My Profile panel
+      const rawUser = state.user ? String(state.user.username || state.user.name || "").replace(/^@+/, "") : "student";
+      const initial = (rawUser.charAt(0) || "U").toUpperCase();
+      const prevEl = document.getElementById("acc-edit-avatar-preview");
+      if (prevEl) {
+        prevEl.innerHTML = ud.profile.avatar
+          ? `<img src="${esc(ud.profile.avatar)}" alt="" class="w-full h-full object-cover" />`
+          : esc(initial);
+      }
+      const pu = document.getElementById("acc-prof-username");
+      const pf = document.getElementById("acc-prof-fullname");
+      const pe = document.getElementById("acc-prof-email");
+      const pl = document.getElementById("acc-prof-level");
+      const pt = document.getElementById("acc-prof-type");
+      const pc = document.getElementById("acc-prof-created");
+      if (pu) pu.value = isAdmin() ? "Admin" : `@${rawUser}`;
+      if (pf) pf.value = ud.profile.fullName || "";
+      if (pe) pe.value = ud.profile.email || "";
+      if (pl) pl.value = ud.profile.level || ud.preferences.level || "A1";
+      if (pt) pt.textContent = isAdmin() ? "Administrator" : "Student Account";
+      if (pc) pc.textContent = formatConsistentDateTime(ud.profile.createdAt || (state.user && state.user.loginTs) || Date.now());
+    }
+
     function renderAccountView() {
+      const ud = loadCurrentUserData();
       const name = state.user ? state.user.name : "@student";
       const rawUser = state.user ? String(state.user.username || state.user.name || "").replace(/^@+/, "") : "student";
       const initial = (rawUser.charAt(0) || "U").toUpperCase();
-      document.getElementById("acc-profile-logo").textContent = initial;
+      const logoEl = document.getElementById("acc-profile-logo");
+      if (logoEl) {
+        logoEl.innerHTML = ud.profile.avatar
+          ? `<img src="${esc(ud.profile.avatar)}" alt="" class="w-full h-full object-cover" />`
+          : esc(initial);
+      }
       document.getElementById("acc-profile-username").textContent = isAdmin() ? "Admin" : (name.startsWith("@") ? name : `@${rawUser}`);
+      const fnEl = document.getElementById("acc-profile-fullname");
+      if (fnEl) {
+        fnEl.textContent = ud.profile.fullName || "";
+        fnEl.classList.toggle("hidden", !ud.profile.fullName);
+      }
+      const lvlBadge = document.getElementById("acc-profile-level-badge");
+      if (lvlBadge) lvlBadge.textContent = `Level ${ud.profile.level || ud.preferences.level || "A1"}`;
       document.getElementById("acc-profile-role-label").textContent = isAdmin() ? "Administrator" : "Student Account";
 
-      const sub = state.accountSub || "main";
-      document.getElementById("acc-main-panel").classList.toggle("hidden", sub !== "main");
-      document.getElementById("acc-settings-panel").classList.toggle("hidden", sub !== "settings");
-      document.getElementById("acc-privacy-panel").classList.toggle("hidden", sub !== "privacy");
-      document.getElementById("acc-subscription-panel").classList.toggle("hidden", sub !== "subscription");
+      const bmCnt = document.getElementById("acc-bookmarks-count");
+      if (bmCnt) bmCnt.textContent = String(ud.bookmarks.length);
+      const qhCnt = document.getElementById("acc-history-count");
+      if (qhCnt) qhCnt.textContent = String(ud.quizHistory.length);
 
-      const crumbMap = { main: "Your Account", settings: "Settings", privacy: "Account & Privacy", subscription: "Subscription" };
+      const sub = state.accountSub || "main";
+      ["main", "settings", "privacy", "subscription", "bookmarks", "preferences", "history", "profile"].forEach(p => {
+        const el = document.getElementById(`acc-${p}-panel`);
+        if (el) el.classList.toggle("hidden", sub !== p);
+      });
+
+      const crumbMap = {
+        main: "Your Account",
+        bookmarks: "Bookmarks",
+        preferences: "User Preferences",
+        history: "Quiz History",
+        profile: "My Profile",
+        settings: "Settings",
+        privacy: "Account & Privacy",
+        subscription: "Subscription"
+      };
       document.getElementById("acc-header-crumb").textContent = crumbMap[sub] || "Your Account";
+      renderAccountSubPanels(ud);
 
       // Sync dark mode toggle visual
       applyDarkMode(document.body.classList.contains("dark-mode"));
@@ -5798,10 +6750,18 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
     // =========================================================================
     async function init() {
       await loadState();
-      const session = loadSession();
+      let session = loadSession();
+      if (!session) {
+        const idbSession = await loadSessionFromIDB();
+        if (idbSession && idbSession.name && idbSession.role) {
+          session = idbSession;
+          try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (e) {}
+        }
+      }
       if (session) {
         state.user = session;
         recordUserLogin(session);
+        syncUserDataFromCloud();
       } else {
         document.getElementById("entry-gate").classList.remove("hidden");
       }
@@ -6002,6 +6962,57 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
         } else {
           navigate("home");
         }
+      });
+      ["bookmarks", "preferences", "history", "profile"].forEach(subKey => {
+        const b = document.getElementById(`acc-open-${subKey}`);
+        if (b) b.addEventListener("click", () => { state.accountSub = subKey; saveNavState(true); renderAccountView(); });
+      });
+      const prefsForm = document.getElementById("acc-prefs-form");
+      if (prefsForm) prefsForm.addEventListener("submit", e => {
+        e.preventDefault();
+        const ud = loadCurrentUserData();
+        ud.preferences.level = document.getElementById("acc-pref-level").value || "A1";
+        ud.preferences.lang = document.getElementById("acc-pref-lang").value || "English";
+        ud.preferences.focus = document.getElementById("acc-pref-focus").value.trim();
+        ud.preferences.notifyPref = document.getElementById("acc-pref-notif").checked;
+        ud.profile.level = ud.preferences.level;
+        saveCurrentUserData(ud);
+        renderAccountView();
+        showToast("Preferences saved!");
+      });
+      const avInput = document.getElementById("acc-profile-avatar-input");
+      if (avInput) avInput.addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const ud = loadCurrentUserData();
+          ud.profile.avatar = String(reader.result || "");
+          saveCurrentUserData(ud);
+          renderAccountView();
+          showToast("Profile photo updated!");
+        };
+        reader.readAsDataURL(file);
+      });
+      const avClear = document.getElementById("acc-profile-avatar-clear");
+      if (avClear) avClear.addEventListener("click", () => {
+        const ud = loadCurrentUserData();
+        ud.profile.avatar = "";
+        saveCurrentUserData(ud);
+        renderAccountView();
+        showToast("Profile photo reset.");
+      });
+      const profForm = document.getElementById("acc-profile-form");
+      if (profForm) profForm.addEventListener("submit", e => {
+        e.preventDefault();
+        const ud = loadCurrentUserData();
+        ud.profile.fullName = document.getElementById("acc-prof-fullname").value.trim();
+        ud.profile.email = document.getElementById("acc-prof-email").value.trim();
+        ud.profile.level = document.getElementById("acc-prof-level").value || "A1";
+        ud.preferences.level = ud.profile.level;
+        saveCurrentUserData(ud);
+        renderAccountView();
+        showToast("Profile saved!");
       });
       document.getElementById("acc-open-settings").addEventListener("click", () => { state.accountSub = "settings"; saveNavState(true); renderAccountView(); });
       document.getElementById("acc-open-privacy").addEventListener("click", () => { state.accountSub = "privacy"; saveNavState(true); renderAccountView(); });
