@@ -2150,117 +2150,6 @@
       } catch (e) { return false; }
     }
 
-    async function sbKvBatchSet(rows) {
-      if (!state.supabaseActive || !state.supabaseUrl || !state.supabaseKey || !Array.isArray(rows) || !rows.length) return 0;
-      const safeRows = rows.filter(r => r && r.id && r.id !== "main" && r.payload && typeof r.payload === "object");
-      let written = 0;
-      const nowIso = new Date().toISOString();
-      const ver = Date.now();
-      for (let i = 0; i < safeRows.length; i += 20) {
-        const chunk = safeRows.slice(i, i + 20).map(r => ({
-          id: r.id,
-          payload: r.payload,
-          version: ver,
-          updated_at: nowIso
-        }));
-        try {
-          const res = await fetch(`${state.supabaseUrl}/rest/v1/app_state?on_conflict=id`, {
-            method: "POST",
-            headers: {
-              "apikey": state.supabaseKey,
-              "Authorization": `Bearer ${state.supabaseKey}`,
-              "Content-Type": "application/json",
-              "Prefer": "resolution=merge-duplicates,return=minimal"
-            },
-            body: JSON.stringify(chunk)
-          });
-          if (res.ok) written += chunk.length;
-        } catch (e) {}
-      }
-      return written;
-    }
-
-    // One-time read-only copy of legacy Firebase users/accounts/blocked/user_data into Supabase
-    // Runs strictly once for Admin, never touches id='main', never overwrites existing Supabase rows.
-    async function migrateLegacyUsersToSupabaseOnce() {
-      if (!isAdmin() || !state.supabaseActive) return;
-      try {
-        const flag = await sbKvGet("meta:legacy_users_migrated_v1");
-        if (flag && flag.done) return;
-
-        const legacyBase = "https://hablafloweb-9780-default-rtdb.asia-southeast1.firebasedatabase.app/hablaflow_v7";
-        const [uRes, aRes, bRes, udRes, sbUsers, sbAccs, sbBlks, sbUds] = await Promise.all([
-          fetch(`${legacyBase}/users.json`, { cache: "no-store" }).catch(() => null),
-          fetch(`${legacyBase}/accounts.json`, { cache: "no-store" }).catch(() => null),
-          fetch(`${legacyBase}/blocked.json`, { cache: "no-store" }).catch(() => null),
-          fetch(`${legacyBase}/user_data.json`, { cache: "no-store" }).catch(() => null),
-          sbKvList("user:"),
-          sbKvList("account:"),
-          sbKvList("blocked:"),
-          sbKvList("userdata:")
-        ]);
-
-        const existingIds = new Set();
-        [...sbUsers, ...sbAccs, ...sbBlks, ...sbUds].forEach(r => { if (r && r.id) existingIds.add(r.id); });
-
-        const toUpsert = [];
-        let uCount = 0, aCount = 0, bCount = 0, udCount = 0;
-
-        if (uRes && uRes.ok) {
-          const uObj = await uRes.json();
-          if (uObj && typeof uObj === "object") {
-            Object.entries(uObj).forEach(([k, v]) => {
-              if (!v || typeof v !== "object") return;
-              const id = `user:${k}`;
-              if (!existingIds.has(id)) { toUpsert.push({ id, payload: v }); uCount++; }
-            });
-          }
-        }
-        if (aRes && aRes.ok) {
-          const aObj = await aRes.json();
-          if (aObj && typeof aObj === "object") {
-            Object.entries(aObj).forEach(([k, v]) => {
-              if (!v || typeof v !== "object") return;
-              const id = `account:${k}`;
-              if (!existingIds.has(id)) { toUpsert.push({ id, payload: v }); aCount++; }
-            });
-          }
-        }
-        if (bRes && bRes.ok) {
-          const bObj = await bRes.json();
-          if (bObj && typeof bObj === "object") {
-            Object.entries(bObj).forEach(([k, v]) => {
-              if (!v || typeof v !== "object" || !v.blocked) return;
-              const id = `blocked:${k}`;
-              if (!existingIds.has(id)) { toUpsert.push({ id, payload: v }); bCount++; }
-            });
-          }
-        }
-        if (udRes && udRes.ok) {
-          const udObj = await udRes.json();
-          if (udObj && typeof udObj === "object") {
-            Object.entries(udObj).forEach(([k, v]) => {
-              if (!v || typeof v !== "object") return;
-              const id = `userdata:${k}`;
-              if (!existingIds.has(id)) { toUpsert.push({ id, payload: v }); udCount++; }
-            });
-          }
-        }
-
-        if (toUpsert.length > 0) {
-          const written = await sbKvBatchSet(toUpsert);
-          if (written > 0) {
-            await sbKvSet("meta:legacy_users_migrated_v1", {
-              done: true, migratedAt: Date.now(), users: uCount, accounts: aCount, blocked: bCount, userdata: udCount
-            });
-            showToast(`Restored ${uCount} users & ${aCount} accounts into Supabase!`);
-          }
-        } else if ((uRes && uRes.ok) || (aRes && aRes.ok)) {
-          await sbKvSet("meta:legacy_users_migrated_v1", { done: true, migratedAt: Date.now(), users: 0, accounts: 0 });
-        }
-      } catch (e) {}
-    }
-
     function recordUserLogin(userObj) {
       if (!userObj || !userObj.name) return;
       const key = getUserUniqueKey(userObj);
@@ -7802,7 +7691,7 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
         document.getElementById("entry-gate").classList.add("hidden");
         renderAll();
         showToast("Admin mode unlocked!");
-        migrateLegacyUsersToSupabaseOnce().then(() => pullCloud(true));
+        pullCloud(true);
       });
 
       // Header & Drawer
@@ -8135,7 +8024,6 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
       restoreSavedAiSearches();
       await initSupabaseConfig();
       if (state.user) recordUserLogin(state.user);
-      if (isAdmin()) await migrateLegacyUsersToSupabaseOnce();
       await refreshPushState();
       pullCloud(true);
       sendPresenceHeartbeat();
