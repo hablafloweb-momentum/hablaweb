@@ -1314,7 +1314,7 @@
         <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 flex flex-col justify-between gap-3">
           <div>
             <div class="text-xs font-bold uppercase tracking-wider text-indigoDeep flex items-center gap-1.5"><i data-lucide="cloud" class="w-4 h-4 text-[#15803D]"></i> Cloud Sync &amp; Backup</div>
-            <p class="text-xs text-[#64748B] mt-1">Manage Firebase Realtime Database sync and JSON backups (Admin only).</p>
+            <p class="text-xs text-[#64748B] mt-1">Manage Supabase cloud sync and JSON backups (Admin only).</p>
           </div>
           <button id="admin-open-sync-btn" type="button" class="self-start px-4 py-2 rounded-xl bg-crimson text-white text-xs font-bold">Open Sync &amp; Backup →</button>
         </div>
@@ -1332,19 +1332,19 @@
       <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 sm:p-6 space-y-5">
         <div>
           <h2 class="font-sans tracking-tight text-2xl font-bold text-indigoDeep">Live Multi-Device Cloud Sync</h2>
-          <p class="text-xs sm:text-sm text-[#475569] mt-1">Connect a free Firebase Realtime Database URL so every PDF, audio, video, quiz, and logged-in user syncs automatically across all devices.</p>
+          <p class="text-xs sm:text-sm text-[#475569] mt-1">Powered by Supabase Cloud Sync — every PDF, audio, video, quiz, and logged-in user syncs automatically across all devices.</p>
         </div>
 
         <form id="cloud-sync-form" class="space-y-3 bg-parchment/60 p-4 rounded-2xl border border-[#E2E8F0]">
-          <div>
-            <label for="cs-db-url" class="block text-xs font-bold text-indigoDeep mb-1">Firebase Realtime Database URL</label>
-            <input id="cs-db-url" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm focus:outline-none focus:border-crimson" />
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="submit" class="px-4 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white text-xs font-bold">Connect &amp; Sync</button>
-            <button type="button" id="cs-pull-btn" class="px-4 py-2.5 rounded-xl bg-indigoDeep text-white text-xs font-bold">Pull Latest Now</button>
+          <div class="flex items-center gap-2 text-xs font-bold text-indigoDeep">
+            <i data-lucide="database" class="w-4 h-4 text-[#15803D]"></i>
+            <span>Supabase Cloud Database (Managed via Vercel)</span>
           </div>
           <p id="cs-status-msg" class="text-xs text-[#475569] font-medium"></p>
+          <div class="flex flex-wrap gap-2">
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white text-xs font-bold">Push Sync Now</button>
+            <button type="button" id="cs-pull-btn" class="px-4 py-2.5 rounded-xl bg-indigoDeep text-white text-xs font-bold">Pull Latest Now</button>
+          </div>
         </form>
 
         <div class="pt-4 border-t border-[#E2E8F0] flex flex-wrap gap-2">
@@ -1776,7 +1776,6 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
     }
 
-    const DEFAULT_CLOUD_DB_URL = "https://hablafloweb-9780-default-rtdb.asia-southeast1.firebasedatabase.app";
     const ADMIN_PASSWORD = "ha9780fl2354web";
     const IDB_NAME = "HablaFlowDeviceDB_v6";
     const IDB_STORE = "app_state";
@@ -1847,7 +1846,6 @@
 
     const state = {
       user: null,
-      cloudDbUrl: DEFAULT_CLOUD_DB_URL,
       cloudLastVersion: 0,
       aiApiKey: "",
       serverGroqActive: false,
@@ -2098,6 +2096,171 @@
       try { localStorage.setItem("hablaflow_dark_mode", enabled ? "1" : "0"); } catch (e) {}
     }
 
+    async function sbKvSet(rowId, payloadObj) {
+      if (!state.supabaseActive || !state.supabaseUrl || !state.supabaseKey || !rowId || rowId === "main") return false;
+      try {
+        const res = await fetch(`${state.supabaseUrl}/rest/v1/app_state?on_conflict=id`, {
+          method: "POST",
+          headers: {
+            "apikey": state.supabaseKey,
+            "Authorization": `Bearer ${state.supabaseKey}`,
+            "Content-Type": "application/json",
+            "Prefer": "resolution=merge-duplicates,return=minimal"
+          },
+          body: JSON.stringify({ id: rowId, payload: payloadObj, version: Date.now(), updated_at: new Date().toISOString() })
+        });
+        return res.ok;
+      } catch (e) { return false; }
+    }
+
+    async function sbKvGet(rowId) {
+      if (!state.supabaseActive || !state.supabaseUrl || !state.supabaseKey || !rowId) return null;
+      try {
+        const res = await fetch(`${state.supabaseUrl}/rest/v1/app_state?id=eq.${encodeURIComponent(rowId)}&select=payload,version`, {
+          headers: { "apikey": state.supabaseKey, "Authorization": `Bearer ${state.supabaseKey}` },
+          cache: "no-store"
+        });
+        if (!res.ok) return null;
+        const rows = await res.json();
+        return (Array.isArray(rows) && rows[0] && rows[0].payload) ? rows[0].payload : null;
+      } catch (e) { return null; }
+    }
+
+    async function sbKvList(prefix) {
+      if (!state.supabaseActive || !state.supabaseUrl || !state.supabaseKey || !prefix) return [];
+      try {
+        const res = await fetch(`${state.supabaseUrl}/rest/v1/app_state?id=like.${encodeURIComponent(prefix)}*&select=id,payload,version`, {
+          headers: { "apikey": state.supabaseKey, "Authorization": `Bearer ${state.supabaseKey}` },
+          cache: "no-store"
+        });
+        if (!res.ok) return [];
+        const rows = await res.json();
+        return Array.isArray(rows) ? rows : [];
+      } catch (e) { return []; }
+    }
+
+    async function sbKvDelete(rowId) {
+      if (!state.supabaseActive || !state.supabaseUrl || !state.supabaseKey || !rowId || rowId === "main") return false;
+      try {
+        const res = await fetch(`${state.supabaseUrl}/rest/v1/app_state?id=eq.${encodeURIComponent(rowId)}`, {
+          method: "DELETE",
+          headers: { "apikey": state.supabaseKey, "Authorization": `Bearer ${state.supabaseKey}` }
+        });
+        return res.ok;
+      } catch (e) { return false; }
+    }
+
+    async function sbKvBatchSet(rows) {
+      if (!state.supabaseActive || !state.supabaseUrl || !state.supabaseKey || !Array.isArray(rows) || !rows.length) return 0;
+      const safeRows = rows.filter(r => r && r.id && r.id !== "main" && r.payload && typeof r.payload === "object");
+      let written = 0;
+      const nowIso = new Date().toISOString();
+      const ver = Date.now();
+      for (let i = 0; i < safeRows.length; i += 20) {
+        const chunk = safeRows.slice(i, i + 20).map(r => ({
+          id: r.id,
+          payload: r.payload,
+          version: ver,
+          updated_at: nowIso
+        }));
+        try {
+          const res = await fetch(`${state.supabaseUrl}/rest/v1/app_state?on_conflict=id`, {
+            method: "POST",
+            headers: {
+              "apikey": state.supabaseKey,
+              "Authorization": `Bearer ${state.supabaseKey}`,
+              "Content-Type": "application/json",
+              "Prefer": "resolution=merge-duplicates,return=minimal"
+            },
+            body: JSON.stringify(chunk)
+          });
+          if (res.ok) written += chunk.length;
+        } catch (e) {}
+      }
+      return written;
+    }
+
+    // One-time read-only copy of legacy Firebase users/accounts/blocked/user_data into Supabase
+    // Runs strictly once for Admin, never touches id='main', never overwrites existing Supabase rows.
+    async function migrateLegacyUsersToSupabaseOnce() {
+      if (!isAdmin() || !state.supabaseActive) return;
+      try {
+        const flag = await sbKvGet("meta:legacy_users_migrated_v1");
+        if (flag && flag.done) return;
+
+        const legacyBase = "https://hablafloweb-9780-default-rtdb.asia-southeast1.firebasedatabase.app/hablaflow_v7";
+        const [uRes, aRes, bRes, udRes, sbUsers, sbAccs, sbBlks, sbUds] = await Promise.all([
+          fetch(`${legacyBase}/users.json`, { cache: "no-store" }).catch(() => null),
+          fetch(`${legacyBase}/accounts.json`, { cache: "no-store" }).catch(() => null),
+          fetch(`${legacyBase}/blocked.json`, { cache: "no-store" }).catch(() => null),
+          fetch(`${legacyBase}/user_data.json`, { cache: "no-store" }).catch(() => null),
+          sbKvList("user:"),
+          sbKvList("account:"),
+          sbKvList("blocked:"),
+          sbKvList("userdata:")
+        ]);
+
+        const existingIds = new Set();
+        [...sbUsers, ...sbAccs, ...sbBlks, ...sbUds].forEach(r => { if (r && r.id) existingIds.add(r.id); });
+
+        const toUpsert = [];
+        let uCount = 0, aCount = 0, bCount = 0, udCount = 0;
+
+        if (uRes && uRes.ok) {
+          const uObj = await uRes.json();
+          if (uObj && typeof uObj === "object") {
+            Object.entries(uObj).forEach(([k, v]) => {
+              if (!v || typeof v !== "object") return;
+              const id = `user:${k}`;
+              if (!existingIds.has(id)) { toUpsert.push({ id, payload: v }); uCount++; }
+            });
+          }
+        }
+        if (aRes && aRes.ok) {
+          const aObj = await aRes.json();
+          if (aObj && typeof aObj === "object") {
+            Object.entries(aObj).forEach(([k, v]) => {
+              if (!v || typeof v !== "object") return;
+              const id = `account:${k}`;
+              if (!existingIds.has(id)) { toUpsert.push({ id, payload: v }); aCount++; }
+            });
+          }
+        }
+        if (bRes && bRes.ok) {
+          const bObj = await bRes.json();
+          if (bObj && typeof bObj === "object") {
+            Object.entries(bObj).forEach(([k, v]) => {
+              if (!v || typeof v !== "object" || !v.blocked) return;
+              const id = `blocked:${k}`;
+              if (!existingIds.has(id)) { toUpsert.push({ id, payload: v }); bCount++; }
+            });
+          }
+        }
+        if (udRes && udRes.ok) {
+          const udObj = await udRes.json();
+          if (udObj && typeof udObj === "object") {
+            Object.entries(udObj).forEach(([k, v]) => {
+              if (!v || typeof v !== "object") return;
+              const id = `userdata:${k}`;
+              if (!existingIds.has(id)) { toUpsert.push({ id, payload: v }); udCount++; }
+            });
+          }
+        }
+
+        if (toUpsert.length > 0) {
+          const written = await sbKvBatchSet(toUpsert);
+          if (written > 0) {
+            await sbKvSet("meta:legacy_users_migrated_v1", {
+              done: true, migratedAt: Date.now(), users: uCount, accounts: aCount, blocked: bCount, userdata: udCount
+            });
+            showToast(`Restored ${uCount} users & ${aCount} accounts into Supabase!`);
+          }
+        } else if ((uRes && uRes.ok) || (aRes && aRes.ok)) {
+          await sbKvSet("meta:legacy_users_migrated_v1", { done: true, migratedAt: Date.now(), users: 0, accounts: 0 });
+        }
+      } catch (e) {}
+    }
+
     function recordUserLogin(userObj) {
       if (!userObj || !userObj.name) return;
       const key = getUserUniqueKey(userObj);
@@ -2118,43 +2281,36 @@
     }
 
     async function sendPresenceHeartbeat() {
-      if (!state.user || !state.cloudDbUrl) return;
+      if (!state.user) return;
       if (document.visibilityState === "hidden") return;
       const key = getUserUniqueKey(state.user);
       const fbKey = safeFbKey(key);
       const nowMs = Date.now();
       const nowStr = formatConsistentDateTime(nowMs);
+      const rawUser = String(state.user.username || state.user.name || "").trim().replace(/^@+/, "").toLowerCase();
       const existing = state.usersLog.find(u => u.key === key);
+      const fullEntry = existing
+        ? { ...existing, lastSeenTs: nowMs, lastSeenActive: nowStr }
+        : {
+            key, username: rawUser, name: String(state.user.name || "").trim(), role: state.user.role,
+            device: detectDeviceLabel(), lastSeen: nowStr, ts: state.user.loginTs || nowMs,
+            lastSeenTs: nowMs, lastSeenActive: nowStr
+          };
       if (existing) {
         existing.lastSeenTs = nowMs;
         existing.lastSeenActive = nowStr;
       }
-      const base = state.cloudDbUrl.replace(/\/+$/, "");
-      try {
-        await fetch(`${base}/hablaflow_v7/users/${fbKey}.json`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ lastSeenTs: nowMs, lastSeenActive: nowStr })
-        });
-      } catch (e) {}
+      await sbKvSet(`user:${fbKey}`, fullEntry);
     }
 
     async function blockUserAccount(userKey) {
       if (!isAdmin() || !userKey) return;
       const fbKey = safeFbKey(userKey);
-      state.blockedUsers[fbKey] = { blocked: true, blockedAt: Date.now() };
+      const blkObj = { blocked: true, blockedAt: Date.now() };
+      state.blockedUsers[fbKey] = blkObj;
       saveState();
       renderUsersView();
-      if (state.cloudDbUrl) {
-        const base = state.cloudDbUrl.replace(/\/+$/, "");
-        try {
-          await fetch(`${base}/hablaflow_v7/blocked/${fbKey}.json`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ blocked: true, blockedAt: Date.now() })
-          });
-        } catch (e) {}
-      }
+      await sbKvSet(`blocked:${fbKey}`, blkObj);
       showToast("User blocked!");
     }
 
@@ -2164,13 +2320,7 @@
       delete state.blockedUsers[fbKey];
       saveState();
       renderUsersView();
-      if (state.cloudDbUrl) {
-        const base = state.cloudDbUrl.replace(/\/+$/, "");
-        try {
-          await fetch(`${base}/hablaflow_v7/blocked/${fbKey}.json`, { method: "DELETE" });
-          await fetch(`${base}/hablaflow_v7/removed/${fbKey}.json`, { method: "DELETE" });
-        } catch (e) {}
-      }
+      await Promise.all([sbKvDelete(`blocked:${fbKey}`), sbKvDelete(`removed:${fbKey}`)]);
       showToast("User unblocked!");
     }
 
@@ -2179,37 +2329,25 @@
       const fbKey = safeFbKey(userKey);
       const rawUser = String(userKey.split(":").slice(1).join(":") || "").replace(/^@+/, "").toLowerCase();
       const accKey = safeFbKey(rawUser);
+      const remObj = { removedAt: Date.now() };
       state.usersLog = state.usersLog.filter(u => u.key !== userKey);
       delete state.blockedUsers[fbKey];
       saveState();
       renderUsersView();
       updateHeaderAndCounts();
-      if (state.cloudDbUrl) {
-        const base = state.cloudDbUrl.replace(/\/+$/, "");
-        try {
-          await fetch(`${base}/hablaflow_v7/users/${fbKey}.json`, { method: "DELETE" });
-          await fetch(`${base}/hablaflow_v7/blocked/${fbKey}.json`, { method: "DELETE" });
-          if (rawUser) await fetch(`${base}/hablaflow_v7/accounts/${accKey}.json`, { method: "DELETE" });
-          await fetch(`${base}/hablaflow_v7/removed/${fbKey}.json`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ removedAt: Date.now() })
-          });
-        } catch (e) {}
-      }
+      await Promise.all([
+        sbKvDelete(`user:${fbKey}`),
+        sbKvDelete(`blocked:${fbKey}`),
+        rawUser ? sbKvDelete(`account:${accKey}`) : Promise.resolve(),
+        sbKvSet(`removed:${fbKey}`, remObj)
+      ]);
       showToast("User removed!");
     }
 
     async function pushUserPresence(entry) {
-      if (!state.cloudDbUrl || !entry) return;
-      const base = state.cloudDbUrl.replace(/\/+$/, "");
-      try {
-        await fetch(`${base}/hablaflow_v7/users/${safeFbKey(entry.key)}.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(entry)
-        });
-      } catch (e) {}
+      if (!entry) return;
+      const fbKey = safeFbKey(entry.key);
+      await sbKvSet(`user:${fbKey}`, entry);
     }
 
     function openDB() {
@@ -2249,7 +2387,6 @@
         sectionUpdateMeta: state.sectionUpdateMeta,
         cards: state.cards,
         usersLog: state.usersLog,
-        cloudDbUrl: state.cloudDbUrl,
         cloudLastVersion: state.cloudLastVersion,
         aiApiKey: state.aiApiKey,
         subscriptionTitle: state.subscriptionTitle || "",
@@ -2482,7 +2619,6 @@
       }
       if (saved.cards !== undefined) state.cards = toSafeArray(saved.cards);
       if (saved.usersLog !== undefined) state.usersLog = toSafeArray(saved.usersLog);
-      state.cloudDbUrl = DEFAULT_CLOUD_DB_URL;
       if (typeof saved.cloudLastVersion === "number") state.cloudLastVersion = saved.cloudLastVersion;
       if (typeof saved.aiApiKey === "string") state.aiApiKey = saved.aiApiKey;
       if (typeof saved.subscriptionTitle === "string") state.subscriptionTitle = saved.subscriptionTitle;
@@ -2994,7 +3130,7 @@
     }
 
     // =========================================================================
-    // 4. MULTI-USER CLOUD SYNC (FIREBASE REALTIME DATABASE — SAFE ROLE SPLIT)
+    // 4. MULTI-USER CLOUD SYNC (SUPABASE POSTGRESQL — SAFE ROLE SPLIT)
     // =========================================================================
     async function initSupabaseConfig() {
       if (!window.location.protocol.startsWith("http")) return;
@@ -3020,48 +3156,35 @@
       delete payload.aiApiKey;
       delete payload.usersLog;
 
-      // Primary: Supabase PostgreSQL (app_state table) when SUPABASE_URL + SUPABASE_PUBLISHABLE_KEY are configured
-      if (state.supabaseActive && state.supabaseUrl && state.supabaseKey) {
-        try {
-          const sbRes = await fetch(`${state.supabaseUrl}/rest/v1/app_state?id=eq.main`, {
-            method: "PATCH",
-            headers: {
-              "apikey": state.supabaseKey,
-              "Authorization": `Bearer ${state.supabaseKey}`,
-              "Content-Type": "application/json",
-              "Prefer": "return=minimal"
-            },
-            body: JSON.stringify({ payload, version: payload.version, updated_at: new Date().toISOString() })
-          });
-          if (sbRes.ok) {
-            state.cloudLastVersion = payload.version;
-            saveState();
-            if (!silent) showToast("Synced to Supabase for all users!");
-            return { ok: true };
-          }
-        } catch (e) {}
+      // Supabase PostgreSQL (app_state table, id = main)
+      if (!state.supabaseActive || !state.supabaseUrl || !state.supabaseKey) {
+        const errMsg = "Supabase is not configured. Saved locally on this device.";
+        if (!silent) showToast(errMsg, "err");
+        return { ok: false, error: errMsg };
       }
-
-      if (!state.cloudDbUrl) return { ok: false, error: "Database URL missing." };
-      const base = state.cloudDbUrl.replace(/\/+$/, "");
       try {
-        const res = await fetch(`${base}/hablaflow_v7/content.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+        const sbRes = await fetch(`${state.supabaseUrl}/rest/v1/app_state?id=eq.main`, {
+          method: "PATCH",
+          headers: {
+            "apikey": state.supabaseKey,
+            "Authorization": `Bearer ${state.supabaseKey}`,
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify({ payload, version: payload.version, updated_at: new Date().toISOString() })
         });
-        if (res.ok) {
+        if (sbRes.ok) {
           state.cloudLastVersion = payload.version;
           saveState();
-          if (!silent) showToast("Synced to Firebase for all users!");
+          if (!silent) showToast("Synced to Supabase for all users!");
           return { ok: true };
         } else {
-          const errMsg = `Firebase sync error (${res.status}) — check Realtime Database Rules or use Google Drive links for large files.`;
+          const errMsg = `Supabase sync error (${sbRes.status}) — check Supabase connection or use Google Drive links for large files.`;
           if (!silent) showToast(errMsg, "err");
           return { ok: false, error: errMsg };
         }
       } catch (e) {
-        const errMsg = "Network error while syncing to Firebase. Saved locally on this device.";
+        const errMsg = "Network error while syncing to Supabase. Saved locally on this device.";
         if (!silent) showToast(errMsg, "err");
         return { ok: false, error: errMsg };
       }
@@ -3086,98 +3209,59 @@
           }
         } catch (e) {}
       }
-      if (!state.cloudDbUrl) {
-        if (changed) { saveState(); renderAll(); }
-        return;
-      }
-      const base = state.cloudDbUrl.replace(/\/+$/, "");
-      try {
-        const res = await fetch(`${base}/hablaflow_v7/content.json`, { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && typeof data === "object" && (data.version || 0) > (state.cloudLastVersion || 0)) {
-            applySnapshot(data);
-            state.cloudLastVersion = data.version || Date.now();
-            changed = true;
-          }
-        }
-      } catch (e) {}
-
-      if (isAdmin()) {
+      if (isAdmin() && state.supabaseActive) {
         try {
-          const [uRes, bRes] = await Promise.all([
-            fetch(`${base}/hablaflow_v7/users.json`, { cache: "no-store" }),
-            fetch(`${base}/hablaflow_v7/blocked.json`, { cache: "no-store" })
+          const combinedUsers = [];
+          const combinedBlocked = {};
+
+          const [sbUserRows, sbBlockedRows] = await Promise.all([
+            sbKvList("user:"),
+            sbKvList("blocked:")
           ]);
-          if (uRes.ok) {
-            const uObj = await uRes.json();
-            if (uObj && typeof uObj === "object") {
-              const list = dedupeUsersList(Object.values(uObj));
-              if (JSON.stringify(list) !== JSON.stringify(state.usersLog || [])) {
-                state.usersLog = list;
-                changed = true;
-              }
+          sbUserRows.forEach(r => { if (r && r.payload && typeof r.payload === "object") combinedUsers.push(r.payload); });
+          sbBlockedRows.forEach(r => {
+            if (r && r.id && r.payload && r.payload.blocked) {
+              combinedBlocked[r.id.replace(/^blocked:/, "")] = r.payload;
             }
-          }
-          if (bRes.ok) {
-            const bObj = await bRes.json();
-            const nextBlocked = (bObj && typeof bObj === "object") ? bObj : {};
-            if (JSON.stringify(nextBlocked) !== JSON.stringify(state.blockedUsers || {})) {
-              state.blockedUsers = nextBlocked;
+          });
+
+          if (combinedUsers.length > 0) {
+            const list = dedupeUsersList(combinedUsers);
+            if (JSON.stringify(list) !== JSON.stringify(state.usersLog || [])) {
+              state.usersLog = list;
               changed = true;
             }
+          }
+          if (JSON.stringify(combinedBlocked) !== JSON.stringify(state.blockedUsers || {})) {
+            state.blockedUsers = combinedBlocked;
+            changed = true;
           }
         } catch (e) {}
       }
 
       // If a logged-in student was blocked or removed by Admin AFTER this login, sign them out
-      if (state.user && !isAdmin()) {
+      if (state.user && !isAdmin() && state.supabaseActive) {
         try {
           const myKey = safeFbKey(getUserUniqueKey(state.user));
           const rawName = String(state.user.username || state.user.name || "").trim().replace(/^@+/, "").toLowerCase();
           const legacyKey = safeFbKey(`${state.user.role || "student"}:${rawName}`);
-          const [bRes, rRes, bLegRes, rLegRes] = await Promise.all([
-            fetch(`${base}/hablaflow_v7/blocked/${myKey}.json`, { cache: "no-store" }),
-            fetch(`${base}/hablaflow_v7/removed/${myKey}.json`, { cache: "no-store" }),
-            fetch(`${base}/hablaflow_v7/blocked/${legacyKey}.json`, { cache: "no-store" }),
-            fetch(`${base}/hablaflow_v7/removed/${legacyKey}.json`, { cache: "no-store" })
-          ]);
-          if (bLegRes.ok) {
-            const bLeg = await bLegRes.json();
-            if (bLeg && bLeg.blocked) {
-              clearSession();
-              showToast("Your account has been blocked by the administrator.", "err");
-              location.reload();
-              return;
-            }
+          const checks = [sbKvGet(`blocked:${myKey}`), sbKvGet(`removed:${myKey}`)];
+          if (legacyKey && legacyKey !== myKey) {
+            checks.push(sbKvGet(`blocked:${legacyKey}`), sbKvGet(`removed:${legacyKey}`));
           }
-          if (rLegRes.ok) {
-            const rLeg = await rLegRes.json();
-            if (rLeg && rLeg.removed && (rLeg.removedAt || 0) >= (state.user.loginTs || 0)) {
-              clearSession();
-              showToast("Your session was removed by the administrator.", "err");
-              location.reload();
-              return;
-            }
+          const [sbBlk, sbRem, sbLegBlk, sbLegRem] = await Promise.all(checks);
+          if ((sbBlk && sbBlk.blocked) || (sbLegBlk && sbLegBlk.blocked)) {
+            clearSession();
+            showToast("Your account has been blocked by the administrator.", "err");
+            location.reload();
+            return;
           }
-          if (bRes.ok) {
-            const bData = await bRes.json();
-            if (bData && bData.blocked === true) {
-              clearSession();
-              document.getElementById("entry-gate").classList.remove("hidden");
-              showToast("Your account has been blocked by Admin.", "err");
-              return;
-            }
-          }
-          if (rRes.ok) {
-            const rData = await rRes.json();
-            const loginTs = state.user.loginTs || 0;
-            if (rData && typeof rData.removedAt === "number" && rData.removedAt > loginTs) {
-              clearSession();
-              document.getElementById("entry-gate").classList.remove("hidden");
-              showToast("Your account was removed by Admin.", "err");
-              return;
-            }
+          const loginTs = state.user.loginTs || 0;
+          if ((sbRem && sbRem.removedAt && sbRem.removedAt > loginTs) || (sbLegRem && sbLegRem.removedAt && sbLegRem.removedAt > loginTs)) {
+            clearSession();
+            showToast("Your account was removed by the administrator.", "err");
+            location.reload();
+            return;
           }
         } catch (e) {}
       }
@@ -3529,8 +3613,12 @@
       if (libGramEl) libGramEl.textContent = `${gramCatCount} Categories`;
       renderLibraryUpdateBadges();
 
-      document.getElementById("cs-db-url").value = state.cloudDbUrl || "";
-      document.getElementById("cs-status-msg").textContent = state.cloudDbUrl ? `Connected: ${state.cloudDbUrl}` : "Not connected yet — saving locally on this device.";
+      const csStatusEl = document.getElementById("cs-status-msg");
+      if (csStatusEl) {
+        csStatusEl.textContent = state.supabaseActive
+          ? "Connected to Supabase Cloud Sync (Active)."
+          : "Connecting to Supabase Cloud Sync — saving locally on this device.";
+      }
 
       document.querySelectorAll(".mob-btn").forEach(b => {
         const active = b.dataset.mob === state.view || (b.dataset.mob === "library" && (state.view === "folder" || state.view === "gramatica" || state.view === "otros")) || (b.dataset.mob === "account" && (state.view === "account" || state.view === "users" || state.view === "sync"));
@@ -4091,7 +4179,7 @@
         btn.disabled = false;
         btn.textContent = "Save Resource";
         closeResourceEditorModal();
-        showToast(syncRes.ok ? "Resource saved & synced to database!" : "Resource saved locally (check Firebase rules).", syncRes.ok ? "ok" : "err");
+        showToast(syncRes.ok ? "Resource saved & synced to Supabase!" : "Resource saved locally (check Supabase connection).", syncRes.ok ? "ok" : "err");
       });
     }
 
@@ -7107,37 +7195,28 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
       const uk = getCurrentUserDataKey();
       const lsKey = `hablaflow_user_data_v1_${uk}`;
       try { localStorage.setItem(lsKey, JSON.stringify(data)); } catch (e) {}
-      if (state.user && state.cloudDbUrl) {
-        const base = state.cloudDbUrl.replace(/\/+$/, "");
-        fetch(`${base}/hablaflow_v7/user_data/${uk}.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data)
-        }).catch(() => {});
+      if (state.user && state.supabaseActive) {
+        sbKvSet(`userdata:${uk}`, data).catch(() => {});
       }
     }
 
     async function syncUserDataFromCloud() {
-      if (!state.user || !state.cloudDbUrl) return;
+      if (!state.user || !state.supabaseActive) return;
       const uk = getCurrentUserDataKey();
-      const base = state.cloudDbUrl.replace(/\/+$/, "");
       try {
-        const res = await fetch(`${base}/hablaflow_v7/user_data/${uk}.json`, { cache: "no-store" });
-        if (res.ok) {
-          const remote = await res.json();
-          if (remote && typeof remote === "object") {
-            const local = loadCurrentUserData();
-            const merged = {
-              ...local,
-              ...remote,
-              preferences: { ...local.preferences, ...(remote.preferences || {}) },
-              profile: { ...local.profile, ...(remote.profile || {}) },
-              bookmarks: Array.isArray(remote.bookmarks) && remote.bookmarks.length >= local.bookmarks.length ? remote.bookmarks : local.bookmarks,
-              quizHistory: Array.isArray(remote.quizHistory) && remote.quizHistory.length >= local.quizHistory.length ? remote.quizHistory : local.quizHistory
-            };
-            try { localStorage.setItem(`hablaflow_user_data_v1_${uk}`, JSON.stringify(merged)); } catch (e) {}
-            if (state.view === "account") renderAccountView();
-          }
+        const remote = await sbKvGet(`userdata:${uk}`);
+        if (remote && typeof remote === "object") {
+          const local = loadCurrentUserData();
+          const merged = {
+            ...local,
+            ...remote,
+            preferences: { ...local.preferences, ...(remote.preferences || {}) },
+            profile: { ...local.profile, ...(remote.profile || {}) },
+            bookmarks: Array.isArray(remote.bookmarks) && remote.bookmarks.length >= local.bookmarks.length ? remote.bookmarks : local.bookmarks,
+            quizHistory: Array.isArray(remote.quizHistory) && remote.quizHistory.length >= local.quizHistory.length ? remote.quizHistory : local.quizHistory
+          };
+          try { localStorage.setItem(`hablaflow_user_data_v1_${uk}`, JSON.stringify(merged)); } catch (e) {}
+          if (state.view === "account") renderAccountView();
         }
       } catch (e) {}
     }
@@ -7660,34 +7739,19 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
 
         const handle = "@" + rawUser;
         const accKey = safeFbKey(rawUser);
-        const base = state.cloudDbUrl ? state.cloudDbUrl.replace(/\/+$/, "") : "";
         let localAccs = {};
         try { localAccs = JSON.parse(localStorage.getItem("hablaflow_accounts") || "{}"); } catch (err) {}
 
         let existing = localAccs[accKey] || null;
-        if (base) {
-          try {
-            const res = await fetch(`${base}/hablaflow_v7/accounts/${accKey}.json`, { cache: "no-store" });
-            if (res.ok) {
-              const cloudAcc = await res.json();
-              if (cloudAcc && cloudAcc.username) existing = cloudAcc;
-            }
-          } catch (err) {}
-        }
+        const sbAcc = await sbKvGet(`account:${accKey}`);
+        if (sbAcc && sbAcc.username) existing = sbAcc;
 
         const userFbKey = safeFbKey("student:" + rawUser);
-        if (base) {
-          try {
-            const blkRes = await fetch(`${base}/hablaflow_v7/blocked/${userFbKey}.json`, { cache: "no-store" });
-            if (blkRes.ok) {
-              const blkData = await blkRes.json();
-              if (blkData && blkData.blocked === true) {
-                stErr.textContent = "This account has been blocked by Admin.";
-                stErr.classList.remove("hidden");
-                return;
-              }
-            }
-          } catch (err) {}
+        const sbBlk = await sbKvGet(`blocked:${userFbKey}`);
+        if (sbBlk && sbBlk.blocked === true) {
+          stErr.textContent = "This account has been blocked by Admin.";
+          stErr.classList.remove("hidden");
+          return;
         }
 
         if (studentAuthMode === "signup") {
@@ -7699,12 +7763,7 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
           const acc = { username: rawUser, name: handle, pass, createdAt: Date.now() };
           localAccs[accKey] = acc;
           try { localStorage.setItem("hablaflow_accounts", JSON.stringify(localAccs)); } catch (err) {}
-          if (base) {
-            try {
-              await fetch(`${base}/hablaflow_v7/accounts/${accKey}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(acc) });
-              await fetch(`${base}/hablaflow_v7/removed/${userFbKey}.json`, { method: "DELETE" });
-            } catch (err) {}
-          }
+          await Promise.all([sbKvSet(`account:${accKey}`, acc), sbKvDelete(`removed:${userFbKey}`)]);
           saveSession({ username: rawUser, name: handle, role: "student", loginTs: Date.now() });
           document.getElementById("entry-gate").classList.add("hidden");
           renderAll();
@@ -7712,9 +7771,7 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
         } else {
           if (!existing) { stErr.textContent = "Username not found. Tap Create Account first."; stErr.classList.remove("hidden"); return; }
           if (existing.pass !== pass) { stErr.textContent = "Incorrect password."; stErr.classList.remove("hidden"); return; }
-          if (base) {
-            try { await fetch(`${base}/hablaflow_v7/removed/${userFbKey}.json`, { method: "DELETE" }); } catch (err) {}
-          }
+          await sbKvDelete(`removed:${userFbKey}`);
           saveSession({ username: rawUser, name: handle, role: "student", loginTs: Date.now() });
           document.getElementById("entry-gate").classList.add("hidden");
           renderAll();
@@ -7745,6 +7802,7 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
         document.getElementById("entry-gate").classList.add("hidden");
         renderAll();
         showToast("Admin mode unlocked!");
+        migrateLegacyUsersToSupabaseOnce().then(() => pullCloud(true));
       });
 
       // Header & Drawer
@@ -7959,9 +8017,8 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
         const oldIdx = state.usersLog.findIndex(u => u.key === oldKey);
         if (oldIdx >= 0) state.usersLog.splice(oldIdx, 1);
         recordUserLogin(updatedUser);
-        if (state.cloudDbUrl && oldKey !== getUserUniqueKey(updatedUser)) {
-          const base = state.cloudDbUrl.replace(/\/+$/, "");
-          try { await fetch(`${base}/hablaflow_v7/users/${safeFbKey(oldKey)}.json`, { method: "DELETE" }); } catch (err) {}
+        if (oldKey !== getUserUniqueKey(updatedUser)) {
+          await sbKvDelete(`user:${safeFbKey(oldKey)}`);
         }
         updateHeaderAndCounts();
         renderAccountView();
@@ -8052,7 +8109,6 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
       // Cloud Sync & Backup
       document.getElementById("cloud-sync-form").addEventListener("submit", async e => {
         e.preventDefault();
-        state.cloudDbUrl = document.getElementById("cs-db-url").value.trim().replace(/\/+$/, "");
         saveState(); updateHeaderAndCounts();
         await pushCloud(false);
       });
@@ -8078,6 +8134,8 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
       renderAll();
       restoreSavedAiSearches();
       await initSupabaseConfig();
+      if (state.user) recordUserLogin(state.user);
+      if (isAdmin()) await migrateLegacyUsersToSupabaseOnce();
       await refreshPushState();
       pullCloud(true);
       sendPresenceHeartbeat();
