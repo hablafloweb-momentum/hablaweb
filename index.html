@@ -244,8 +244,25 @@
       vertical-align: -0.1em;
       animation: hfCursorBlink 0.7s infinite;
     }
+    @keyframes hfNewPop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-2px) scale(1.03); }
+    }
+    .hf-new-badge {
+      animation: hfNewPop 2.2s ease-in-out infinite;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
+    }
+    body.dark-mode #hf-new-uploads-popup {
+      background: linear-gradient(135deg, #192747 0%, #243654 100%) !important;
+      border-color: #42B7A5 !important;
+    }
+    body.dark-mode .hf-new-chip {
+      background: #14213D !important;
+      border-color: #30415F !important;
+      color: #E8EEF8 !important;
+    }
     @media (prefers-reduced-motion: reduce) {
-      .hf-splash-card, .hf-splash-bar, .hf-typing-cursor { animation: none !important; }
+      .hf-splash-card, .hf-splash-bar, .hf-typing-cursor, .hf-new-badge { animation: none !important; }
     }
   </style>
 </head>
@@ -880,11 +897,33 @@
     <!-- ======================================================= -->
     <!-- HOME VIEW: 3 RECTANGULAR COLUMNS IN ONE ROW ABOVE SEARCH -->
     <!-- ======================================================= -->
+    <!-- Floating New Data Uploaded Pop-up (Visible on Home & Library when unseen uploads exist) -->
+    <div id="hf-new-uploads-popup" class="hidden max-w-3xl mx-auto mb-3.5 rounded-2xl bg-gradient-to-r from-[#F0FDFA] via-white to-[#FEFCE8] border border-[#0F766E]/40 shadow-md p-3.5 sm:p-4 animate-in">
+      <div class="flex items-start justify-between gap-2.5">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-[#0F766E] text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded-full bg-[#0F766E] text-white text-[10px] font-extrabold uppercase tracking-wider">New Update</span>
+              <span class="text-xs sm:text-sm font-bold text-[#172554]">New study material uploaded in Library!</span>
+            </div>
+            <div id="hf-new-uploads-chips" class="flex flex-wrap items-center gap-1.5 mt-2"></div>
+          </div>
+        </div>
+        <button id="hf-new-popup-dismiss" type="button" class="p-1.5 rounded-lg text-[#64748B] hover:text-[#172554] hover:bg-black/5 shrink-0" aria-label="Dismiss">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
     <div id="view-home" class="space-y-3.5 animate-in">
 
       <!-- 1. THREE SLIM RECTANGULAR EDTECH CARDS IN A SINGLE TOP ROW -->
       <section class="grid grid-cols-3 gap-2 sm:gap-3.5 max-w-3xl mx-auto">
-        <button id="home-col-library" type="button" class="ed-card group rounded-2xl px-2 py-2.5 sm:px-4 sm:py-3.5 border-[#0F766E]/35 border-b-2 border-b-[#0F766E] hover:border-[#0F766E] transition-all flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 overflow-hidden">
+        <button id="home-col-library" type="button" class="relative ed-card group rounded-2xl px-2 py-2.5 sm:px-4 sm:py-3.5 border-[#0F766E]/35 border-b-2 border-b-[#0F766E] hover:border-[#0F766E] transition-all flex items-center justify-center gap-1.5 sm:gap-2 min-w-0">
+          <span id="home-lib-new-dot" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-0.5 rounded-full bg-[#0F766E] text-white text-[9px] font-extrabold uppercase tracking-wider shadow-sm hf-new-badge">NEW</span>
           <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#CCFBF1] text-[#0F766E] flex items-center justify-center shrink-0">
             <i data-lucide="folder-open" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
           </span>
@@ -948,7 +987,8 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <button data-goto="folder:aula" class="drawer-nav-btn group text-left ed-card rounded-xl shadow-sm hover:shadow-md p-5 transition-all flex flex-col justify-between gap-4">
+        <button id="lib-card-aula" data-goto="folder:aula" class="relative drawer-nav-btn group text-left ed-card rounded-xl shadow-sm hover:shadow-md p-5 transition-all flex flex-col justify-between gap-4">
+          <span id="lib-new-aula" class="hidden absolute -top-2.5 right-3 px-2.5 py-0.5 rounded-full bg-[#0F766E] text-white text-[10px] font-extrabold uppercase tracking-wider inline-flex items-center gap-1 hf-new-badge"><span class="w-1.5 h-1.5 rounded-full bg-[#FDE68A] animate-pulse"></span><span>New Data</span></span>
           <div class="flex items-start justify-between">
             <div class="w-11 h-11 rounded-2xl bg-crimson-light text-crimson flex items-center justify-center "><i data-lucide="library" class="w-5 h-5"></i></div>
             <span id="lib-count-aula" class="px-2.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#0F766E] text-[11px] font-bold border border-[#E2E8F0]">6 Books</span>
@@ -956,10 +996,12 @@
           <div>
             <h3 class="font-sans tracking-tight text-xl font-bold text-indigoDeep ">Aula Internacional</h3>
             <p class="text-xs text-[#64748B] mt-1">Aula 1–6 books with dedicated chapter pages, PDFs, Audio, Video &amp; Examen Autocorregible.</p>
+            <div id="lib-new-meta-aula" class="hidden mt-2 text-[11px] font-semibold text-[#0F766E] truncate"></div>
           </div>
         </button>
 
-        <button data-goto="gramatica" class="drawer-nav-btn group text-left ed-card rounded-xl shadow-sm hover:shadow-md p-5 transition-all flex flex-col justify-between gap-4">
+        <button id="lib-card-gramatica" data-goto="gramatica" class="relative drawer-nav-btn group text-left ed-card rounded-xl shadow-sm hover:shadow-md p-5 transition-all flex flex-col justify-between gap-4">
+          <span id="lib-new-gramatica" class="hidden absolute -top-2.5 right-3 px-2.5 py-0.5 rounded-full bg-[#0F766E] text-white text-[10px] font-extrabold uppercase tracking-wider inline-flex items-center gap-1 hf-new-badge"><span class="w-1.5 h-1.5 rounded-full bg-[#FDE68A] animate-pulse"></span><span>New Data</span></span>
           <div class="flex items-start justify-between">
             <div class="w-11 h-11 rounded-2xl bg-gold-light text-indigoDeep flex items-center justify-center "><i data-lucide="pen-tool" class="w-5 h-5"></i></div>
             <span id="lib-count-gramatica" class="px-2.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#0F766E] text-[11px] font-bold border border-[#E2E8F0]">2+ Sections</span>
@@ -967,10 +1009,12 @@
           <div>
             <h3 class="font-sans tracking-tight text-xl font-bold text-indigoDeep ">Gramática</h3>
             <p class="text-xs text-[#64748B] mt-1">Tiempos Verbales, Otros &amp; custom grammar categories with searchable PDFs and Drive links.</p>
+            <div id="lib-new-meta-gramatica" class="hidden mt-2 text-[11px] font-semibold text-[#0F766E] truncate"></div>
           </div>
         </button>
 
-        <button data-goto="folder:vocab" class="drawer-nav-btn group text-left ed-card rounded-xl shadow-sm hover:shadow-md p-5 transition-all flex flex-col justify-between gap-4">
+        <button id="lib-card-vocab" data-goto="folder:vocab" class="relative drawer-nav-btn group text-left ed-card rounded-xl shadow-sm hover:shadow-md p-5 transition-all flex flex-col justify-between gap-4">
+          <span id="lib-new-vocab" class="hidden absolute -top-2.5 right-3 px-2.5 py-0.5 rounded-full bg-[#0F766E] text-white text-[10px] font-extrabold uppercase tracking-wider inline-flex items-center gap-1 hf-new-badge"><span class="w-1.5 h-1.5 rounded-full bg-[#FDE68A] animate-pulse"></span><span>New Data</span></span>
           <div class="flex items-start justify-between">
             <div class="w-11 h-11 rounded-2xl bg-parchment text-indigoDeep flex items-center justify-center "><i data-lucide="book-open" class="w-5 h-5"></i></div>
             <span id="lib-count-vocab" class="px-2.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#0F766E] text-[11px] font-bold border border-[#E2E8F0]">0 items</span>
@@ -978,10 +1022,12 @@
           <div>
             <h3 class="font-sans tracking-tight text-xl font-bold text-indigoDeep ">Vocabulario</h3>
             <p class="text-xs text-[#64748B] mt-1">Vocabulary PDFs &amp; custom word cards with Download + Open PDF.</p>
+            <div id="lib-new-meta-vocab" class="hidden mt-2 text-[11px] font-semibold text-[#0F766E] truncate"></div>
           </div>
         </button>
 
-        <button data-goto="folder:dictionary" class="drawer-nav-btn group text-left ed-card rounded-xl shadow-sm hover:shadow-md p-5 transition-all flex flex-col justify-between gap-4">
+        <button id="lib-card-dictionary" data-goto="folder:dictionary" class="relative drawer-nav-btn group text-left ed-card rounded-xl shadow-sm hover:shadow-md p-5 transition-all flex flex-col justify-between gap-4">
+          <span id="lib-new-dictionary" class="hidden absolute -top-2.5 right-3 px-2.5 py-0.5 rounded-full bg-[#0F766E] text-white text-[10px] font-extrabold uppercase tracking-wider inline-flex items-center gap-1 hf-new-badge"><span class="w-1.5 h-1.5 rounded-full bg-[#FDE68A] animate-pulse"></span><span>New Data</span></span>
           <div class="flex items-start justify-between">
             <div class="w-11 h-11 rounded-2xl bg-crimson-light text-crimson flex items-center justify-center "><i data-lucide="book-a" class="w-5 h-5"></i></div>
             <span id="lib-count-dictionary" class="px-2.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#0F766E] text-[11px] font-bold border border-[#E2E8F0]">0 items</span>
@@ -989,17 +1035,20 @@
           <div>
             <h3 class="font-sans tracking-tight text-xl font-bold text-indigoDeep ">Dictionary</h3>
             <p class="text-xs text-[#64748B] mt-1">Upload Spanish dictionaries (PDFs) with instant Download &amp; Open Reader.</p>
+            <div id="lib-new-meta-dictionary" class="hidden mt-2 text-[11px] font-semibold text-[#0F766E] truncate"></div>
           </div>
         </button>
 
-        <button data-goto="folder:otros" class="drawer-nav-btn group text-left ed-card rounded-xl shadow-sm hover:shadow-md p-5 transition-all flex flex-col justify-between gap-4">
+        <button id="lib-card-otros" data-goto="otros" class="relative drawer-nav-btn group text-left ed-card rounded-xl shadow-sm hover:shadow-md p-5 transition-all flex flex-col justify-between gap-4">
+          <span id="lib-new-otros" class="hidden absolute -top-2.5 right-3 px-2.5 py-0.5 rounded-full bg-[#0F766E] text-white text-[10px] font-extrabold uppercase tracking-wider inline-flex items-center gap-1 hf-new-badge"><span class="w-1.5 h-1.5 rounded-full bg-[#FDE68A] animate-pulse"></span><span>New Data</span></span>
           <div class="flex items-start justify-between">
             <div class="w-11 h-11 rounded-2xl bg-indigoDeep/10 text-indigoDeep flex items-center justify-center "><i data-lucide="book-marked" class="w-5 h-5"></i></div>
-            <span id="lib-count-otros" class="px-2.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#0F766E] text-[11px] font-bold border border-[#E2E8F0]">0 items</span>
+            <span id="lib-count-otros" class="px-2.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#0F766E] text-[11px] font-bold border border-[#E2E8F0]">0 Categories</span>
           </div>
           <div>
             <h3 class="font-sans tracking-tight text-xl font-bold text-indigoDeep ">Otros</h3>
-            <p class="text-xs text-[#64748B] mt-1">Spanish books, short stories, reading guides &amp; extra study files.</p>
+            <p class="text-xs text-[#64748B] mt-1">Custom categories for Spanish books, short stories, reading guides &amp; study files.</p>
+            <div id="lib-new-meta-otros" class="hidden mt-2 text-[11px] font-semibold text-[#0F766E] truncate"></div>
           </div>
         </button>
       </div>
@@ -1018,6 +1067,21 @@
 
       <!-- Dynamic Gramática Container (renders Hub OR Nested Category View) -->
       <div id="gramatica-dynamic-root" class="space-y-5"></div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- OTROS VIEW (SEARCH + UNLIMITED NESTED CATEGORIES)       -->
+    <!-- ======================================================= -->
+    <div id="view-otros" class="hidden space-y-5 animate-in">
+      <div class="flex items-center justify-between gap-2">
+        <button id="otros-back-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#E2E8F0] hover:bg-parchment text-xs font-bold text-indigoDeep">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-[#0F766E]"></i> <span id="otros-back-label">Back to Library</span>
+        </button>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Otros</span>
+      </div>
+
+      <!-- Dynamic Otros Container (renders Hub OR Nested Category View) -->
+      <div id="otros-dynamic-root" class="space-y-5"></div>
     </div>
 
     <!-- ======================================================= -->
@@ -1695,7 +1759,8 @@
     <button data-mob="home" class="mob-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-bold text-crimson">
       <i data-lucide="home" class="w-5 h-5"></i><span>Home</span>
     </button>
-    <button data-mob="library" class="mob-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-bold text-[#64748B]">
+    <button data-mob="library" class="relative mob-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-bold text-[#64748B]">
+      <span id="mob-lib-new-dot" class="hidden absolute top-0.5 right-2 w-2.5 h-2.5 rounded-full bg-[#0F766E] ring-2 ring-white animate-pulse"></span>
       <i data-lucide="folder-open" class="w-5 h-5"></i><span>Library</span>
     </button>
     <button data-mob="quiz" class="mob-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-bold text-[#64748B]">
@@ -1805,6 +1870,12 @@
       activeGramCatPath: [],
       gramSearchQuery: "",
       gramCategories: [],
+      activeOtrosCatPath: [],
+      otrosSearchQuery: "",
+      otrosCategories: [],
+      sectionUpdates: { aula: 0, gramatica: 0, vocab: 0, dictionary: 0, otros: 0 },
+      sectionUpdateMeta: {},
+      newPopupDismissed: false,
 
       aulaBooks: JSON.parse(JSON.stringify(DEFAULT_AULA_BOOKS)),
       tenses: JSON.parse(JSON.stringify(DEFAULT_TENSES)),
@@ -2173,6 +2244,9 @@
         dictionaryPdfs: state.dictionaryPdfs,
         otrosPdfs: state.otrosPdfs,
         gramCategories: state.gramCategories,
+        otrosCategories: state.otrosCategories,
+        sectionUpdates: state.sectionUpdates,
+        sectionUpdateMeta: state.sectionUpdateMeta,
         cards: state.cards,
         usersLog: state.usersLog,
         cloudDbUrl: state.cloudDbUrl,
@@ -2396,6 +2470,16 @@
         if (saved[k] !== undefined) state[k] = toSafeArray(saved[k]).map((p, i) => normalizeLibItem(p, i));
       });
       if (saved.gramCategories !== undefined) state.gramCategories = normalizeGramCategories(saved.gramCategories);
+      if (saved.otrosCategories !== undefined) state.otrosCategories = normalizeGramCategories(saved.otrosCategories);
+      if (saved.sectionUpdates && typeof saved.sectionUpdates === "object") {
+        ["aula", "gramatica", "vocab", "dictionary", "otros"].forEach(k => {
+          const v = Number(saved.sectionUpdates[k] || 0);
+          if (v > Number(state.sectionUpdates[k] || 0)) state.sectionUpdates[k] = v;
+        });
+      }
+      if (saved.sectionUpdateMeta && typeof saved.sectionUpdateMeta === "object") {
+        state.sectionUpdateMeta = { ...(state.sectionUpdateMeta || {}), ...saved.sectionUpdateMeta };
+      }
       if (saved.cards !== undefined) state.cards = toSafeArray(saved.cards);
       if (saved.usersLog !== undefined) state.usersLog = toSafeArray(saved.usersLog);
       state.cloudDbUrl = DEFAULT_CLOUD_DB_URL;
@@ -3127,6 +3211,118 @@
     const NAV_STATE_KEY = "hablaflow_nav_state_v1";
     let _handlingPopState = false;
 
+    const LIBRARY_SECTIONS_INFO = [
+      { key: "aula", label: "Aula Internacional", target: "folder:aula" },
+      { key: "gramatica", label: "Gramática", target: "gramatica" },
+      { key: "vocab", label: "Vocabulario", target: "folder:vocab" },
+      { key: "dictionary", label: "Dictionary", target: "folder:dictionary" },
+      { key: "otros", label: "Otros", target: "otros" }
+    ];
+
+    function getSeenSectionsStorageKey() {
+      const uk = (typeof getUserDataKey === "function" ? getUserDataKey() : "") || (state.user ? (state.user.username || state.user.name || "guest") : "guest");
+      return "hablaflow_seen_sections_v1_" + String(uk).toLowerCase().replace(/[^a-z0-9_]/g, "_");
+    }
+
+    function getSeenSectionsMap() {
+      try {
+        const raw = localStorage.getItem(getSeenSectionsStorageKey());
+        const parsed = raw ? JSON.parse(raw) : {};
+        return (parsed && typeof parsed === "object") ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function markSectionSeen(secKey) {
+      if (!secKey) return;
+      try {
+        const map = getSeenSectionsMap();
+        const latest = Number(state.sectionUpdates?.[secKey] || 0);
+        map[secKey] = Math.max(Date.now(), latest);
+        localStorage.setItem(getSeenSectionsStorageKey(), JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function recordSectionUpdate(secKey, itemTitle) {
+      if (!secKey) return;
+      const ts = Date.now();
+      state.sectionUpdates = state.sectionUpdates || { aula: 0, gramatica: 0, vocab: 0, dictionary: 0, otros: 0 };
+      state.sectionUpdates[secKey] = ts;
+      state.sectionUpdateMeta = state.sectionUpdateMeta || {};
+      state.sectionUpdateMeta[secKey] = { title: String(itemTitle || "New resource").trim(), ts };
+      state.newPopupDismissed = false;
+    }
+
+    function getUnseenSectionUpdates() {
+      const seen = getSeenSectionsMap();
+      return LIBRARY_SECTIONS_INFO.filter(sec => {
+        const updTs = Number(state.sectionUpdates?.[sec.key] || 0);
+        const seenTs = Number(seen[sec.key] || 0);
+        return updTs > 0 && updTs > seenTs;
+      }).map(sec => ({
+        ...sec,
+        ts: Number(state.sectionUpdates?.[sec.key] || 0),
+        title: (state.sectionUpdateMeta?.[sec.key]?.title) || ""
+      }));
+    }
+
+    function renderLibraryUpdateBadges() {
+      const unseen = getUnseenSectionUpdates();
+      const unseenMap = new Map(unseen.map(u => [u.key, u]));
+
+      LIBRARY_SECTIONS_INFO.forEach(sec => {
+        const badge = document.getElementById(`lib-new-${sec.key}`);
+        const card = document.getElementById(`lib-card-${sec.key}`);
+        const metaEl = document.getElementById(`lib-new-meta-${sec.key}`);
+        const u = unseenMap.get(sec.key);
+        if (badge) badge.classList.toggle("hidden", !u);
+        if (card) {
+          card.classList.toggle("ring-2", Boolean(u));
+          card.classList.toggle("ring-[#0F766E]/40", Boolean(u));
+        }
+        if (metaEl) {
+          if (u && u.title) {
+            metaEl.textContent = `New: ${u.title}`;
+            metaEl.classList.remove("hidden");
+          } else {
+            metaEl.classList.add("hidden");
+          }
+        }
+      });
+
+      const hasAny = unseen.length > 0;
+      const homeDot = document.getElementById("home-lib-new-dot");
+      if (homeDot) homeDot.classList.toggle("hidden", !hasAny);
+      const mobDot = document.getElementById("mob-lib-new-dot");
+      if (mobDot) mobDot.classList.toggle("hidden", !hasAny);
+
+      const popup = document.getElementById("hf-new-uploads-popup");
+      const chips = document.getElementById("hf-new-uploads-chips");
+      const showPopup = hasAny && !state.newPopupDismissed && (state.view === "home" || state.view === "library");
+      if (popup) popup.classList.toggle("hidden", !showPopup);
+      if (chips && showPopup) {
+        chips.innerHTML = unseen.map(u => `
+          <button type="button" data-jump-sec="${esc(u.target)}" class="hf-new-chip px-2.5 py-1 rounded-xl bg-white border border-[#0F766E]/35 hover:border-[#0F766E] text-[#172554] text-[11px] font-bold inline-flex items-center gap-1.5 shadow-sm transition-colors">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0F766E]"></span>
+            <span>${esc(u.label)}${u.title ? `: ${esc(u.title.slice(0, 26))}${u.title.length > 26 ? "…" : ""}` : ""}</span>
+          </button>
+        `).join("");
+        chips.querySelectorAll("[data-jump-sec]").forEach(btn => btn.addEventListener("click", () => {
+          navigate(btn.dataset.jumpSec);
+        }));
+      }
+      const dismissBtn = document.getElementById("hf-new-popup-dismiss");
+      if (dismissBtn && !dismissBtn._bound) {
+        dismissBtn._bound = true;
+        dismissBtn.addEventListener("click", () => {
+          state.newPopupDismissed = true;
+          const p = document.getElementById("hf-new-uploads-popup");
+          if (p) p.classList.add("hidden");
+        });
+      }
+    }
+
     function getNavSnapshot() {
       return {
         view: state.view,
@@ -3136,6 +3332,7 @@
         openAulaUnitId: state.openAulaUnitId,
         openTenseId: state.openTenseId,
         activeGramCatPath: state.activeGramCatPath,
+        activeOtrosCatPath: state.activeOtrosCatPath,
         quizSubTab: state.quizSubTab,
         accountSub: state.accountSub
       };
@@ -3163,6 +3360,7 @@
         if (snap.openAulaUnitId !== undefined) state.openAulaUnitId = snap.openAulaUnitId;
         if (snap.openTenseId !== undefined) state.openTenseId = snap.openTenseId;
         if (Array.isArray(snap.activeGramCatPath)) state.activeGramCatPath = snap.activeGramCatPath;
+        if (Array.isArray(snap.activeOtrosCatPath)) state.activeOtrosCatPath = snap.activeOtrosCatPath;
         if (snap.quizSubTab === "fc" || snap.quizSubTab === "quiz") state.quizSubTab = snap.quizSubTab;
         if (["main", "settings", "privacy", "subscription"].includes(snap.accountSub)) state.accountSub = snap.accountSub;
       } catch (e) {}
@@ -3206,6 +3404,14 @@
         }
         state.view = "library"; renderAll(); return true;
       }
+      if (state.view === "otros") {
+        if (Array.isArray(state.activeOtrosCatPath) && state.activeOtrosCatPath.length > 0) {
+          state.activeOtrosCatPath = state.activeOtrosCatPath.slice(0, -1);
+          renderAll();
+          return true;
+        }
+        state.view = "library"; renderAll(); return true;
+      }
       if (state.view !== "home") { state.view = "home"; renderAll(); return true; }
       return false;
     }
@@ -3226,6 +3432,7 @@
           state.openAulaUnitId = snap.openAulaUnitId ?? null;
           state.openTenseId = snap.openTenseId ?? null;
           state.activeGramCatPath = Array.isArray(snap.activeGramCatPath) ? snap.activeGramCatPath : [];
+          state.activeOtrosCatPath = Array.isArray(snap.activeOtrosCatPath) ? snap.activeOtrosCatPath : [];
           state.quizSubTab = snap.quizSubTab || "quiz";
           state.accountSub = snap.accountSub || "main";
           renderAll();
@@ -3241,6 +3448,7 @@
 
     function navigate(target, opts = {}) {
       document.getElementById("menu-drawer-backdrop").classList.add("hidden");
+      if (target === "folder:otros") target = "otros";
       if (target.startsWith("folder:")) {
         state.view = "folder";
         state.activeFolder = target.split(":")[1];
@@ -3249,13 +3457,22 @@
           state.activeAulaBookId = null;
           state.openAulaUnitId = null;
         }
+        if (state.activeFolder === "aula") markSectionSeen("aula");
+        else if (state.activeFolder === "vocab") markSectionSeen("vocab");
+        else if (state.activeFolder === "dictionary") markSectionSeen("dictionary");
+        else if (["tiempos", "gram_otros", "conectores", "marcadores", "rules", "verbs"].includes(state.activeFolder)) markSectionSeen("gramatica");
       } else {
         state.view = target;
         if (target === "account" && !opts.keepAccountSub) {
           state.accountSub = "main";
         }
-        if (target === "gramatica" && !opts.keepGramPath) {
-          state.activeGramCatPath = [];
+        if (target === "gramatica") {
+          if (!opts.keepGramPath) state.activeGramCatPath = [];
+          markSectionSeen("gramatica");
+        }
+        if (target === "otros") {
+          if (!opts.keepOtrosPath) state.activeOtrosCatPath = [];
+          markSectionSeen("otros");
         }
       }
       saveNavState(true);
@@ -3299,28 +3516,36 @@
       document.getElementById("lib-count-aula").textContent = `${visAulaCount} Book${visAulaCount === 1 ? "" : "s"}`;
       document.getElementById("lib-count-vocab").textContent = `${state.vocabPdfs.length} items`;
       document.getElementById("lib-count-dictionary").textContent = `${state.dictionaryPdfs.length} items`;
-      document.getElementById("lib-count-otros").textContent = `${state.otrosPdfs.length} items`;
+      const otrosCatCount = toSafeArray(state.otrosCategories).length;
+      const otrosEl = document.getElementById("lib-count-otros");
+      if (otrosEl) {
+        otrosEl.textContent = otrosCatCount > 0
+          ? `${otrosCatCount} Categor${otrosCatCount === 1 ? "y" : "ies"}`
+          : `${toSafeArray(state.otrosPdfs).length} items`;
+      }
 
       const gramCatCount = 2 + toSafeArray(state.gramCategories).length;
       const libGramEl = document.getElementById("lib-count-gramatica");
       if (libGramEl) libGramEl.textContent = `${gramCatCount} Categories`;
+      renderLibraryUpdateBadges();
 
       document.getElementById("cs-db-url").value = state.cloudDbUrl || "";
       document.getElementById("cs-status-msg").textContent = state.cloudDbUrl ? `Connected: ${state.cloudDbUrl}` : "Not connected yet — saving locally on this device.";
 
       document.querySelectorAll(".mob-btn").forEach(b => {
-        const active = b.dataset.mob === state.view || (b.dataset.mob === "library" && (state.view === "folder" || state.view === "gramatica")) || (b.dataset.mob === "account" && (state.view === "account" || state.view === "users" || state.view === "sync"));
-        b.className = `mob-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-bold ${active ? "text-crimson" : "text-[#64748B]"}`;
+        const active = b.dataset.mob === state.view || (b.dataset.mob === "library" && (state.view === "folder" || state.view === "gramatica" || state.view === "otros")) || (b.dataset.mob === "account" && (state.view === "account" || state.view === "users" || state.view === "sync"));
+        b.className = `relative mob-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-bold ${active ? "text-crimson" : "text-[#64748B]"}`;
       });
     }
 
     function renderAll() {
-      ["home", "library", "gramatica", "folder", "quiz", "account", "users", "sync"].forEach(v => {
+      ["home", "library", "gramatica", "otros", "folder", "quiz", "account", "users", "sync"].forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.classList.toggle("hidden", state.view !== v);
       });
       updateHeaderAndCounts();
       if (state.view === "gramatica") renderGramaticaView();
+      if (state.view === "otros") renderOtrosView();
       if (state.view === "folder") renderFolderView();
       if (state.view === "quiz") renderQuizView();
       if (state.view === "account") renderAccountView();
@@ -3491,6 +3716,7 @@
           if (state.aulaBooks.some(b => b.id === newId)) {
             newId = `${slugBase}-${Date.now().toString(36).slice(-4)}`;
           }
+          recordSectionUpdate("aula", title);
           state.aulaBooks.push({
             id: newId,
             title,
@@ -3589,6 +3815,7 @@
             resources: []
           }, book.id, newOrder);
           book.units.push(created);
+          recordSectionUpdate("aula", title);
           state.openAulaUnitId = created.id;
         }
 
@@ -3712,6 +3939,7 @@
                 }, ch.id, ch.resources.length));
               }
               ch.updated_at = now;
+              if (!ex && status !== "draft") recordSectionUpdate("aula", title);
             }
           }
           saveState(); updateHeaderAndCounts(); renderAulaFolder();
@@ -3745,6 +3973,7 @@
                 pdfDataUrl: finalUrl, thumbnail_url: thumbUrl, ai_notes: aiNotes,
                 fileName, sizeLabel, pdfText, status, created_at: now, updated_at: now
               }));
+              if (status !== "draft") recordSectionUpdate("gramatica", title);
             }
           }
           saveState(); updateHeaderAndCounts(); renderTiemposFolder();
@@ -3778,9 +4007,14 @@
                 pdfDataUrl: finalUrl, thumbnail_url: thumbUrl, ai_notes: aiNotes,
                 fileName, sizeLabel, pdfText, status, created_at: now, updated_at: now
               }));
+              if (status !== "draft") {
+                const secKey = ["vocab", "dictionary", "otros"].includes(ctx.folderKey) ? ctx.folderKey : "gramatica";
+                recordSectionUpdate(secKey, title);
+              }
             }
           }
-          saveState(); updateHeaderAndCounts(); renderGenericFolder(ctx.folderKey);
+          saveState(); updateHeaderAndCounts();
+          if (state.view === "otros") renderOtrosView(); else renderGenericFolder(ctx.folderKey);
         } else if (ctx.mode === "gram_cat") {
           const catNode = findGramCatByPath(ctx.catPath);
           if (catNode) {
@@ -3811,10 +4045,46 @@
                 pdfDataUrl: finalUrl, thumbnail_url: thumbUrl, ai_notes: aiNotes,
                 fileName, sizeLabel, pdfText, status, created_at: now, updated_at: now
               }));
+              if (status !== "draft") recordSectionUpdate("gramatica", title);
             }
             catNode.updated_at = now;
           }
           saveState(); updateHeaderAndCounts(); renderGramaticaView();
+        } else if (ctx.mode === "otros_cat") {
+          const catNode = findOtrosCatByPath(ctx.catPath);
+          if (catNode) {
+            catNode.items = toSafeArray(catNode.items);
+            const finalUrl = rawUrl || uploadedDataUrl;
+            if (ex) {
+              const target = catNode.items.find(p => p.id === ex.id);
+              if (target) {
+                target.title = title;
+                target.description = desc;
+                target.tag = tag;
+                target.google_drive_url = rawUrl;
+                target.uploaded_file_url = uploadedDataUrl;
+                target.pdfDataUrl = finalUrl;
+                target.thumbnail_url = thumbUrl;
+                target.ai_notes = aiNotes;
+                target.fileName = fileName;
+                target.sizeLabel = sizeLabel;
+                target.pdfText = pdfText;
+                target.status = status;
+                target.updated_at = now;
+              }
+            } else {
+              catNode.items.push(normalizeLibItem({
+                id: "oc_doc_" + now.toString(36) + "_" + Math.random().toString(36).slice(2, 5),
+                title, description: desc, tag,
+                google_drive_url: rawUrl, uploaded_file_url: uploadedDataUrl,
+                pdfDataUrl: finalUrl, thumbnail_url: thumbUrl, ai_notes: aiNotes,
+                fileName, sizeLabel, pdfText, status, created_at: now, updated_at: now
+              }));
+              if (status !== "draft") recordSectionUpdate("otros", title);
+            }
+            catNode.updated_at = now;
+          }
+          saveState(); updateHeaderAndCounts(); renderOtrosView();
         }
 
         const syncRes = await pushCloud(true);
@@ -4946,15 +5216,19 @@
         const btn = document.getElementById("gc-modal-submit");
         btn.disabled = true;
 
+        const isOtros = ctx.domain === "otros";
+        const findFn = isOtros ? findOtrosCatByPath : findGramCatByPath;
         if (ctx.mode === "rename") {
-          const target = findGramCatByPath(ctx.targetPath);
+          const target = findFn(ctx.targetPath);
           if (target) {
             target.name = name;
             target.updated_at = Date.now();
           }
         } else {
-          const parentNode = ctx.parentPath && ctx.parentPath.length ? findGramCatByPath(ctx.parentPath) : null;
-          const targetList = parentNode ? (parentNode.subcategories = toSafeArray(parentNode.subcategories)) : (state.gramCategories = toSafeArray(state.gramCategories));
+          const parentNode = ctx.parentPath && ctx.parentPath.length ? findFn(ctx.parentPath) : null;
+          const targetList = parentNode
+            ? (parentNode.subcategories = toSafeArray(parentNode.subcategories))
+            : (isOtros ? (state.otrosCategories = toSafeArray(state.otrosCategories)) : (state.gramCategories = toSafeArray(state.gramCategories)));
           const dup = targetList.find(c => foldSpanishText(c.name) === foldSpanishText(name));
           if (dup) {
             btn.disabled = false;
@@ -4964,18 +5238,19 @@
           }
           const now = Date.now();
           targetList.push({
-            id: "gc_" + now.toString(36) + "_" + Math.random().toString(36).slice(2, 5),
+            id: (isOtros ? "oc_" : "gc_") + now.toString(36) + "_" + Math.random().toString(36).slice(2, 5),
             name,
             items: [],
             subcategories: [],
             created_at: now,
             updated_at: now
           });
+          recordSectionUpdate(isOtros ? "otros" : "gramatica", name);
         }
 
         saveState();
         updateHeaderAndCounts();
-        renderGramaticaView();
+        if (isOtros) renderOtrosView(); else renderGramaticaView();
         const syncRes = await pushCloud(true);
         btn.disabled = false;
         closeGramCatModal();
@@ -5423,6 +5698,556 @@
               b.dataset.armed = "0";
               b.textContent = "Delete";
               b.className = "gc-del-doc px-2.5 py-1.5 rounded-xl border border-[#DC2626]/30 bg-[#FEE2E2] text-[#DC2626] text-[11px] font-bold";
+            }
+          }, 4000);
+        }
+      }));
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 8C. OTROS REDESIGN (SEARCH + UNLIMITED NESTED CATEGORIES, NO SQUARES)
+    // =========================================================================
+    function findOtrosCatByPath(path) {
+      const ids = toSafeArray(path);
+      let list = toSafeArray(state.otrosCategories);
+      let node = null;
+      for (const id of ids) {
+        node = list.find(c => c.id === id) || null;
+        if (!node) return null;
+        list = toSafeArray(node.subcategories);
+      }
+      return node;
+    }
+
+    function getOtrosBreadcrumbNodes(path) {
+      const ids = toSafeArray(path);
+      const nodes = [];
+      let list = toSafeArray(state.otrosCategories);
+      for (const id of ids) {
+        const n = list.find(c => c.id === id);
+        if (!n) break;
+        nodes.push(n);
+        list = toSafeArray(n.subcategories);
+      }
+      return nodes;
+    }
+
+    function searchOtrosContent(query) {
+      const q = String(query || "").trim();
+      if (!q) return [];
+      const admin = isAdmin();
+      const results = [];
+
+      const walkCats = (list, idTrail, nameTrail) => {
+        toSafeArray(list).forEach(cat => {
+          const nextIds = [...idTrail, cat.id];
+          const nextNames = [...nameTrail, cat.name];
+          if (fuzzyMatchText(q, cat.name)) {
+            results.push({
+              kind: idTrail.length ? "Subcategory" : "Category",
+              title: cat.name,
+              sub: ["Otros", ...nameTrail].join(" › "),
+              action: () => {
+                state.activeOtrosCatPath = nextIds;
+                state.otrosSearchQuery = "";
+                saveNavState(true);
+                renderOtrosView();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            });
+          }
+          toSafeArray(cat.items).filter(p => admin || p.status !== "draft").forEach(p => {
+            if (fuzzyMatchText(q, `${p.title} ${p.description || ""} ${p.tag || ""} ${p.fileName || ""}`)) {
+              const url = p.google_drive_url || p.pdfDataUrl || "";
+              results.push({
+                kind: "Document",
+                title: p.title,
+                sub: ["Otros", ...nextNames].join(" › "),
+                action: () => {
+                  if (url) openSavedPdf(url, p.title || p.fileName);
+                  else {
+                    state.activeOtrosCatPath = nextIds;
+                    renderOtrosView();
+                  }
+                }
+              });
+            }
+          });
+          walkCats(cat.subcategories, nextIds, nextNames);
+        });
+      };
+      walkCats(state.otrosCategories, [], []);
+
+      toSafeArray(state.otrosPdfs).filter(p => admin || p.status !== "draft").forEach(p => {
+        if (fuzzyMatchText(q, `${p.title} ${p.description || ""} ${p.tag || ""} ${p.fileName || ""}`)) {
+          const url = p.google_drive_url || p.pdfDataUrl || "";
+          results.push({
+            kind: "Document",
+            title: p.title,
+            sub: "Otros · Direct Files",
+            action: () => { if (url) openSavedPdf(url, p.title || p.fileName); }
+          });
+        }
+      });
+
+      return results.slice(0, 20);
+    }
+
+    function renderOtrosSearchResultsHtml(q) {
+      const results = searchOtrosContent(q);
+      if (!q.trim()) return "";
+      if (results.length === 0) {
+        return `<div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 text-xs text-[#64748B]">No uploaded Otros category or document matched "<strong>${esc(q)}</strong>".</div>`;
+      }
+      return `
+        <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">${results.length} Match${results.length === 1 ? "" : "es"} Found</div>
+          <div class="space-y-1.5">
+            ${results.map((r, i) => `
+              <button type="button" data-otros-res-idx="${i}" class="otros-search-res-btn w-full text-left px-3 py-2.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0F766E] flex items-center justify-between gap-2 transition-colors">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="px-2 py-0.5 rounded bg-[#172554] text-white text-[10px] font-bold uppercase">${esc(r.kind)}</span>
+                    <span class="font-bold text-xs sm:text-sm text-[#172554] truncate">${esc(r.title)}</span>
+                  </div>
+                  <div class="text-[11px] text-[#64748B] truncate mt-0.5">${esc(r.sub)}</div>
+                </div>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-[#0F766E] shrink-0"></i>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindOtrosSearchResultsEvents(rootEl, q) {
+      const results = searchOtrosContent(q);
+      rootEl.querySelectorAll(".otros-search-res-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = results[Number(btn.dataset.otrosResIdx)];
+          if (item && item.action) item.action();
+        });
+      });
+    }
+
+    function renderOtrosView() {
+      bindEditorModalsOnce();
+      bindGramCatModalOnce();
+      state.otrosCategories = normalizeGramCategories(state.otrosCategories);
+
+      const root = document.getElementById("otros-dynamic-root");
+      const backBtn = document.getElementById("otros-back-btn");
+      const backLabel = document.getElementById("otros-back-label");
+      const admin = isAdmin();
+
+      const activePath = toSafeArray(state.activeOtrosCatPath);
+      const currentNode = activePath.length ? findOtrosCatByPath(activePath) : null;
+      if (activePath.length && !currentNode) {
+        state.activeOtrosCatPath = [];
+      }
+
+      if (!currentNode) {
+        if (backLabel) backLabel.textContent = "Back to Library";
+        if (backBtn) backBtn.onclick = () => navigate("library");
+
+        const cats = sortOldestFirst(state.otrosCategories);
+        const directDocs = sortOldestFirst(state.otrosPdfs).filter(p => admin || p.status !== "draft");
+        const sq = state.otrosSearchQuery || "";
+
+        root.innerHTML = `
+          <!-- Content Search Bar (Uploaded Otros Content Only) -->
+          <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-3.5 sm:p-4 space-y-2.5">
+            <form id="otros-content-search-form" class="flex items-center gap-2">
+              <div class="relative flex-1 min-w-0">
+                <i data-lucide="search" class="w-4 h-4 text-[#0F766E] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="otros-content-search-input" type="text" value="${esc(sq)}" placeholder="Search uploaded Otros categories, books, PDFs & topics..." class="w-full pl-10 pr-8 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#0F766E] focus:bg-white" />
+                ${sq ? `<button id="otros-search-clear" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#172554]"><i data-lucide="x" class="w-4 h-4"></i></button>` : ""}
+              </div>
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold shrink-0">Search</button>
+            </form>
+            <div id="otros-content-search-results" class="${sq.trim() ? "" : "hidden"}">${renderOtrosSearchResultsHtml(sq)}</div>
+          </section>
+
+          <!-- Dynamic Rectangular Categories Section (No Permanent Square Cards) -->
+          <section class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Otros Categories (${cats.length})</h3>
+              ${admin ? `
+                <button id="otros-create-cat-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold shadow-sm inline-flex items-center gap-1.5">
+                  <i data-lucide="plus" class="w-4 h-4"></i> + Create New Category
+                </button>
+              ` : ""}
+            </div>
+
+            ${cats.length === 0 ? `
+              <div class="bg-white rounded-2xl border border-dashed border-[#CBD5E1] p-6 text-center text-xs text-[#64748B]">
+                No categories in <strong>Otros</strong> yet.${admin ? ` Tap <strong>+ Create New Category</strong> to add one.` : ""}
+              </div>
+            ` : `
+              <div class="space-y-2">
+                ${cats.map(c => {
+                  const total = countGramNodeItems(c);
+                  const subLen = toSafeArray(c.subcategories).length;
+                  return `
+                    <div data-open-ocat="${esc(c.id)}" class="otros-cat-row bg-white rounded-xl border border-[#E2E8F0] hover:border-[#0F766E] hover:shadow-sm px-4 py-3 flex items-center justify-between gap-3 cursor-pointer transition-all">
+                      <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-8 h-8 rounded-lg bg-[#F1F5F9] text-[#172554] flex items-center justify-center shrink-0">
+                          <i data-lucide="folder" class="w-4 h-4 text-[#0F766E]"></i>
+                        </div>
+                        <span class="font-sans font-bold text-sm sm:text-base text-[#172554] truncate">${esc(c.name)}</span>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-[11px] font-semibold text-[#64748B] hidden sm:inline">${subLen ? `${subLen} sub · ` : ""}${total} item${total === 1 ? "" : "s"}</span>
+                        ${admin ? `
+                          <button type="button" data-rename-ocat="${esc(c.id)}" class="otros-rename-cat px-2 py-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#172554] text-[#172554] text-[10px] font-bold">Rename</button>
+                          <button type="button" data-del-ocat="${esc(c.id)}" class="otros-del-cat px-2 py-1 rounded-lg border border-[#DC2626]/30 bg-[#FEE2E2] text-[#DC2626] text-[10px] font-bold">Delete</button>
+                        ` : ""}
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-[#0F766E]"></i>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `}
+          </section>
+
+          ${directDocs.length > 0 ? `
+            <section class="space-y-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Uploaded Files (${directDocs.length})</h3>
+              <div class="space-y-2.5">
+                ${directDocs.map(p => {
+                  const dLink = parseDriveLinks(p.google_drive_url || p.pdfDataUrl || "");
+                  return `
+                    <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div class="flex items-start gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-[#CCFBF1] text-[#0F766E] flex items-center justify-center shrink-0"><i data-lucide="file-text" class="w-5 h-5"></i></div>
+                        <div class="min-w-0">
+                          <h4 class="font-sans tracking-tight text-base font-bold text-[#172554] truncate">${esc(p.title)}</h4>
+                          ${p.description ? `<p class="text-xs text-[#64748B] mt-0.5">${esc(p.description)}</p>` : ""}
+                        </div>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                        <button data-open-odir="${esc(p.id)}" type="button" class="oc-open-dir px-3 py-1.5 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> Open</button>
+                        ${dLink ? `<a href="${esc(dLink.viewUrl)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0F766E] text-[#0F766E] text-xs font-bold inline-flex items-center gap-1"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Drive</a>` : ""}
+                        ${!(dLink && dLink.isFolder) ? `<button data-dl-odir="${esc(p.id)}" type="button" class="oc-dl-dir px-3 py-1.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="${downloadedPdfIds.has(p.id) ? "check-circle-2" : "download"}" class="w-3.5 h-3.5"></i> ${downloadedPdfIds.has(p.id) ? "Saved" : "Download"}</button>` : ""}
+                        ${admin ? `
+                          <button data-edit-odir="${esc(p.id)}" type="button" class="oc-edit-dir px-2.5 py-1.5 rounded-xl bg-white border border-[#E2E8F0] text-[#172554] text-[11px] font-bold">Edit</button>
+                          <button data-del-odir="${esc(p.id)}" type="button" class="oc-del-dir px-2.5 py-1.5 rounded-xl border border-[#DC2626]/30 bg-[#FEE2E2] text-[#DC2626] text-[11px] font-bold">Delete</button>
+                        ` : ""}
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+          ` : ""}
+        `;
+
+        const sForm = document.getElementById("otros-content-search-form");
+        const sInp = document.getElementById("otros-content-search-input");
+        const sResBox = document.getElementById("otros-content-search-results");
+        const updateSearchUI = (val) => {
+          state.otrosSearchQuery = val;
+          if (!val.trim()) {
+            sResBox.classList.add("hidden");
+            sResBox.innerHTML = "";
+            return;
+          }
+          sResBox.classList.remove("hidden");
+          sResBox.innerHTML = renderOtrosSearchResultsHtml(val);
+          bindOtrosSearchResultsEvents(sResBox, val);
+          if (window.lucide) lucide.createIcons();
+        };
+        if (sInp) sInp.addEventListener("input", () => updateSearchUI(sInp.value));
+        if (sForm) sForm.addEventListener("submit", e => { e.preventDefault(); updateSearchUI(sInp.value); });
+        const sClr = document.getElementById("otros-search-clear");
+        if (sClr) sClr.addEventListener("click", () => { sInp.value = ""; updateSearchUI(""); renderOtrosView(); });
+        if (sq.trim()) bindOtrosSearchResultsEvents(sResBox, sq);
+
+        const createBtn = document.getElementById("otros-create-cat-btn");
+        if (createBtn) createBtn.addEventListener("click", () => openGramCatModal({ domain: "otros", mode: "create", parentPath: [], subtitle: "Otros" }));
+
+        root.querySelectorAll(".otros-cat-row").forEach(row => row.addEventListener("click", e => {
+          if (e.target.closest(".otros-rename-cat, .otros-del-cat")) return;
+          state.activeOtrosCatPath = [row.dataset.openOcat];
+          saveNavState(true);
+          renderOtrosView();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }));
+
+        root.querySelectorAll(".otros-rename-cat").forEach(btn => btn.addEventListener("click", e => {
+          e.stopPropagation();
+          const c = state.otrosCategories.find(x => x.id === btn.dataset.renameOcat);
+          if (c) openGramCatModal({ domain: "otros", mode: "rename", targetPath: [c.id], currentName: c.name, subtitle: "Otros" });
+        }));
+
+        root.querySelectorAll(".otros-del-cat").forEach(btn => btn.addEventListener("click", async e => {
+          e.stopPropagation();
+          if (!isAdmin()) return;
+          if (btn.dataset.armed === "1") {
+            const cid = btn.dataset.delOcat;
+            state.otrosCategories = state.otrosCategories.filter(x => x.id !== cid);
+            saveState(); updateHeaderAndCounts(); renderOtrosView();
+            await pushCloud(true);
+            showToast("Category deleted!");
+          } else {
+            btn.dataset.armed = "1";
+            btn.textContent = "Confirm?";
+            btn.className = "otros-del-cat px-2 py-1 rounded-lg bg-[#DC2626] text-white text-[10px] font-bold";
+            setTimeout(() => {
+              if (btn.isConnected && btn.dataset.armed === "1") {
+                btn.dataset.armed = "0";
+                btn.textContent = "Delete";
+                btn.className = "otros-del-cat px-2 py-1 rounded-lg border border-[#DC2626]/30 bg-[#FEE2E2] text-[#DC2626] text-[10px] font-bold";
+              }
+            }, 4000);
+          }
+        }));
+
+        root.querySelectorAll(".oc-open-dir").forEach(b => b.addEventListener("click", () => {
+          const p = directDocs.find(x => x.id === b.dataset.openOdir);
+          if (p) openSavedPdf(p.google_drive_url || p.pdfDataUrl, p.title || p.fileName);
+        }));
+        root.querySelectorAll(".oc-dl-dir").forEach(b => b.addEventListener("click", () => {
+          const p = directDocs.find(x => x.id === b.dataset.dlOdir);
+          if (p) downloadFileToDevice(p.id, p.google_drive_url || p.pdfDataUrl, p.fileName, () => renderOtrosView());
+        }));
+        root.querySelectorAll(".oc-edit-dir").forEach(b => b.addEventListener("click", () => {
+          const p = directDocs.find(x => x.id === b.dataset.editOdir);
+          if (p) openResourceEditorModal({ mode: "generic", folderKey: "otros", existing: p, subtitle: "Otros" });
+        }));
+        root.querySelectorAll(".oc-del-dir").forEach(b => b.addEventListener("click", async () => {
+          if (!isAdmin()) return;
+          if (b.dataset.armed === "1") {
+            state.otrosPdfs = toSafeArray(state.otrosPdfs).filter(x => x.id !== b.dataset.delOdir);
+            saveState(); updateHeaderAndCounts(); renderOtrosView();
+            await pushCloud(true);
+            showToast("Resource removed!");
+          } else {
+            b.dataset.armed = "1";
+            b.textContent = "Confirm?";
+            b.className = "oc-del-dir px-2.5 py-1.5 rounded-xl bg-[#DC2626] text-white text-[11px] font-bold";
+          }
+        }));
+
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      // NESTED OTROS CATEGORY / SUBCATEGORY VIEW (UNLIMITED DEPTH)
+      const crumbs = getOtrosBreadcrumbNodes(activePath);
+      const parentName = crumbs.length > 1 ? crumbs[crumbs.length - 2].name : "Otros";
+      if (backLabel) backLabel.textContent = `Back to ${parentName}`;
+      if (backBtn) backBtn.onclick = () => {
+        state.activeOtrosCatPath = activePath.slice(0, -1);
+        saveNavState(true);
+        renderOtrosView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      const subcats = sortOldestFirst(currentNode.subcategories);
+      const docs = sortOldestFirst(currentNode.items).filter(p => admin || p.status !== "draft");
+      const fullCrumbTitle = crumbs.map(n => n.name).join(" › ");
+
+      root.innerHTML = `
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4 sm:p-5 space-y-4">
+          <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#64748B] flex-wrap">
+            <button type="button" id="otros-bc-root" class="hover:text-[#172554]">Otros</button>
+            ${crumbs.map((node, idx) => `
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              ${idx === crumbs.length - 1
+                ? `<span class="text-[#0F766E]">${esc(node.name)}</span>`
+                : `<button type="button" data-obc-depth="${idx + 1}" class="otros-bc-node hover:text-[#172554]">${esc(node.name)}</button>`
+              }
+            `).join("")}
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h2 class="font-sans tracking-tight text-xl sm:text-2xl font-bold text-[#172554] truncate">${esc(currentNode.name)}</h2>
+              <p class="text-xs text-[#64748B] mt-0.5">${subcats.length} subcategor${subcats.length === 1 ? "y" : "ies"} · ${docs.length} document${docs.length === 1 ? "" : "s"}</p>
+            </div>
+            ${admin ? `
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button id="otros-cur-upload-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold inline-flex items-center gap-1.5">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Data
+                </button>
+                <button id="otros-cur-subcat-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold inline-flex items-center gap-1.5">
+                  <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i> Create New Subcategory
+                </button>
+                <button id="otros-cur-rename-btn" type="button" class="px-3 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#172554] text-xs font-bold">Rename</button>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+
+        ${subcats.length > 0 ? `
+          <section class="space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Subcategories (${subcats.length})</h3>
+            <div class="space-y-2">
+              ${subcats.map(sc => {
+                const scTotal = countGramNodeItems(sc);
+                return `
+                  <div data-open-osub="${esc(sc.id)}" class="otros-sub-row bg-white rounded-xl border border-[#E2E8F0] hover:border-[#0F766E] hover:shadow-sm px-4 py-3 flex items-center justify-between gap-3 cursor-pointer transition-all">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-8 h-8 rounded-lg bg-[#CCFBF1] text-[#0F766E] flex items-center justify-center shrink-0">
+                        <i data-lucide="folder" class="w-4 h-4"></i>
+                      </div>
+                      <span class="font-sans font-bold text-sm text-[#172554] truncate">${esc(sc.name)}</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="text-[11px] font-semibold text-[#64748B] hidden sm:inline">${scTotal} item${scTotal === 1 ? "" : "s"}</span>
+                      ${admin ? `
+                        <button type="button" data-rename-osub="${esc(sc.id)}" class="otros-rename-sub px-2 py-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#172554] text-[10px] font-bold">Rename</button>
+                        <button type="button" data-del-osub="${esc(sc.id)}" class="otros-del-sub px-2 py-1 rounded-lg border border-[#DC2626]/30 bg-[#FEE2E2] text-[#DC2626] text-[10px] font-bold">Delete</button>
+                      ` : ""}
+                      <i data-lucide="arrow-right" class="w-4 h-4 text-[#0F766E]"></i>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        ` : ""}
+
+        <section class="space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Uploaded Documents (${docs.length})</h3>
+          ${docs.length === 0 ? `
+            <div class="bg-white rounded-2xl border border-dashed border-[#CBD5E1] p-6 text-center text-xs text-[#64748B]">
+              No documents uploaded in <strong>${esc(currentNode.name)}</strong> yet.${admin ? ` Tap <strong>Upload Data</strong> above to attach a PDF or Google Drive link.` : ""}
+            </div>
+          ` : `
+            <div class="space-y-2.5">
+              ${docs.map(p => {
+                const dLink = parseDriveLinks(p.google_drive_url || p.pdfDataUrl || "");
+                const bmId = `otros:${p.id}`;
+                const isBm = isItemBookmarked(bmId);
+                return `
+                  <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3 min-w-0">
+                      ${p.thumbnail_url
+                        ? `<img src="${esc(p.thumbnail_url)}" alt="" class="w-11 h-11 rounded-xl object-cover border border-[#E2E8F0] shrink-0" />`
+                        : `<div class="w-10 h-10 rounded-xl bg-[#CCFBF1] text-[#0F766E] flex items-center justify-center shrink-0"><i data-lucide="file-text" class="w-5 h-5"></i></div>`}
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          ${p.tag ? `<span class="px-2 py-0.5 rounded-md bg-[#172554] text-white text-[10px] font-bold uppercase">${esc(p.tag)}</span>` : ""}
+                          ${dLink && dLink.isDrive ? `<span class="px-2 py-0.5 rounded-md bg-[#CCFBF1] text-[#0F766E] text-[10px] font-bold">Google Drive</span>` : ""}
+                          ${admin && p.status === "draft" ? `<span class="px-2 py-0.5 rounded-md bg-[#FEF3C7] text-[#B45309] text-[10px] font-bold uppercase">Draft</span>` : ""}
+                        </div>
+                        <h4 class="font-sans tracking-tight text-base font-bold text-[#172554] mt-0.5 truncate">${esc(p.title)}</h4>
+                        ${p.description ? `<p class="text-xs text-[#64748B] mt-0.5">${esc(p.description)}</p>` : ""}
+                        <p class="text-[11px] text-[#64748B] truncate">${esc(p.fileName)} ${p.sizeLabel ? `· ${esc(p.sizeLabel)}` : ""}</p>
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                      <button type="button" data-bm-id="${esc(bmId)}" data-bm-title="${esc(p.title)}" data-bm-cat="Otros" data-bm-target="otros" data-bm-url="${esc(p.google_drive_url || p.pdfDataUrl || "")}" class="hf-bm-btn p-1.5 rounded-xl border border-[#E2E8F0] ${isBm ? "text-[#F59E0B] bg-[#FEF3C7]" : "text-[#64748B] hover:bg-[#F1F5F9]"}" title="${isBm ? "Remove Bookmark" : "Bookmark"}">
+                        <i data-lucide="bookmark" class="w-4 h-4"></i>
+                      </button>
+                      <button data-open-odoc="${esc(p.id)}" type="button" class="oc-open-doc px-3 py-1.5 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> Open</button>
+                      ${dLink ? `<a href="${esc(dLink.viewUrl)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0F766E] text-[#0F766E] text-xs font-bold inline-flex items-center gap-1"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Drive</a>` : ""}
+                      ${!(dLink && dLink.isFolder) ? `<button data-dl-odoc="${esc(p.id)}" type="button" class="oc-dl-doc px-3 py-1.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="${downloadedPdfIds.has(p.id) ? "check-circle-2" : "download"}" class="w-3.5 h-3.5"></i> ${downloadedPdfIds.has(p.id) ? "Saved" : "Download"}</button>` : ""}
+                      ${admin ? `
+                        <button data-edit-odoc="${esc(p.id)}" type="button" class="oc-edit-doc px-2.5 py-1.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#172554] text-[#172554] text-[11px] font-bold">Edit</button>
+                        <button data-del-odoc="${esc(p.id)}" type="button" class="oc-del-doc px-2.5 py-1.5 rounded-xl border border-[#DC2626]/30 bg-[#FEE2E2] text-[#DC2626] text-[11px] font-bold">Delete</button>
+                      ` : ""}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `}
+        </section>
+      `;
+
+      document.getElementById("otros-bc-root").addEventListener("click", () => {
+        state.activeOtrosCatPath = [];
+        saveNavState(true);
+        renderOtrosView();
+      });
+      root.querySelectorAll(".otros-bc-node").forEach(b => b.addEventListener("click", () => {
+        state.activeOtrosCatPath = activePath.slice(0, Number(b.dataset.obcDepth));
+        saveNavState(true);
+        renderOtrosView();
+      }));
+
+      const upBtn = document.getElementById("otros-cur-upload-btn");
+      if (upBtn) upBtn.addEventListener("click", () => {
+        openResourceEditorModal({ mode: "otros_cat", catPath: [...activePath], subtitle: `Otros › ${fullCrumbTitle}` });
+      });
+      const subBtn = document.getElementById("otros-cur-subcat-btn");
+      if (subBtn) subBtn.addEventListener("click", () => {
+        openGramCatModal({ domain: "otros", mode: "create", parentPath: [...activePath], subtitle: `Inside: ${fullCrumbTitle}` });
+      });
+      const renBtn = document.getElementById("otros-cur-rename-btn");
+      if (renBtn) renBtn.addEventListener("click", () => {
+        openGramCatModal({ domain: "otros", mode: "rename", targetPath: [...activePath], currentName: currentNode.name, subtitle: `Otros › ${fullCrumbTitle}` });
+      });
+
+      root.querySelectorAll(".otros-sub-row").forEach(row => row.addEventListener("click", e => {
+        if (e.target.closest(".otros-rename-sub, .otros-del-sub")) return;
+        state.activeOtrosCatPath = [...activePath, row.dataset.openOsub];
+        saveNavState(true);
+        renderOtrosView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
+      root.querySelectorAll(".otros-rename-sub").forEach(btn => btn.addEventListener("click", e => {
+        e.stopPropagation();
+        const sc = subcats.find(x => x.id === btn.dataset.renameOsub);
+        if (sc) openGramCatModal({ domain: "otros", mode: "rename", targetPath: [...activePath, sc.id], currentName: sc.name, subtitle: `Otros › ${fullCrumbTitle}` });
+      }));
+      root.querySelectorAll(".otros-del-sub").forEach(btn => btn.addEventListener("click", async e => {
+        e.stopPropagation();
+        if (!isAdmin()) return;
+        if (btn.dataset.armed === "1") {
+          currentNode.subcategories = toSafeArray(currentNode.subcategories).filter(x => x.id !== btn.dataset.delOsub);
+          saveState(); updateHeaderAndCounts(); renderOtrosView();
+          await pushCloud(true);
+          showToast("Subcategory deleted!");
+        } else {
+          btn.dataset.armed = "1";
+          btn.textContent = "Confirm?";
+          btn.className = "otros-del-sub px-2 py-1 rounded-lg bg-[#DC2626] text-white text-[10px] font-bold";
+          setTimeout(() => {
+            if (btn.isConnected && btn.dataset.armed === "1") {
+              btn.dataset.armed = "0";
+              btn.textContent = "Delete";
+              btn.className = "otros-del-sub px-2 py-1 rounded-lg border border-[#DC2626]/30 bg-[#FEE2E2] text-[#DC2626] text-[10px] font-bold";
+            }
+          }, 4000);
+        }
+      }));
+
+      bindBookmarkButtons(root, () => renderOtrosView());
+      root.querySelectorAll(".oc-open-doc").forEach(b => b.addEventListener("click", () => {
+        const p = docs.find(x => x.id === b.dataset.openOdoc);
+        if (p) openSavedPdf(p.google_drive_url || p.pdfDataUrl, p.title || p.fileName);
+      }));
+      root.querySelectorAll(".oc-dl-doc").forEach(b => b.addEventListener("click", () => {
+        const p = docs.find(x => x.id === b.dataset.dlOdoc);
+        if (p) downloadFileToDevice(p.id, p.google_drive_url || p.pdfDataUrl, p.fileName, () => renderOtrosView());
+      }));
+      root.querySelectorAll(".oc-edit-doc").forEach(b => b.addEventListener("click", () => {
+        const p = docs.find(x => x.id === b.dataset.editOdoc);
+        if (p) openResourceEditorModal({ mode: "otros_cat", catPath: [...activePath], existing: p, subtitle: `Otros › ${fullCrumbTitle}` });
+      }));
+      root.querySelectorAll(".oc-del-doc").forEach(b => b.addEventListener("click", async () => {
+        if (!isAdmin()) return;
+        if (b.dataset.armed === "1") {
+          currentNode.items = toSafeArray(currentNode.items).filter(x => x.id !== b.dataset.delOdoc);
+          saveState(); updateHeaderAndCounts(); renderOtrosView();
+          await pushCloud(true);
+          showToast("Document deleted!");
+        } else {
+          b.dataset.armed = "1";
+          b.textContent = "Confirm?";
+          b.className = "oc-del-doc px-2.5 py-1.5 rounded-xl bg-[#DC2626] text-white text-[11px] font-bold";
+          setTimeout(() => {
+            if (b.isConnected && b.dataset.armed === "1") {
+              b.dataset.armed = "0";
+              b.textContent = "Delete";
+              b.className = "oc-del-doc px-2.5 py-1.5 rounded-xl border border-[#DC2626]/30 bg-[#FEE2E2] text-[#DC2626] text-[11px] font-bold";
             }
           }, 4000);
         }
