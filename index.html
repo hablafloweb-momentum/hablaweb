@@ -488,7 +488,7 @@
     <div class="w-full max-w-2xl bg-ivory rounded-3xl shadow-2xl border border-gold/30 p-5 sm:p-7 space-y-4 my-auto animate-in">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span class="px-2.5 py-0.5 rounded-full bg-crimson-light text-crimson text-[10px] font-bold uppercase tracking-wider">Gemini AI Examen Autocorregible</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-crimson-light text-crimson text-[10px] font-bold uppercase tracking-wider">HablaFlow AI Examen Autocorregible</span>
           <h3 id="acq-title" class="font-sans tracking-tight text-xl sm:text-2xl font-bold text-indigoDeep mt-1">Chapter Quiz</h3>
           <p id="acq-subtitle" class="text-xs text-[#64748B]">Auto-generated interactive quiz</p>
         </div>
@@ -862,7 +862,7 @@
           <button id="drawer-logout-btn" type="button" class="w-full px-3 py-3 rounded-xl text-left flex items-center gap-3 text-sm font-semibold text-indigoDeep hover:bg-parchment transition-colors">
             <i data-lucide="log-out" class="w-4 h-4 text-crimson"></i> Log out
           </button>
-          <div class="px-3 pt-2 text-[10px] font-semibold text-[#64748B]">HablaFlow v12 · Gemini AI + Drive + Supabase</div>
+          <div class="px-3 pt-2 text-[10px] font-semibold text-[#64748B]">HablaFlow · HablaFlow AI + Drive + Supabase</div>
         </div>
       </div>
     </aside>
@@ -945,18 +945,35 @@
         </button>
       </section>
 
-      <!-- 2. SLIM RECTANGULAR GROQ AI SEARCH BAR RIGHT BELOW -->
-      <section class="max-w-3xl mx-auto space-y-3">
-        <form class="ai-search-form bg-white rounded-xl border border-[#E2E8F0] shadow-sm p-1.5 flex items-center gap-1.5 focus-within:border-[#0F766E] transition-colors" data-scope="home">
-          <div class="relative flex-1">
-            <i data-lucide="search" class="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input type="text" class="ai-search-input w-full pl-9 pr-3 py-2 rounded-lg bg-transparent text-xs sm:text-sm text-indigoDeep placeholder:text-[#64748B] focus:outline-none" placeholder="Ask HablaFlow AI anything" />
+      <!-- 2. SLIM RECTANGULAR HABLAFLOW AI SEARCH BAR WITH PERSONAL HISTORY (3 DOTS) -->
+      <section class="max-w-3xl mx-auto space-y-3 relative">
+        <form class="ai-search-form bg-white rounded-xl border border-[#E2E8F0] shadow-sm p-1.5 flex items-center gap-1 focus-within:border-[#0F766E] transition-colors" data-scope="home">
+          <button id="home-ai-history-btn" type="button" aria-label="Search History" title="Your AI Chat History (Last 20)" class="w-8 h-8 rounded-lg hover:bg-[#F1F5F9] text-[#475569] hover:text-[#172554] flex items-center justify-center shrink-0 transition-colors">
+            <i data-lucide="more-vertical" class="w-4 h-4"></i>
+          </button>
+          <div class="relative flex-1 min-w-0">
+            <i data-lucide="search" class="w-4 h-4 text-[#64748B] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="home-ai-search-input" type="text" class="ai-search-input w-full pl-8 pr-3 py-2 rounded-lg bg-transparent text-xs sm:text-sm text-indigoDeep placeholder:text-[#64748B] focus:outline-none" placeholder="Ask HablaFlow AI anything" />
           </div>
           <button type="submit" class="px-3.5 sm:px-4 py-2 rounded-lg bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold shadow-sm shrink-0 flex items-center gap-1.5 transition-colors">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
             <span>Ask AI</span>
           </button>
         </form>
+
+        <!-- Personal AI Search History Popover (Unique per user, max 20 chats) -->
+        <div id="home-ai-history-menu" class="hidden absolute left-0 top-12 z-30 w-full sm:w-80 rounded-2xl bg-white border border-[#E2E8F0] shadow-xl overflow-hidden animate-in">
+          <div class="px-3.5 py-2.5 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-[#172554]">
+              <i data-lucide="history" class="w-3.5 h-3.5 text-[#0F766E]"></i>
+              <span>Your AI History</span>
+              <span id="home-ai-history-count" class="px-1.5 py-0.5 rounded bg-[#CCFBF1] text-[#0F766E] text-[10px] font-bold">0/20</span>
+            </div>
+            <button id="home-ai-history-clear" type="button" class="text-[11px] font-bold text-[#DC2626] hover:underline">Clear All</button>
+          </div>
+          <div id="home-ai-history-list" class="max-h-72 overflow-y-auto divide-y divide-[#F1F5F9]"></div>
+        </div>
+
         <div id="ai-results-home" class="hidden rounded-2xl bg-white border border-zinc-200 shadow-sm p-4 space-y-3 animate-in"></div>
       </section>
 
@@ -1103,7 +1120,7 @@
         <form class="ai-search-form flex items-center gap-2" data-scope="folder">
           <div class="relative flex-1">
             <i data-lucide="sparkles" class="w-4 h-4 text-crimson absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input type="text" class="ai-search-input w-full pl-10 pr-4 py-2 rounded-xl border border-[#E2E8F0] bg-ivory/70 text-sm focus:outline-none focus:border-crimson focus:bg-white" placeholder="Ask Gemini AI or search uploaded files..." />
+            <input type="text" class="ai-search-input w-full pl-10 pr-4 py-2 rounded-xl border border-[#E2E8F0] bg-ivory/70 text-sm focus:outline-none focus:border-crimson focus:bg-white" placeholder="Ask HablaFlow AI or search uploaded files..." />
           </div>
           <button type="submit" class="px-4 py-2 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold shrink-0">Ask AI</button>
         </form>
@@ -1146,7 +1163,7 @@
       <section id="quiz-studio-panel" class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4 sm:p-6 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 class="font-sans tracking-tight text-2xl font-bold text-indigoDeep">Practice Anything — Gemini AI Quiz</h2>
+            <h2 class="font-sans tracking-tight text-2xl font-bold text-indigoDeep">Practice Anything — HablaFlow AI Quiz</h2>
             <p class="text-xs text-[#64748B]">Type any Spanish topic, chapter, vocabulary, or tense. Generates fresh questions strictly on your topic every time.</p>
           </div>
           <span id="qz-set-badge" class="px-3 py-1 rounded-full bg-gold-light text-indigoDeep text-xs font-bold self-start">Set #1</span>
@@ -1202,7 +1219,7 @@
             <span class="text-lg leading-none select-none">⚠️</span>
             <div>
               <h2 class="font-sans tracking-tight text-xl sm:text-2xl font-extrabold text-[#172554]">Don't Confuse These!</h2>
-              <p class="text-xs text-[#64748B]">Tap <strong>Next Trap →</strong> to generate a fresh Spanish exam trap with Gemini AI.</p>
+              <p class="text-xs text-[#64748B]">Tap <strong>Next Trap →</strong> to generate a fresh Spanish exam trap with HablaFlow AI.</p>
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
@@ -1244,7 +1261,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-sans tracking-tight text-2xl font-bold text-indigoDeep">Flashcards Practice</h2>
-            <p class="text-xs text-[#64748B]">Type any topic to generate fresh Gemini AI flashcards, or study your saved Library decks.</p>
+            <p class="text-xs text-[#64748B]">Type any topic to generate fresh HablaFlow AI flashcards, or study your saved Library decks.</p>
           </div>
           <span id="fc-deck-badge" class="px-3 py-1 rounded-full bg-[#CCFBF1] text-[#0F766E] text-xs font-bold">AI Flashcards</span>
         </div>
@@ -1448,6 +1465,17 @@
                 <span class="text-sm sm:text-base font-semibold text-[#0F172A]">My Profile</span>
               </span>
               <i data-lucide="chevron-right" class="w-4 h-4 text-[#64748B]"></i>
+            </button>
+
+            <button id="acc-open-messages" type="button" class="acc-row w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F8FAFC] transition-colors">
+              <span class="flex items-center gap-3.5">
+                <i data-lucide="message-square-text" class="w-5 h-5 text-[#0F766E]"></i>
+                <span id="acc-open-messages-label" class="text-sm sm:text-base font-semibold text-[#0F172A]">Message Admin</span>
+              </span>
+              <span class="flex items-center gap-2">
+                <span id="acc-messages-badge" class="hidden px-2 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-bold">NEW</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-[#64748B]"></i>
+              </span>
             </button>
           </div>
         </div>
@@ -1769,6 +1797,39 @@
           </div>
           <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold">Save Profile</button>
         </form>
+      </div>
+
+      <!-- Sub-panel 8: Message Admin (Student Private Chat) / User Messages Inbox (Admin) -->
+      <div id="acc-messages-panel" class="hidden space-y-4 animate-in">
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 id="acc-msg-title" class="font-sans tracking-tight text-lg font-bold text-[#172554]">Message Admin</h3>
+              <p id="acc-msg-sub" class="text-xs text-[#64748B] mt-0.5">Send questions, topic requests, or feedback directly to Admin. Your messages are private.</p>
+            </div>
+            <button id="acc-msg-refresh-btn" type="button" class="px-3 py-1.5 rounded-lg bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-xs font-bold text-[#172554] inline-flex items-center gap-1 shrink-0">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#0F766E]"></i> Refresh
+            </button>
+          </div>
+
+          <!-- Admin-only: list of user threads -->
+          <div id="acc-msg-admin-threads" class="hidden space-y-2"></div>
+
+          <!-- Active conversation view (Student's own thread OR Admin's selected user thread) -->
+          <div id="acc-msg-chat-wrap" class="space-y-3">
+            <div id="acc-msg-thread-header" class="hidden items-center justify-between gap-2 pb-2 border-b border-[#E2E8F0]">
+              <button id="acc-msg-back-inbox" type="button" class="text-xs font-bold text-[#0F766E] hover:underline inline-flex items-center gap-1">← Back to Inbox</button>
+              <span id="acc-msg-active-user" class="text-xs font-bold text-[#172554]"></span>
+            </div>
+            <div id="acc-msg-list" class="max-h-80 overflow-y-auto space-y-2.5 p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"></div>
+            <form id="acc-msg-form" class="flex items-center gap-2">
+              <input id="acc-msg-input" type="text" maxlength="1000" required placeholder="Type your message to Admin..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs sm:text-sm focus:outline-none focus:border-[#0F766E] focus:bg-white" />
+              <button id="acc-msg-send-btn" type="submit" class="px-4 py-2.5 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold shrink-0 inline-flex items-center gap-1.5">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i> Send
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -2979,12 +3040,165 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    // Personal Home AI Chat History (max 20 threads per user, synced to Supabase userdata:<uk>)
+    function saveHomeThreadToUserHistory(thread) {
+      if (!thread || !Array.isArray(thread.messages) || !thread.messages.length) return;
+      const ud = loadCurrentUserData();
+      let hist = Array.isArray(ud.searchHistory) ? ud.searchHistory.filter(h => h && h.id) : [];
+      hist = hist.filter(h => h.id !== thread.id);
+      hist.unshift({
+        id: thread.id,
+        title: String(thread.title || thread.messages[0].text || "Chat").slice(0, 70),
+        messages: thread.messages.slice(-20),
+        updatedAt: Date.now()
+      });
+      ud.searchHistory = hist.slice(0, 20);
+      saveCurrentUserData(ud);
+      renderHomeAiHistoryMenu();
+    }
+
+    function renderHomeAiHistoryMenu() {
+      const listEl = document.getElementById("home-ai-history-list");
+      const cntEl = document.getElementById("home-ai-history-count");
+      if (!listEl) return;
+      const ud = loadCurrentUserData();
+      const hist = Array.isArray(ud.searchHistory) ? ud.searchHistory : [];
+      if (cntEl) cntEl.textContent = `${hist.length}/20`;
+      if (!hist.length) {
+        listEl.innerHTML = `<div class="p-4 text-center text-xs text-[#64748B]">No saved AI chats yet. Ask a question to start your personal history!</div>`;
+        return;
+      }
+      listEl.innerHTML = hist.map(h => {
+        const turnCnt = Array.isArray(h.messages) ? Math.ceil(h.messages.length / 2) : 1;
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2.5 hover:bg-[#F8FAFC] transition-colors">
+            <button type="button" data-open-hist="${esc(h.id)}" class="home-hist-open flex-1 min-w-0 text-left">
+              <div class="text-xs font-bold text-[#172554] truncate">${esc(h.title || "Untitled chat")}</div>
+              <div class="text-[10px] text-[#64748B] mt-0.5">${turnCnt} ${turnCnt === 1 ? "message" : "messages"} · ${esc(formatConsistentDateTime(h.updatedAt || Date.now()))}</div>
+            </button>
+            <button type="button" data-del-hist="${esc(h.id)}" aria-label="Delete chat" class="home-hist-del p-1 rounded-md text-[#94A3B8] hover:text-[#DC2626] hover:bg-[#FEF2F2] shrink-0">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `;
+      }).join("");
+      listEl.querySelectorAll(".home-hist-open").forEach(btn => btn.addEventListener("click", () => {
+        const id = btn.dataset.openHist;
+        const freshUd = loadCurrentUserData();
+        const found = (freshUd.searchHistory || []).find(x => x.id === id);
+        if (!found) return;
+        state.homeAiThread = {
+          id: found.id,
+          title: found.title,
+          messages: Array.isArray(found.messages) ? found.messages.map(m => ({ ...m })) : []
+        };
+        const menu = document.getElementById("home-ai-history-menu");
+        if (menu) menu.classList.add("hidden");
+        renderHomeAiConversation(false);
+        const inp = document.getElementById("home-ai-search-input");
+        if (inp) {
+          inp.placeholder = "Ask a follow-up question...";
+          inp.focus();
+        }
+      }));
+      listEl.querySelectorAll(".home-hist-del").forEach(btn => btn.addEventListener("click", e => {
+        e.stopPropagation();
+        const id = btn.dataset.delHist;
+        const freshUd = loadCurrentUserData();
+        freshUd.searchHistory = (freshUd.searchHistory || []).filter(x => x.id !== id);
+        saveCurrentUserData(freshUd);
+        if (state.homeAiThread && state.homeAiThread.id === id) {
+          state.homeAiThread = null;
+          const box = document.getElementById("ai-results-home");
+          if (box) box.classList.add("hidden");
+        }
+        renderHomeAiHistoryMenu();
+      }));
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderHomeAiConversation(isThinking = false, latestMatches = []) {
+      const box = document.getElementById("ai-results-home");
+      if (!box) return;
+      const thread = state.homeAiThread;
+      if (!thread || (!thread.messages.length && !isThinking)) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      const turnsHtml = thread.messages.map(m => {
+        if (m.role === "user") {
+          return `<div class="flex justify-end"><div class="max-w-[85%] px-3.5 py-2 rounded-2xl rounded-tr-sm bg-[#172554] text-white text-xs sm:text-sm font-medium leading-relaxed">${esc(m.text)}</div></div>`;
+        }
+        return `<div class="flex justify-start"><div class="max-w-[95%] px-3.5 py-2.5 rounded-2xl rounded-tl-sm bg-[#F8FAFC] border border-[#E2E8F0] text-xs sm:text-sm text-[#0F172A] leading-relaxed whitespace-pre-line">${esc(m.text)}</div></div>`;
+      }).join("");
+
+      const thinkingHtml = isThinking
+        ? `<div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#F0FDFA] border border-[#0F766E]/20 text-xs font-bold text-[#0F766E] w-fit"><span class="gear-spin inline-block">⚙️</span><span>HablaFlow AI is thinking...</span></div>`
+        : "";
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#E2E8F0]">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2.5 py-0.5 rounded-md bg-[#172554] text-white text-[10px] font-bold uppercase shrink-0">HablaFlow AI</span>
+            <span class="text-[11px] font-semibold text-[#64748B] truncate">Conversation active · Ask follow-ups above</span>
+          </div>
+          <button type="button" class="ai-close-res p-1 rounded-lg text-[#64748B] hover:text-[#DC2626] hover:bg-[#FEF2F2] transition-colors shrink-0" title="Close & start new chat"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div id="home-ai-thread-scroll" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+          ${turnsHtml}
+          ${thinkingHtml}
+        </div>
+        ${(!isThinking && latestMatches && latestMatches.length) ? `
+          <div class="pt-2 border-t border-[#E2E8F0] space-y-1.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">Matching Library Materials</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${latestMatches.map((m, i) => `
+                <button type="button" data-match-idx="${i}" class="ai-match-btn text-left p-2.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0F766E] transition-colors">
+                  <div class="text-[10px] font-bold text-[#0F766E] uppercase">${esc(m.kind)}</div>
+                  <div class="text-xs font-bold text-[#172554] truncate">${esc(m.title)}</div>
+                  <div class="text-[11px] text-[#64748B] truncate">${esc(m.sub)}</div>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+      `;
+
+      box.querySelector(".ai-close-res").addEventListener("click", () => {
+        state.homeAiThread = null;
+        box.classList.add("hidden");
+        saveAiSearchCacheEntry("home", null);
+        const inp = document.getElementById("home-ai-search-input");
+        if (inp) {
+          inp.value = "";
+          inp.placeholder = "Ask HablaFlow AI anything";
+        }
+      });
+      box.querySelectorAll(".ai-match-btn").forEach(btn => btn.addEventListener("click", () => {
+        const m = latestMatches[Number(btn.dataset.matchIdx)];
+        if (m && m.action) m.action();
+      }));
+      const sc = document.getElementById("home-ai-thread-scroll");
+      if (sc) sc.scrollTop = sc.scrollHeight;
+      if (window.lucide) lucide.createIcons();
+    }
+
     function restoreSavedAiSearches() {
       const cache = loadAiSearchCache();
       document.querySelectorAll(".ai-search-form").forEach(form => {
         const scope = form.dataset.scope;
         const entry = cache[scope];
         const inp = form.querySelector(".ai-search-input");
+        if (scope === "home") {
+          if (entry && entry.thread && Array.isArray(entry.thread.messages) && entry.thread.messages.length) {
+            state.homeAiThread = entry.thread;
+            renderHomeAiConversation(false);
+            if (inp) inp.placeholder = "Ask a follow-up question...";
+          }
+          renderHomeAiHistoryMenu();
+          return;
+        }
         if (entry && inp) {
           if (entry.query) inp.value = entry.query;
           if (entry.aiAnswer) {
@@ -3009,14 +3223,62 @@
       const box = document.getElementById(`ai-results-${scope}`);
       if (!box) return;
       if (!q) {
-        box.classList.add("hidden");
-        saveAiSearchCacheEntry(scope, null);
+        if (scope !== "home") {
+          box.classList.add("hidden");
+          saveAiSearchCacheEntry(scope, null);
+        }
+        return;
+      }
+
+      if (scope === "home") {
+        const menu = document.getElementById("home-ai-history-menu");
+        if (menu) menu.classList.add("hidden");
+        if (!state.homeAiThread || !Array.isArray(state.homeAiThread.messages)) {
+          state.homeAiThread = {
+            id: `chat_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            title: q.slice(0, 70),
+            messages: []
+          };
+        }
+        state.homeAiThread.messages.push({ role: "user", text: q, ts: Date.now() });
+        const inp = document.getElementById("home-ai-search-input");
+        if (inp) {
+          inp.value = "";
+          inp.placeholder = "Ask a follow-up question...";
+        }
+        renderHomeAiConversation(true);
+
+        const { matches, textContext } = collectUploadedContext(q);
+        const taskType = detectAiTaskType(q);
+        const priorTurns = state.homeAiThread.messages.slice(-9, -1);
+        const historyBlock = priorTurns.length
+          ? `Previous conversation turns (stay strictly in context of this ongoing chat):\n${priorTurns.map(m => `${m.role === "user" ? "Student" : "HablaFlow AI"}: ${m.text.slice(0, 500)}`).join("\n")}\n\n`
+          : "";
+        const prompt = `${historyBlock}Student's new message: "${q}"${textContext ? `\nLibrary notes:\n${textContext}` : ""}\nReply concisely with clear explanation, 2–3 Spanish examples with English translations when helpful, and Spain vs Latin America note only if relevant.`;
+
+        let aiAnswer = await callGroqAI(prompt, taskType);
+        if (!aiAnswer) {
+          const ql = q.toLowerCase();
+          const kb = AI_SPANISH_KB.find(x => x.keys.some(k => ql.includes(k)));
+          if (kb) aiAnswer = `${kb.title}: ${kb.summary}`;
+          else if (matches.length > 0) aiAnswer = `Found ${matches.length} matching Library item(s) for "${q}". Tap any item below to open it directly.`;
+          else aiAnswer = state.lastAiError
+            ? `HablaFlow AI could not reply right now: ${state.lastAiError}`
+            : `No local Library file matched "${q}" yet.`;
+        }
+
+        if (state.homeAiThread) {
+          state.homeAiThread.messages.push({ role: "ai", text: aiAnswer, ts: Date.now() });
+          saveAiSearchCacheEntry("home", { thread: state.homeAiThread });
+          saveHomeThreadToUserHistory(state.homeAiThread);
+          renderHomeAiConversation(false, matches);
+        }
         return;
       }
 
       saveAiSearchCacheEntry(scope, { query: q, aiAnswer: "", sourceLabel: "" });
       box.classList.remove("hidden");
-      box.innerHTML = `<div class="flex items-center justify-center py-3"><span class="gear-spin text-2xl leading-none select-none" aria-label="Loading">⚙️</span></div>`;
+      box.innerHTML = `<div class="flex items-center justify-center gap-2 py-3 text-xs font-bold text-[#0F766E]"><span class="gear-spin text-lg leading-none select-none" aria-label="Loading">⚙️</span><span>HablaFlow AI is thinking...</span></div>`;
 
       const { matches, textContext } = collectUploadedContext(q);
       const taskType = detectAiTaskType(q);
@@ -3031,7 +3293,7 @@
         if (kb) aiAnswer = `${kb.title}: ${kb.summary}`;
         else if (matches.length > 0) aiAnswer = `Found ${matches.length} matching Library item(s) for "${q}". Tap any item below to open it directly.`;
         else aiAnswer = state.lastAiError
-          ? `Live AI could not reply right now: ${state.lastAiError}`
+          ? `HablaFlow AI could not reply right now: ${state.lastAiError}`
           : `No local Library file matched "${q}" yet.`;
       }
 
@@ -3476,7 +3738,7 @@
 
     function updateHeaderAndCounts() {
       updatePushBannerVisibility();
-      const aiStatusText = state.serverGroqActive ? "Gemini Live (All Users)" : (state.aiApiKey ? "Gemini AI Active" : "Smart Built-in");
+      const aiStatusText = state.serverGroqActive ? "HablaFlow AI Live (All Users)" : (state.aiApiKey ? "HablaFlow AI Active" : "Smart Built-in");
       document.getElementById("drawer-ai-status").textContent = aiStatusText;
       document.getElementById("drawer-ai-key").value = state.aiApiKey || "";
       document.querySelectorAll(".ai-mode-pill").forEach(el => { el.textContent = aiStatusText; });
@@ -6608,7 +6870,7 @@ Return ONLY a valid JSON array of EXACTLY ${count} objects (no markdown fences, 
               if (qs.length > 0) {
                 qs.forEach(q => state.quizSeenPrompts.push(q.prompt));
                 if (state.quizSeenPrompts.length > 60) state.quizSeenPrompts = state.quizSeenPrompts.slice(-30);
-                return { questions: qs, poweredBy: "Gemini AI" };
+                return { questions: qs, poweredBy: "HablaFlow AI" };
               }
             }
           }
@@ -6620,7 +6882,7 @@ Return ONLY a valid JSON array of EXACTLY ${count} objects (no markdown fences, 
         return {
           questions: [],
           poweredBy: "AI Unavailable",
-          error: state.lastAiError || "Could not reach Gemini AI right now. Please tap Retry."
+          error: state.lastAiError || "Could not reach HablaFlow AI right now. Please tap Retry."
         };
       }
 
@@ -6648,7 +6910,7 @@ Return ONLY a valid JSON array of EXACTLY ${count} objects (no markdown fences, 
       const count = Number(document.getElementById("qz-count-select").value) || 8;
       const strictTopic = !isRandom && Boolean(rawTopic);
 
-      stage.innerHTML = `<div class="p-6 rounded-2xl bg-ivory border border-[#E2E8F0] text-center space-y-2"><i data-lucide="loader-2" class="w-6 h-6 animate-spin text-crimson mx-auto"></i><p class="text-xs font-bold text-indigoDeep">Generating ${count} fresh ${esc(level)} questions${topic ? ` on "${esc(topic)}"` : ""} with Gemini AI...</p></div>`;
+      stage.innerHTML = `<div class="p-6 rounded-2xl bg-ivory border border-[#E2E8F0] text-center space-y-2"><i data-lucide="loader-2" class="w-6 h-6 animate-spin text-crimson mx-auto"></i><p class="text-xs font-bold text-indigoDeep">Generating ${count} fresh ${esc(level)} questions${topic ? ` on "${esc(topic)}"` : ""} with HablaFlow AI...</p></div>`;
       if (window.lucide) lucide.createIcons();
 
       const { questions, poweredBy, error } = await generateQuizSet({ topic, source: "all", level, count, strictTopic });
@@ -6775,7 +7037,7 @@ Return ONLY a valid JSON array of EXACTLY ${count} objects (no markdown fences, 
     async function openAiChapterExam(book, unit) {
       const modal = document.getElementById("ai-chapter-quiz-modal");
       document.getElementById("acq-title").textContent = `${book.title} · ${unit.unitNum}: ${unit.title}`;
-      document.getElementById("acq-subtitle").textContent = "Interactive Gemini AI Examen Autocorregible";
+      document.getElementById("acq-subtitle").textContent = "Interactive HablaFlow AI Examen Autocorregible";
       const body = document.getElementById("acq-body");
       modal.classList.remove("hidden");
       body.innerHTML = `<div class="py-8 text-center space-y-2"><i data-lucide="loader-2" class="w-6 h-6 animate-spin text-crimson mx-auto"></i><p class="text-xs font-bold text-indigoDeep">Generating fresh exam set for ${esc(unit.unitNum)}...</p></div>`;
@@ -6945,12 +7207,12 @@ Return ONLY valid JSON (no markdown fences):
             const parsed = JSON.parse(cleaned.slice(s, e + 1));
             if (parsed && parsed.aTitle && parsed.bTitle) {
               state.dcTraps.unshift({
-                category: String(parsed.category || "Gemini AI").trim(),
+                category: String(parsed.category || "HablaFlow AI").trim(),
                 aTitle: String(parsed.aTitle).trim(),
                 aDesc: String(parsed.aDesc || "").trim(),
                 bTitle: String(parsed.bTitle).trim(),
                 bDesc: String(parsed.bDesc || "").trim(),
-                note: String(parsed.note || "Gemini AI Spanish trap").trim()
+                note: String(parsed.note || "HablaFlow AI Spanish trap").trim()
               });
               state.dcIndex = 0;
               state.dcSeen += 1;
@@ -7160,6 +7422,7 @@ Return ONLY valid JSON (no markdown fences):
         bookmarks: [],
         preferences: { level: "A1", lang: "English", focus: "", notifyPref: true },
         quizHistory: [],
+        searchHistory: [],
         profile: {
           fullName: "",
           email: "",
@@ -7186,7 +7449,8 @@ Return ONLY valid JSON (no markdown fences):
             preferences: { ...def.preferences, ...(parsed.preferences || {}) },
             profile: { ...def.profile, ...(parsed.profile || {}) },
             bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
-            quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : []
+            quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
+            searchHistory: Array.isArray(parsed.searchHistory) ? parsed.searchHistory.slice(0, 20) : []
           };
         }
       } catch (e) {}
@@ -7215,7 +7479,8 @@ Return ONLY valid JSON (no markdown fences):
             preferences: { ...local.preferences, ...(remote.preferences || {}) },
             profile: { ...local.profile, ...(remote.profile || {}) },
             bookmarks: Array.isArray(remote.bookmarks) && remote.bookmarks.length >= local.bookmarks.length ? remote.bookmarks : local.bookmarks,
-            quizHistory: Array.isArray(remote.quizHistory) && remote.quizHistory.length >= local.quizHistory.length ? remote.quizHistory : local.quizHistory
+            quizHistory: Array.isArray(remote.quizHistory) && remote.quizHistory.length >= local.quizHistory.length ? remote.quizHistory : local.quizHistory,
+            searchHistory: Array.isArray(remote.searchHistory) && remote.searchHistory.length >= (local.searchHistory || []).length ? remote.searchHistory.slice(0, 20) : (local.searchHistory || []).slice(0, 20)
           };
           try { localStorage.setItem(`hablaflow_user_data_v1_${uk}`, JSON.stringify(merged)); } catch (e) {}
           if (state.view === "account") renderAccountView();
@@ -7395,6 +7660,207 @@ Return ONLY valid JSON (no markdown fences):
       if (pc) pc.textContent = formatConsistentDateTime(ud.profile.createdAt || (state.user && state.user.loginTs) || Date.now());
     }
 
+    let supportActiveThreadId = null;
+    let supportAdminThreads = [];
+
+    function getMySupportRowId() {
+      const uk = safeFbKey(getUserUniqueKey(state.user));
+      return `support:${uk}`;
+    }
+
+    async function checkSupportMessagesUnreadBadge() {
+      const badge = document.getElementById("acc-messages-badge");
+      if (!badge || !state.user || !state.supabaseActive) return;
+      try {
+        if (isAdmin()) {
+          const rows = await sbKvList("support:");
+          const unread = rows.filter(r => r && r.payload && r.payload.unreadByAdmin).length;
+          badge.textContent = unread > 0 ? `${unread} NEW` : "";
+          badge.classList.toggle("hidden", unread === 0);
+        } else {
+          const doc = await sbKvGet(getMySupportRowId());
+          const hasUnread = Boolean(doc && doc.unreadByUser);
+          badge.textContent = "REPLY";
+          badge.classList.toggle("hidden", !hasUnread);
+        }
+      } catch (e) {}
+    }
+
+    function renderSupportChatMessages(messages, viewerIsAdmin) {
+      const list = document.getElementById("acc-msg-list");
+      if (!list) return;
+      const arr = Array.isArray(messages) ? messages : [];
+      if (!arr.length) {
+        list.innerHTML = `<div class="py-8 text-center text-xs text-[#64748B]">${viewerIsAdmin ? "No messages in this thread yet." : "No messages yet. Type below to ask Admin a question or request an update!"}</div>`;
+        return;
+      }
+      list.innerHTML = arr.map(m => {
+        const mine = viewerIsAdmin ? m.from === "admin" : m.from === "user";
+        const senderLabel = m.from === "admin" ? "Admin" : (m.senderName || "Student");
+        return `
+          <div class="flex ${mine ? "justify-end" : "justify-start"}">
+            <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 ${mine ? "bg-[#172554] text-white rounded-tr-sm" : "bg-white border border-[#E2E8F0] text-[#0F172A] rounded-tl-sm"}">
+              <div class="text-[10px] font-bold ${mine ? "text-[#FDE68A]" : "text-[#0F766E]"} mb-0.5">${esc(senderLabel)}</div>
+              <div class="text-xs sm:text-sm leading-relaxed whitespace-pre-line">${esc(m.text || "")}</div>
+              <div class="text-[9px] ${mine ? "text-white/70" : "text-[#94A3B8]"} mt-1 text-right">${esc(formatConsistentDateTime(m.ts || Date.now()))}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      list.scrollTop = list.scrollHeight;
+    }
+
+    async function loadAndRenderSupportMessages() {
+      const titleEl = document.getElementById("acc-msg-title");
+      const subEl = document.getElementById("acc-msg-sub");
+      const adminBox = document.getElementById("acc-msg-admin-threads");
+      const chatWrap = document.getElementById("acc-msg-chat-wrap");
+      const threadHdr = document.getElementById("acc-msg-thread-header");
+      const inp = document.getElementById("acc-msg-input");
+      if (!adminBox || !chatWrap) return;
+
+      if (isAdmin()) {
+        if (titleEl) titleEl.textContent = "User Messages (Admin Inbox)";
+        if (subEl) subEl.textContent = "Private messages sent by students. Tap any user to view and reply.";
+        if (inp) inp.placeholder = "Type your reply to this user...";
+
+        const rows = await sbKvList("support:");
+        supportAdminThreads = rows
+          .filter(r => r && r.id && r.payload && Array.isArray(r.payload.messages) && r.payload.messages.length)
+          .sort((a, b) => (b.payload.updatedAt || 0) - (a.payload.updatedAt || 0));
+
+        if (!supportActiveThreadId) {
+          adminBox.classList.remove("hidden");
+          chatWrap.classList.add("hidden");
+          if (!supportAdminThreads.length) {
+            adminBox.innerHTML = `<div class="p-6 rounded-xl bg-[#F8FAFC] border border-dashed border-[#CBD5E1] text-center text-xs text-[#64748B]">No student messages yet.</div>`;
+          } else {
+            adminBox.innerHTML = supportAdminThreads.map(r => {
+              const p = r.payload;
+              const lastMsg = p.messages[p.messages.length - 1];
+              return `
+                <button type="button" data-open-sup="${esc(r.id)}" class="sup-thread-open w-full text-left p-3.5 rounded-xl bg-[#F8FAFC] hover:bg-[#F0FDFA] border ${p.unreadByAdmin ? "border-[#0F766E]" : "border-[#E2E8F0]"} flex items-center justify-between gap-3 transition-colors">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="font-bold text-sm text-[#172554] truncate">${esc(p.name || p.username || "Student")}</span>
+                      ${p.unreadByAdmin ? `<span class="px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[9px] font-bold">NEW</span>` : ""}
+                    </div>
+                    <div class="text-xs text-[#475569] truncate mt-0.5">${esc(lastMsg ? lastMsg.text : "")}</div>
+                    <div class="text-[10px] text-[#94A3B8] mt-0.5">${esc(formatConsistentDateTime(p.updatedAt || Date.now()))} · ${p.messages.length} msg${p.messages.length === 1 ? "" : "s"}</div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-[#64748B] shrink-0"></i>
+                </button>
+              `;
+            }).join("");
+            adminBox.querySelectorAll(".sup-thread-open").forEach(btn => btn.addEventListener("click", async () => {
+              supportActiveThreadId = btn.dataset.openSup;
+              const target = supportAdminThreads.find(x => x.id === supportActiveThreadId);
+              if (target && target.payload && target.payload.unreadByAdmin) {
+                target.payload.unreadByAdmin = false;
+                await sbKvSet(target.id, target.payload);
+              }
+              loadAndRenderSupportMessages();
+            }));
+          }
+          if (window.lucide) lucide.createIcons();
+          checkSupportMessagesUnreadBadge();
+          return;
+        }
+
+        // Admin viewing a specific user's thread
+        adminBox.classList.add("hidden");
+        chatWrap.classList.remove("hidden");
+        if (threadHdr) {
+          threadHdr.classList.remove("hidden");
+          threadHdr.classList.add("flex");
+        }
+        const active = supportAdminThreads.find(x => x.id === supportActiveThreadId);
+        const activeName = active && active.payload ? (active.payload.name || active.payload.username || "Student") : "Student";
+        const activeUserEl = document.getElementById("acc-msg-active-user");
+        if (activeUserEl) activeUserEl.textContent = activeName;
+        renderSupportChatMessages(active && active.payload ? active.payload.messages : [], true);
+        checkSupportMessagesUnreadBadge();
+        return;
+      }
+
+      // Student view: own unique private thread with Admin
+      if (titleEl) titleEl.textContent = "Message Admin";
+      if (subEl) subEl.textContent = "Ask questions, request new topics, or report issues directly to Admin. Only you and Admin can see this chat.";
+      if (inp) inp.placeholder = "Type your message to Admin...";
+      adminBox.classList.add("hidden");
+      chatWrap.classList.remove("hidden");
+      if (threadHdr) threadHdr.classList.add("hidden");
+
+      const rowId = getMySupportRowId();
+      const doc = await sbKvGet(rowId);
+      if (doc && doc.unreadByUser) {
+        doc.unreadByUser = false;
+        await sbKvSet(rowId, doc);
+      }
+      renderSupportChatMessages(doc && Array.isArray(doc.messages) ? doc.messages : [], false);
+      checkSupportMessagesUnreadBadge();
+    }
+
+    async function sendSupportMessage(text) {
+      const clean = String(text || "").trim();
+      if (!clean || !state.user) return;
+      if (!state.supabaseActive) {
+        showToast("Cloud connection is loading — please try again in a moment.", "err");
+        return;
+      }
+      const btn = document.getElementById("acc-msg-send-btn");
+      if (btn) btn.disabled = true;
+      try {
+        const now = Date.now();
+        if (isAdmin()) {
+          if (!supportActiveThreadId) return;
+          const existing = (await sbKvGet(supportActiveThreadId)) || { messages: [] };
+          const msgs = Array.isArray(existing.messages) ? existing.messages : [];
+          msgs.push({ id: `m_${now}`, from: "admin", senderName: "Admin", text: clean, ts: now });
+          const updated = {
+            ...existing,
+            messages: msgs.slice(-80),
+            updatedAt: now,
+            unreadByAdmin: false,
+            unreadByUser: true
+          };
+          const ok = await sbKvSet(supportActiveThreadId, updated);
+          if (ok) {
+            document.getElementById("acc-msg-input").value = "";
+            await loadAndRenderSupportMessages();
+            showToast("Reply sent!");
+          } else {
+            showToast("Could not send reply. Please try again.", "err");
+          }
+        } else {
+          const rowId = getMySupportRowId();
+          const existing = (await sbKvGet(rowId)) || {};
+          const msgs = Array.isArray(existing.messages) ? existing.messages : [];
+          const displayName = state.user.name || `@${state.user.username || "student"}`;
+          msgs.push({ id: `m_${now}`, from: "user", senderName: displayName, text: clean, ts: now });
+          const updated = {
+            userKey: getUserUniqueKey(state.user),
+            username: state.user.username || "",
+            name: displayName,
+            messages: msgs.slice(-80),
+            updatedAt: now,
+            unreadByAdmin: true,
+            unreadByUser: false
+          };
+          const ok = await sbKvSet(rowId, updated);
+          if (ok) {
+            document.getElementById("acc-msg-input").value = "";
+            await loadAndRenderSupportMessages();
+            showToast("Message sent to Admin!");
+          } else {
+            showToast("Could not send message. Please try again.", "err");
+          }
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
     function renderAccountView() {
       const ud = loadCurrentUserData();
       const name = state.user ? state.user.name : "@student";
@@ -7422,10 +7888,13 @@ Return ONLY valid JSON (no markdown fences):
       if (qhCnt) qhCnt.textContent = String(ud.quizHistory.length);
 
       const sub = state.accountSub || "main";
-      ["main", "settings", "privacy", "subscription", "bookmarks", "preferences", "history", "profile"].forEach(p => {
+      ["main", "settings", "privacy", "subscription", "bookmarks", "preferences", "history", "profile", "messages"].forEach(p => {
         const el = document.getElementById(`acc-${p}-panel`);
         if (el) el.classList.toggle("hidden", sub !== p);
       });
+
+      const msgRowLabel = document.getElementById("acc-open-messages-label");
+      if (msgRowLabel) msgRowLabel.textContent = isAdmin() ? "User Messages (Inbox)" : "Message Admin";
 
       const crumbMap = {
         main: "Your Account",
@@ -7433,12 +7902,15 @@ Return ONLY valid JSON (no markdown fences):
         preferences: "User Preferences",
         history: "Quiz History",
         profile: "My Profile",
+        messages: isAdmin() ? "User Messages" : "Message Admin",
         settings: "Settings",
         privacy: "Account & Privacy",
         subscription: "Subscription"
       };
       document.getElementById("acc-header-crumb").textContent = crumbMap[sub] || "Your Account";
       renderAccountSubPanels(ud);
+      if (sub === "messages") loadAndRenderSupportMessages();
+      else checkSupportMessagesUnreadBadge();
 
       // Sync dark mode toggle visual
       applyDarkMode(document.body.classList.contains("dark-mode"));
@@ -7560,7 +8032,7 @@ Return ONLY valid JSON (no markdown fences):
       const count = Number((document.getElementById("fc-count-select") && document.getElementById("fc-count-select").value) || 8);
       const seed = `${Math.random().toString(36).slice(2, 7).toUpperCase()}-${Date.now().toString(36).slice(-4).toUpperCase()}`;
       const stage = document.getElementById("fc-stage");
-      stage.innerHTML = `<div class="p-6 rounded-2xl bg-ivory border border-[#E2E8F0] text-center space-y-2"><i data-lucide="loader-2" class="w-6 h-6 animate-spin text-crimson mx-auto"></i><p class="text-xs font-bold text-indigoDeep">Generating ${count} fresh ${esc(level)} flashcards on "${esc(topic)}" with Gemini AI...</p></div>`;
+      stage.innerHTML = `<div class="p-6 rounded-2xl bg-ivory border border-[#E2E8F0] text-center space-y-2"><i data-lucide="loader-2" class="w-6 h-6 animate-spin text-crimson mx-auto"></i><p class="text-xs font-bold text-indigoDeep">Generating ${count} fresh ${esc(level)} flashcards on "${esc(topic)}" with HablaFlow AI...</p></div>`;
       if (window.lucide) lucide.createIcons();
 
       const prompt = `Create EXACTLY ${count} brand-new, unique Spanish study flashcards (seed ${seed}) strictly on the topic "${topic}" at CEFR level "${level}".
@@ -7591,7 +8063,7 @@ Return ONLY a valid JSON array (no markdown fences, no extra text):
           stage.innerHTML = `
             <div class="p-5 rounded-2xl bg-[#FEF2F2] border border-[#DC2626]/30 text-center space-y-3">
               <div class="text-sm font-bold text-[#B91C1C]">Could not generate AI flashcards for "${esc(topic)}"</div>
-              <p class="text-xs text-[#475569]">${esc(state.lastAiError || "Could not reach Gemini AI right now. Please try again.")}</p>
+              <p class="text-xs text-[#475569]">${esc(state.lastAiError || "Could not reach HablaFlow AI right now. Please try again.")}</p>
               <button id="fc-retry-btn" type="button" class="px-4 py-2 rounded-xl bg-crimson text-white text-xs font-bold">Retry AI Flashcards</button>
             </div>
           `;
@@ -7939,6 +8411,40 @@ Return ONLY a valid JSON array (no markdown fences, no extra text):
         renderAccountView();
         showToast("Profile saved!");
       });
+      document.getElementById("acc-open-messages").addEventListener("click", () => { supportActiveThreadId = null; state.accountSub = "messages"; saveNavState(true); renderAccountView(); });
+      document.getElementById("acc-msg-refresh-btn").addEventListener("click", () => loadAndRenderSupportMessages());
+      document.getElementById("acc-msg-back-inbox").addEventListener("click", () => { supportActiveThreadId = null; loadAndRenderSupportMessages(); });
+      document.getElementById("acc-msg-form").addEventListener("submit", e => {
+        e.preventDefault();
+        sendSupportMessage(document.getElementById("acc-msg-input").value);
+      });
+
+      // Home AI Search 3-dots Personal History toggle & clear
+      const histBtn = document.getElementById("home-ai-history-btn");
+      const histMenu = document.getElementById("home-ai-history-menu");
+      if (histBtn && histMenu) {
+        histBtn.addEventListener("click", e => {
+          e.stopPropagation();
+          renderHomeAiHistoryMenu();
+          histMenu.classList.toggle("hidden");
+        });
+        document.addEventListener("click", e => {
+          if (!histMenu.classList.contains("hidden") && !histMenu.contains(e.target) && !histBtn.contains(e.target)) {
+            histMenu.classList.add("hidden");
+          }
+        });
+      }
+      const histClearBtn = document.getElementById("home-ai-history-clear");
+      if (histClearBtn) {
+        histClearBtn.addEventListener("click", () => {
+          const ud = loadCurrentUserData();
+          ud.searchHistory = [];
+          saveCurrentUserData(ud);
+          renderHomeAiHistoryMenu();
+          showToast("AI search history cleared.");
+        });
+      }
+
       document.getElementById("acc-open-settings").addEventListener("click", () => { state.accountSub = "settings"; saveNavState(true); renderAccountView(); });
       document.getElementById("acc-open-privacy").addEventListener("click", () => { state.accountSub = "privacy"; saveNavState(true); renderAccountView(); });
       document.getElementById("acc-open-subscription").addEventListener("click", () => { state.accountSub = "subscription"; saveNavState(true); renderAccountView(); });
