@@ -1135,18 +1135,75 @@
         <button data-back="home" class="back-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#E2E8F0] hover:bg-parchment text-xs font-bold text-indigoDeep">
           <i data-lucide="arrow-left" class="w-4 h-4 text-crimson"></i> Back to Home
         </button>
-        <div class="inline-flex rounded-xl bg-parchment p-1 border border-[#E2E8F0]">
-          <button id="quiz-subtab-quiz" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-crimson shadow-sm">AI Quiz Studio</button>
-          <button id="quiz-subtab-fc" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-[#475569]">Flashcards</button>
+        <div class="inline-flex rounded-xl bg-parchment p-1 border border-[#E2E8F0] gap-0.5">
+          <button id="quiz-subtab-quiz" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-crimson shadow-sm">AI Quiz</button>
+          <button id="quiz-subtab-dc" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-[#475569]">Don't Confuse</button>
+          <button id="quiz-subtab-fc" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-[#475569]">Flashcards</button>
         </div>
       </div>
 
-      <!-- DON'T CONFUSE THESE! TRAP CARD (LIBRARY + AI) -->
-      <section id="dont-confuse-card" class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4 sm:p-5 space-y-3.5">
+      <!-- SUB-VIEW A: AI QUIZ STUDIO (PRACTICE ANYTHING, NEW SET EVERY TIME) -->
+      <section id="quiz-studio-panel" class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="font-sans tracking-tight text-2xl font-bold text-indigoDeep">Practice Anything — Gemini AI Quiz</h2>
+            <p class="text-xs text-[#64748B]">Type any Spanish topic, chapter, vocabulary, or tense. Generates fresh questions strictly on your topic every time.</p>
+          </div>
+          <span id="qz-set-badge" class="px-3 py-1 rounded-full bg-gold-light text-indigoDeep text-xs font-bold self-start">Set #1</span>
+        </div>
+
+        <form id="qz-builder-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-parchment/60 p-3.5 rounded-2xl border border-[#E2E8F0]">
+          <div class="sm:col-span-6">
+            <label for="qz-topic-input" class="block text-[11px] font-bold text-indigoDeep mb-1">Any Topic / Chapter</label>
+            <input id="qz-topic-input" type="text" placeholder="e.g. Aula 2 Unidad 3, Vocabulary, Ser vs Estar, Dejar de..." class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs focus:outline-none focus:border-crimson" />
+          </div>
+          <div class="sm:col-span-3">
+            <label for="qz-level-select" class="block text-[11px] font-bold text-indigoDeep mb-1">Level</label>
+            <select id="qz-level-select" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs font-semibold">
+              <option value="Mixed">Mixed</option>
+              <option value="A1">A1</option>
+              <option value="A2">A2</option>
+              <option value="B1">B1</option>
+              <option value="B2">B2</option>
+              <option value="C1">C1</option>
+              <option value="C2">C2</option>
+            </select>
+          </div>
+          <div class="sm:col-span-3">
+            <label for="qz-count-select" class="block text-[11px] font-bold text-indigoDeep mb-1">Questions</label>
+            <select id="qz-count-select" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs font-semibold">
+              <option value="5">5 Qs</option>
+              <option value="8" selected>8 Qs</option>
+              <option value="10">10 Qs</option>
+              <option value="12">12 Qs</option>
+              <option value="15">15 Qs</option>
+            </select>
+          </div>
+          <div class="sm:col-span-12 flex flex-wrap gap-2 pt-1">
+            <button type="submit" id="qz-generate-btn" class="px-4 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Generate AI Quiz (New Set)
+            </button>
+            <button type="button" id="qz-random-btn" class="px-4 py-2.5 rounded-xl bg-indigoDeep hover:bg-indigoDeep/90 text-gold-light text-xs font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="shuffle" class="w-4 h-4"></i> Random Mix
+            </button>
+            <button type="button" id="qz-reset-btn" class="px-3.5 py-2.5 rounded-xl bg-white border border-[#E2E8F0] hover:bg-parchment text-xs font-bold text-indigoDeep inline-flex items-center gap-1.5">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Score
+            </button>
+          </div>
+        </form>
+
+        <div id="qz-stage" class="space-y-4"></div>
+      </section>
+
+      <!-- SUB-VIEW B: DON'T CONFUSE THESE! (DEDICATED TAB, 2 BUTTONS: PREV + AI NEXT) -->
+      <section id="dont-confuse-card" class="hidden bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4 sm:p-6 space-y-4">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-2 min-w-0">
             <span class="text-lg leading-none select-none">⚠️</span>
-            <h3 class="font-sans tracking-tight text-base sm:text-lg font-extrabold text-[#172554]">Don't Confuse These!</h3>
+            <div>
+              <h2 class="font-sans tracking-tight text-xl sm:text-2xl font-extrabold text-[#172554]">Don't Confuse These!</h2>
+              <p class="text-xs text-[#64748B]">Tap <strong>Next Trap →</strong> to generate a fresh Spanish exam trap with Gemini AI.</p>
+            </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <span id="dc-category-pill" class="px-2.5 py-0.5 rounded-full bg-[#CCFBF1] text-[#0F766E] text-[11px] font-bold">Gramática</span>
@@ -1172,104 +1229,67 @@
 
         <div class="flex items-center justify-between gap-2 pt-1 flex-wrap">
           <span id="dc-footnote" class="text-xs font-medium text-[#64748B]">Classic Spanish exam trap</span>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button id="dc-ai-btn" type="button" class="px-3 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F766E] text-xs font-bold inline-flex items-center gap-1" title="Generate a fresh trap from Library + AI">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Trap
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="dc-prev-btn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] text-[#172554] text-xs font-bold">← Prev</button>
+            <button id="dc-next-btn" type="button" class="px-4 py-2 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#FDE68A]"></i>
+              <span>Next Trap →</span>
             </button>
-            <button id="dc-prev-btn" type="button" class="px-3 py-2 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] text-[#172554] text-xs font-bold">← Prev</button>
-            <button id="dc-next-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold">Next Trap →</button>
           </div>
         </div>
       </section>
 
-      <!-- SUB-VIEW A: AI QUIZ STUDIO (PRACTICE ANYTHING, NEW SET EVERY TIME) -->
-      <section id="quiz-studio-panel" class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4 sm:p-6 space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <!-- SUB-VIEW C: FLASHCARDS PRACTICE (WITH GEMINI AI GENERATOR) -->
+      <section id="quiz-flashcards-panel" class="hidden bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-sans tracking-tight text-2xl font-bold text-indigoDeep">Practice Anything — Gemini AI Quiz</h2>
-            <p class="text-xs text-[#64748B]">Type any Spanish topic, chapter, tense, or pick a Library source. Generates a fresh, different set every time.</p>
+            <h2 class="font-sans tracking-tight text-2xl font-bold text-indigoDeep">Flashcards Practice</h2>
+            <p class="text-xs text-[#64748B]">Type any topic to generate fresh Gemini AI flashcards, or study your saved Library decks.</p>
           </div>
-          <span id="qz-set-badge" class="px-3 py-1 rounded-full bg-gold-light text-indigoDeep text-xs font-bold self-start">Set #1</span>
+          <span id="fc-deck-badge" class="px-3 py-1 rounded-full bg-[#CCFBF1] text-[#0F766E] text-xs font-bold">AI Flashcards</span>
         </div>
 
-        <form id="qz-builder-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-parchment/60 p-3.5 rounded-2xl border border-[#E2E8F0]">
-          <div class="sm:col-span-5">
-            <label for="qz-topic-input" class="block text-[11px] font-bold text-indigoDeep mb-1">Any Topic / Chapter (Optional)</label>
-            <input id="qz-topic-input" type="text" placeholder="e.g. Pretérito Indefinido, Aula 3 Unidad 5, Conectores..." class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs focus:outline-none focus:border-crimson" />
+        <form id="fc-ai-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-parchment/60 p-3.5 rounded-2xl border border-[#E2E8F0]">
+          <div class="sm:col-span-6">
+            <label for="fc-topic-input" class="block text-[11px] font-bold text-indigoDeep mb-1">Topic for AI Flashcards</label>
+            <input id="fc-topic-input" type="text" placeholder="e.g. Aula 2 Unidad 3, Restaurant vocabulary, Conectores B1..." class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs focus:outline-none focus:border-crimson" />
           </div>
           <div class="sm:col-span-3">
-            <label for="qz-source-select" class="block text-[11px] font-bold text-indigoDeep mb-1">Source Scope</label>
-            <select id="qz-source-select" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs font-semibold">
-              <option value="all">Full Syllabus (Random)</option>
-              <option value="aula">Aula Internacional</option>
-              <option value="tiempos">Tiempos Verbales</option>
-              <option value="conectores">Conectores</option>
-              <option value="marcadores">Marcadores Temporales</option>
-              <option value="rules">Grammar Rules</option>
-              <option value="verbs">Verbs</option>
-              <option value="vocab">Vocabulario</option>
-            </select>
-          </div>
-          <div class="sm:col-span-2">
-            <label for="qz-level-select" class="block text-[11px] font-bold text-indigoDeep mb-1">Level</label>
-            <select id="qz-level-select" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs font-semibold">
+            <label for="fc-level-select" class="block text-[11px] font-bold text-indigoDeep mb-1">Level</label>
+            <select id="fc-level-select" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs font-semibold">
               <option value="Mixed">Mixed</option>
               <option value="A1">A1</option>
               <option value="A2">A2</option>
               <option value="B1">B1</option>
               <option value="B2">B2</option>
+              <option value="C1">C1</option>
+              <option value="C2">C2</option>
             </select>
           </div>
-          <div class="sm:col-span-2">
-            <label for="qz-count-select" class="block text-[11px] font-bold text-indigoDeep mb-1">Questions</label>
-            <select id="qz-count-select" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs font-semibold">
-              <option value="5">5 Qs</option>
-              <option value="8" selected>8 Qs</option>
-              <option value="10">10 Qs</option>
-              <option value="12">12 Qs</option>
+          <div class="sm:col-span-3">
+            <label for="fc-count-select" class="block text-[11px] font-bold text-indigoDeep mb-1">Cards</label>
+            <select id="fc-count-select" class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs font-semibold">
+              <option value="8" selected>8 Cards</option>
+              <option value="12">12 Cards</option>
+              <option value="16">16 Cards</option>
             </select>
           </div>
-          <div class="sm:col-span-12 flex flex-wrap gap-2 pt-1">
-            <button type="submit" id="qz-generate-btn" class="px-4 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm">
-              <i data-lucide="sparkles" class="w-4 h-4"></i> Generate AI Quiz (New Set)
+          <div class="sm:col-span-12 flex flex-wrap items-center gap-2 pt-1">
+            <button id="fc-ai-gen-btn" type="submit" class="px-4 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Generate AI Flashcards
             </button>
-            <button type="button" id="qz-random-btn" class="px-4 py-2.5 rounded-xl bg-indigoDeep hover:bg-indigoDeep/90 text-gold-light text-xs font-bold inline-flex items-center gap-1.5">
-              <i data-lucide="shuffle" class="w-4 h-4"></i> Random Mix
-            </button>
-            <button type="button" id="qz-reset-btn" class="px-3.5 py-2.5 rounded-xl bg-white border border-[#E2E8F0] hover:bg-parchment text-xs font-bold text-indigoDeep inline-flex items-center gap-1.5">
-              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Score
-            </button>
+            <select id="fc-deck-select" class="px-3 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-xs font-semibold text-indigoDeep">
+              <option value="ai">AI Generated</option>
+              <option value="all">All Decks</option>
+              <option value="vocab">Vocabulario</option>
+              <option value="verbs">Verbs</option>
+              <option value="tiempos">Tiempos Verbales</option>
+              <option value="conectores">Conectores</option>
+              <option value="marcadores">Marcadores Temporales</option>
+              <option value="rules">Grammar Rules</option>
+            </select>
           </div>
         </form>
-
-        <div id="qz-stage" class="space-y-4"></div>
-      </section>
-
-      <!-- SUB-VIEW B: FLASHCARDS PRACTICE -->
-      <section id="quiz-flashcards-panel" class="hidden bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4 sm:p-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="font-sans tracking-tight text-2xl font-bold text-indigoDeep">Flashcards Practice</h2>
-            <p class="text-xs text-[#64748B]">Practice custom cards from your Library or generate fresh Groq AI flashcards on any topic.</p>
-          </div>
-          <button id="fc-ai-gen-btn" type="button" class="px-3.5 py-2 rounded-xl bg-crimson text-white text-xs font-bold inline-flex items-center gap-1.5">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Generate AI Cards
-          </button>
-        </div>
-
-        <div class="flex flex-wrap gap-2">
-          <input id="fc-topic-input" type="text" placeholder="Topic for AI flashcards (e.g. Travel verbs, B1 conectores)..." class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-[#E2E8F0] bg-ivory text-xs focus:outline-none focus:border-crimson" />
-          <select id="fc-deck-select" class="px-3 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs font-semibold">
-            <option value="all">All Decks</option>
-            <option value="vocab">Vocabulario</option>
-            <option value="verbs">Verbs</option>
-            <option value="tiempos">Tiempos Verbales</option>
-            <option value="conectores">Conectores</option>
-            <option value="marcadores">Marcadores Temporales</option>
-            <option value="rules">Grammar Rules</option>
-            <option value="ai">AI Generated</option>
-          </select>
-        </div>
 
         <div id="fc-stage" class="space-y-4"></div>
       </section>
@@ -6536,22 +6556,27 @@
       return a;
     }
 
-    async function generateQuizSet({ topic, source, level, count }) {
+    async function generateQuizSet({ topic, source, level, count, strictTopic = false }) {
       state.quizSetNum += 1;
       const seed = `${Math.random().toString(36).slice(2, 8).toUpperCase()}-${Date.now().toString(36).slice(-4).toUpperCase()}`;
       const avoid = state.quizSeenPrompts.slice(-24).join(" | ");
       const cleanTopic = String(topic || "").trim();
       const effectiveTopic = cleanTopic || (source && source !== "all" ? source : "General Spanish Grammar & Vocabulary");
-      const { textContext } = collectUploadedContext(cleanTopic || source);
+      const { textContext, matches } = cleanTopic ? collectUploadedContext(cleanTopic) : { textContext: "", matches: [] };
+      const relevantContext = (matches && matches.length > 0 && textContext) ? textContext.slice(0, 2600) : "";
 
       const prompt = `Generate a BRAND-NEW, UNIQUE Set #${state.quizSetNum} (seed ${seed}) of EXACTLY ${count} multiple-choice Spanish practice questions.
 MANDATORY TOPIC: "${effectiveTopic}"
 MANDATORY CEFR LEVEL: "${level || "Mixed"}"
-${cleanTopic ? `STRICT RULE: 100% of all ${count} questions MUST directly test "${cleanTopic}" (its grammar rules, meanings, conjugations, contrasts, and real Spanish sentence usage). Do NOT include unrelated grammar topics.` : ""}
-${textContext ? `Reference uploaded course notes where helpful:\n${textContext.slice(0, 2800)}\n` : ""}
-${avoid ? `CRITICAL: Generate completely fresh sentences. Do NOT repeat any of these previously asked questions: ${avoid}\n` : ""}
+${cleanTopic ? `STRICT REQUIREMENT: ALL ${count} questions MUST be 100% about "${cleanTopic}".
+- If "${cleanTopic}" is a vocabulary topic (e.g. vocabulary, travel, food, verbs), test Spanish vocabulary meanings, usage, synonyms, and contextual sentences.
+- If "${cleanTopic}" is an Aula Internacional chapter (e.g. Aula 2 Unidad 3), test the exact grammar & vocabulary taught in that specific Aula Internacional unit.
+- If "${cleanTopic}" is a grammar topic (e.g. Ser vs Estar, Dejar de), test ONLY that grammar topic.
+- NEVER generate unrelated topics like random Indefinido or Conectores unless the topic asks for them.` : ""}
+${relevantContext ? `Matching uploaded notes from HablaFlow Library (use when directly relevant to "${effectiveTopic}"):\n${relevantContext}\n` : ""}
+${avoid ? `CRITICAL: Create completely fresh questions. Do NOT repeat any of these previously asked questions: ${avoid}\n` : ""}
 Return ONLY a valid JSON array of EXACTLY ${count} objects (no markdown fences, no extra text):
-[{"tag":"Short topic label","prompt":"Clear Spanish fill-in-the-blank or question","answer":"Exact correct option string","options":["opt1","opt2","opt3","opt4"],"explanation":"Concise 1-2 sentence explanation of WHY the correct answer is right (and why common mistakes are wrong)."}]`;
+[{"tag":"Short topic label matching ${effectiveTopic}","prompt":"Clear Spanish fill-in-the-blank or question","answer":"Exact correct option string","options":["opt1","opt2","opt3","opt4"],"explanation":"Concise 1-2 sentence explanation of WHY the correct answer is right (and why common mistakes are wrong)."}]`;
 
       const raw = await callGroqAI(prompt, "quiz", level);
       if (raw) {
@@ -6590,11 +6615,20 @@ Return ONLY a valid JSON array of EXACTLY ${count} objects (no markdown fences, 
         } catch (e) {}
       }
 
+      // If user typed a specific topic, NEVER silently swap in unrelated built-in questions!
+      if (strictTopic && cleanTopic) {
+        return {
+          questions: [],
+          poweredBy: "AI Unavailable",
+          error: state.lastAiError || "Could not reach Gemini AI right now. Please tap Retry."
+        };
+      }
+
       if (state.lastAiError) {
         showToast(`Quiz AI fallback: ${state.lastAiError}`, "err");
       }
 
-      // Smart non-repeating shuffled fallback
+      // Smart non-repeating shuffled fallback (for Random Mix / empty topic only)
       const unseen = FALLBACK_QUIZ_POOL.filter(q => !state.quizSeenPrompts.includes(q.prompt));
       const pool = unseen.length >= count ? unseen : FALLBACK_QUIZ_POOL;
       const picked = shuffle(pool).slice(0, Math.min(count, pool.length)).map(q => ({
@@ -6608,20 +6642,38 @@ Return ONLY a valid JSON array of EXACTLY ${count} objects (no markdown fences, 
 
     async function startMainQuiz(isRandom = false) {
       const stage = document.getElementById("qz-stage");
-      const topic = isRandom ? "Random Full Spanish Syllabus" : document.getElementById("qz-topic-input").value.trim();
-      const source = isRandom ? "all" : document.getElementById("qz-source-select").value;
+      const rawTopic = document.getElementById("qz-topic-input").value.trim();
+      const topic = isRandom ? "Random Full Spanish Syllabus" : rawTopic;
       const level = document.getElementById("qz-level-select").value;
       const count = Number(document.getElementById("qz-count-select").value) || 8;
+      const strictTopic = !isRandom && Boolean(rawTopic);
 
       stage.innerHTML = `<div class="p-6 rounded-2xl bg-ivory border border-[#E2E8F0] text-center space-y-2"><i data-lucide="loader-2" class="w-6 h-6 animate-spin text-crimson mx-auto"></i><p class="text-xs font-bold text-indigoDeep">Generating ${count} fresh ${esc(level)} questions${topic ? ` on "${esc(topic)}"` : ""} with Gemini AI...</p></div>`;
       if (window.lucide) lucide.createIcons();
 
-      const { questions, poweredBy } = await generateQuizSet({ topic, source, level, count });
+      const { questions, poweredBy, error } = await generateQuizSet({ topic, source: "all", level, count, strictTopic });
+      if (!questions.length && error) {
+        document.getElementById("qz-set-badge").textContent = `Set #${state.quizSetNum} · Retry Needed`;
+        stage.innerHTML = `
+          <div class="p-5 rounded-2xl bg-[#FEF2F2] border border-[#DC2626]/30 text-center space-y-3">
+            <div class="text-sm font-bold text-[#B91C1C]">Could not generate AI quiz for "${esc(topic)}"</div>
+            <p class="text-xs text-[#475569]">${esc(error)}</p>
+            <div class="flex flex-wrap justify-center gap-2">
+              <button id="qz-retry-ai-btn" type="button" class="px-4 py-2 rounded-xl bg-crimson text-white text-xs font-bold">Retry AI Quiz</button>
+              <button id="qz-try-random-btn" type="button" class="px-4 py-2 rounded-xl bg-white border border-[#E2E8F0] text-indigoDeep text-xs font-bold">Try Random Practice</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("qz-retry-ai-btn").addEventListener("click", () => startMainQuiz(false));
+        document.getElementById("qz-try-random-btn").addEventListener("click", () => startMainQuiz(true));
+        return;
+      }
+
       state.quizDeck = questions;
       state.quizIdx = 0;
       state.quizScore = 0;
       state.quizAnswered = false;
-      state.quizCurrentName = topic || (source === "all" ? "Full Spanish Quiz" : `Quiz (${source})`);
+      state.quizCurrentName = topic || "Full Spanish Quiz";
       state.quizStartTs = Date.now();
       state.quizReviewLog = [];
       state.quizHistoryRecorded = false;
@@ -6861,32 +6913,44 @@ Return ONLY a valid JSON array of EXACTLY ${count} objects (no markdown fences, 
       document.getElementById("dc-footnote").textContent = item.note || "Classic Spanish exam trap";
     }
 
-    async function generateAiConfuseTrap() {
-      const btn = document.getElementById("dc-ai-btn");
-      if (!btn) return;
-      const origHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = `<span class="gear-spin inline-block">⚙️</span>`;
-      const { textContext } = collectUploadedContext("");
-      const existingPairs = getDontConfusePool().slice(0, 12).map(t => `${t.aTitle} vs ${t.bTitle}`).join(", ");
-      const prompt = `Create ONE fresh "Don't Confuse These!" Spanish learning contrast trap (not in: ${existingPairs}).${textContext ? `\nUse HablaFlow Library material if relevant:\n${textContext.slice(0, 1200)}` : ""}\nReturn ONLY valid JSON: {"category":"Gramática|Tiempos|Verbos|Vocabulario|Conectores","aTitle":"...","aDesc":"1 short sentence + Spanish example","bTitle":"...","bDesc":"1 short sentence + Spanish example","note":"short 4-word trap label"}`;
-      const raw = await callGroqAI(prompt, "lite");
-      btn.disabled = false;
-      btn.innerHTML = origHtml;
-      if (window.lucide) lucide.createIcons();
-      if (raw) {
-        try {
-          const s = raw.indexOf("{"), e = raw.lastIndexOf("}");
+    let dcAiBusy = false;
+    async function nextDontConfuseTrap() {
+      if (dcAiBusy) return;
+      // If user clicked Prev earlier and there is already a previously generated trap ahead, step forward first
+      if (state.dcIndex > 0 && state.dcIndex < state.dcTraps.length) {
+        state.dcIndex -= 1;
+        state.dcSeen += 1;
+        renderDontConfuseCard();
+        return;
+      }
+
+      const btn = document.getElementById("dc-next-btn");
+      const origHtml = btn ? btn.innerHTML : "";
+      dcAiBusy = true;
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<span class="gear-spin inline-block">⚙️</span> <span>Generating...</span>`;
+      }
+      try {
+        const seed = Math.random().toString(36).slice(2, 7).toUpperCase();
+        const existingPairs = getDontConfusePool().slice(0, 18).map(t => `${t.aTitle} vs ${t.bTitle}`).join(", ");
+        const prompt = `Create ONE brand-new, high-value "Don't Confuse These!" Spanish learning contrast trap (seed ${seed}, must NOT repeat any of: ${existingPairs}).
+Return ONLY valid JSON (no markdown fences):
+{"category":"Gramática|Tiempos|Verbos|Vocabulario|Conectores","aTitle":"First Spanish form/word","aDesc":"1 crisp sentence explaining usage + a natural Spanish example in parentheses","bTitle":"Second confusing Spanish form/word","bDesc":"1 crisp sentence explaining usage + a natural Spanish example in parentheses","note":"Short 3-5 word exam trap summary"}`;
+        const raw = await callGroqAI(prompt, "trap");
+        if (raw) {
+          const cleaned = String(raw).replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "").trim();
+          const s = cleaned.indexOf("{"), e = cleaned.lastIndexOf("}");
           if (s >= 0 && e > s) {
-            const parsed = JSON.parse(raw.slice(s, e + 1));
+            const parsed = JSON.parse(cleaned.slice(s, e + 1));
             if (parsed && parsed.aTitle && parsed.bTitle) {
               state.dcTraps.unshift({
-                category: parsed.category || "Library AI",
-                aTitle: String(parsed.aTitle),
-                aDesc: String(parsed.aDesc || ""),
-                bTitle: String(parsed.bTitle),
-                bDesc: String(parsed.bDesc || ""),
-                note: String(parsed.note || "AI Library trap")
+                category: String(parsed.category || "Gemini AI").trim(),
+                aTitle: String(parsed.aTitle).trim(),
+                aDesc: String(parsed.aDesc || "").trim(),
+                bTitle: String(parsed.bTitle).trim(),
+                bDesc: String(parsed.bDesc || "").trim(),
+                note: String(parsed.note || "Gemini AI Spanish trap").trim()
               });
               state.dcIndex = 0;
               state.dcSeen += 1;
@@ -6894,9 +6958,19 @@ Return ONLY a valid JSON array of EXACTLY ${count} objects (no markdown fences, 
               return;
             }
           }
-        } catch (err) {}
+        }
+      } catch (err) {} finally {
+        dcAiBusy = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+          if (window.lucide) lucide.createIcons();
+        }
       }
-      state.dcIndex += 1;
+
+      // Offline / fallback: move to next built-in trap
+      const pool = getDontConfusePool();
+      state.dcIndex = (state.dcIndex + 1) % pool.length;
       state.dcSeen += 1;
       renderDontConfuseCard();
     }
@@ -7431,13 +7505,18 @@ Return ONLY a valid JSON array of EXACTLY ${count} objects (no markdown fences, 
     }
 
     function renderQuizView() {
-      document.getElementById("quiz-subtab-quiz").className = `px-3.5 py-1.5 rounded-lg text-xs font-bold ${state.quizSubTab === "quiz" ? "bg-white text-crimson shadow-sm" : "text-[#475569]"}`;
-      document.getElementById("quiz-subtab-fc").className = `px-3.5 py-1.5 rounded-lg text-xs font-bold ${state.quizSubTab === "fc" ? "bg-white text-crimson shadow-sm" : "text-[#475569]"}`;
-      document.getElementById("quiz-studio-panel").classList.toggle("hidden", state.quizSubTab !== "quiz");
-      document.getElementById("quiz-flashcards-panel").classList.toggle("hidden", state.quizSubTab !== "fc");
-      renderDontConfuseCard();
-      if (state.quizSubTab === "quiz") renderQuizStage();
+      const tab = ["quiz", "dc", "fc"].includes(state.quizSubTab) ? state.quizSubTab : "quiz";
+      state.quizSubTab = tab;
+      document.getElementById("quiz-subtab-quiz").className = `px-3 py-1.5 rounded-lg text-xs font-bold ${tab === "quiz" ? "bg-white text-crimson shadow-sm" : "text-[#475569]"}`;
+      document.getElementById("quiz-subtab-dc").className = `px-3 py-1.5 rounded-lg text-xs font-bold ${tab === "dc" ? "bg-white text-crimson shadow-sm" : "text-[#475569]"}`;
+      document.getElementById("quiz-subtab-fc").className = `px-3 py-1.5 rounded-lg text-xs font-bold ${tab === "fc" ? "bg-white text-crimson shadow-sm" : "text-[#475569]"}`;
+      document.getElementById("quiz-studio-panel").classList.toggle("hidden", tab !== "quiz");
+      document.getElementById("dont-confuse-card").classList.toggle("hidden", tab !== "dc");
+      document.getElementById("quiz-flashcards-panel").classList.toggle("hidden", tab !== "fc");
+      if (tab === "quiz") renderQuizStage();
+      else if (tab === "dc") renderDontConfuseCard();
       else renderFlashcardsStage();
+      if (window.lucide) lucide.createIcons();
     }
 
     function renderFlashcardsStage() {
@@ -7475,18 +7554,50 @@ Return ONLY a valid JSON array of EXACTLY ${count} objects (no markdown fences, 
     }
 
     async function generateAiFlashcards() {
-      const topic = document.getElementById("fc-topic-input").value.trim() || "Common Spanish B1 verbs and phrases";
+      const rawTopic = document.getElementById("fc-topic-input").value.trim();
+      const topic = rawTopic || "Common Spanish verbs and useful phrases";
+      const level = (document.getElementById("fc-level-select") && document.getElementById("fc-level-select").value) || "Mixed";
+      const count = Number((document.getElementById("fc-count-select") && document.getElementById("fc-count-select").value) || 8);
+      const seed = `${Math.random().toString(36).slice(2, 7).toUpperCase()}-${Date.now().toString(36).slice(-4).toUpperCase()}`;
       const stage = document.getElementById("fc-stage");
-      stage.innerHTML = `<div class="p-6 text-center text-xs font-bold text-indigoDeep">Generating fresh Gemini AI flashcards for "${esc(topic)}"...</div>`;
-      const raw = await callGroqAI(`Create 8 unique Spanish study flashcards for topic "${topic}". Return ONLY a valid JSON array: [{"front":"Spanish phrase","back":"English meaning + short example"}]`, "flashcards");
+      stage.innerHTML = `<div class="p-6 rounded-2xl bg-ivory border border-[#E2E8F0] text-center space-y-2"><i data-lucide="loader-2" class="w-6 h-6 animate-spin text-crimson mx-auto"></i><p class="text-xs font-bold text-indigoDeep">Generating ${count} fresh ${esc(level)} flashcards on "${esc(topic)}" with Gemini AI...</p></div>`;
+      if (window.lucide) lucide.createIcons();
+
+      const prompt = `Create EXACTLY ${count} brand-new, unique Spanish study flashcards (seed ${seed}) strictly on the topic "${topic}" at CEFR level "${level}".
+STRICT RULE: 100% of all ${count} cards MUST directly cover "${topic}" (never substitute unrelated vocabulary or grammar).
+Return ONLY a valid JSON array (no markdown fences, no extra text):
+[{"front":"Spanish word, phrase, or grammar prompt","back":"Clear English meaning + 1 natural Spanish example sentence"}]`;
+
+      const raw = await callGroqAI(prompt, "flashcards", level);
       let cards = null;
       if (raw) {
         try {
-          const s = raw.indexOf("["), e = raw.lastIndexOf("]");
-          if (s >= 0 && e > s) cards = JSON.parse(raw.slice(s, e + 1));
+          const cleaned = String(raw).replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "").trim();
+          const s = cleaned.indexOf("["), e = cleaned.lastIndexOf("]");
+          if (s >= 0 && e > s) {
+            const parsed = JSON.parse(cleaned.slice(s, e + 1));
+            if (Array.isArray(parsed)) {
+              cards = parsed
+                .filter(c => c && c.front && c.back)
+                .slice(0, count)
+                .map(c => ({ front: String(c.front).trim(), back: String(c.back).trim() }));
+            }
+          }
         } catch (err) {}
       }
+
       if (!Array.isArray(cards) || !cards.length) {
+        if (rawTopic) {
+          stage.innerHTML = `
+            <div class="p-5 rounded-2xl bg-[#FEF2F2] border border-[#DC2626]/30 text-center space-y-3">
+              <div class="text-sm font-bold text-[#B91C1C]">Could not generate AI flashcards for "${esc(topic)}"</div>
+              <p class="text-xs text-[#475569]">${esc(state.lastAiError || "Could not reach Gemini AI right now. Please try again.")}</p>
+              <button id="fc-retry-btn" type="button" class="px-4 py-2 rounded-xl bg-crimson text-white text-xs font-bold">Retry AI Flashcards</button>
+            </div>
+          `;
+          document.getElementById("fc-retry-btn").addEventListener("click", generateAiFlashcards);
+          return;
+        }
         cards = [
           { front: "Sin embargo", back: "However — Quería ir, sin embargo llovió." },
           { front: "Aprovechar", back: "To take advantage of — Aprovecha el tiempo." },
@@ -7495,8 +7606,11 @@ Return ONLY a valid JSON array of EXACTLY ${count} objects (no markdown fences, 
           { front: "Todavía no", back: "Not yet — Todavía no he comido." }
         ];
       }
+
       state.aiFlashcards = cards;
       document.getElementById("fc-deck-select").value = "ai";
+      const badge = document.getElementById("fc-deck-badge");
+      if (badge) badge.textContent = `${cards.length} AI Cards · ${topic.slice(0, 24)}`;
       state.fcIndex = 0; state.fcFlipped = false;
       renderFlashcardsStage();
     }
@@ -7975,19 +8089,14 @@ Return ONLY a valid JSON array of EXACTLY ${count} objects (no markdown fences, 
         showToast("Subscription cleared!");
       });
 
-      // Don't Confuse These! Trap navigation
+      // Don't Confuse These! Trap navigation (Prev goes back in history, Next generates fresh AI trap)
       document.getElementById("dc-prev-btn").addEventListener("click", () => {
         const pool = getDontConfusePool();
-        state.dcIndex = (state.dcIndex - 1 + pool.length) % pool.length;
-        renderDontConfuseCard();
-      });
-      document.getElementById("dc-next-btn").addEventListener("click", () => {
-        const pool = getDontConfusePool();
+        if (!pool.length) return;
         state.dcIndex = (state.dcIndex + 1) % pool.length;
-        state.dcSeen += 1;
         renderDontConfuseCard();
       });
-      document.getElementById("dc-ai-btn").addEventListener("click", generateAiConfuseTrap);
+      document.getElementById("dc-next-btn").addEventListener("click", nextDontConfuseTrap);
 
       // Folder sub-tabs
       document.getElementById("folder-tab-materials").addEventListener("click", () => { state.folderSubTab = "materials"; saveNavState(false); renderFolderView(); });
@@ -8015,13 +8124,14 @@ Return ONLY a valid JSON array of EXACTLY ${count} objects (no markdown fences, 
         runAiSearch("home", chip.dataset.aiChip);
       }));
 
-      // Quiz & Flashcards controls
+      // Quiz, Don't Confuse & Flashcards controls
       document.getElementById("quiz-subtab-quiz").addEventListener("click", () => { state.quizSubTab = "quiz"; saveNavState(false); renderQuizView(); });
+      document.getElementById("quiz-subtab-dc").addEventListener("click", () => { state.quizSubTab = "dc"; saveNavState(false); renderQuizView(); });
       document.getElementById("quiz-subtab-fc").addEventListener("click", () => { state.quizSubTab = "fc"; saveNavState(false); renderQuizView(); });
       document.getElementById("qz-builder-form").addEventListener("submit", e => { e.preventDefault(); startMainQuiz(false); });
       document.getElementById("qz-random-btn").addEventListener("click", () => startMainQuiz(true));
       document.getElementById("qz-reset-btn").addEventListener("click", () => { state.quizIdx = 0; state.quizScore = 0; state.quizAnswered = false; renderQuizStage(); });
-      document.getElementById("fc-ai-gen-btn").addEventListener("click", generateAiFlashcards);
+      document.getElementById("fc-ai-form").addEventListener("submit", e => { e.preventDefault(); generateAiFlashcards(); });
       document.getElementById("fc-deck-select").addEventListener("change", () => { state.fcIndex = 0; state.fcFlipped = false; renderFlashcardsStage(); });
 
       // Modals (PDF Reader & AI Chapter Exam)
