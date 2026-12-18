@@ -1815,22 +1815,22 @@
     ];
 
     const FALLBACK_QUIZ_POOL = [
-      { tag: "Gramática · Por vs Para", prompt: "Estudio español ___ viajar por Latinoamérica.", answer: "para", options: ["para", "por", "en", "con"] },
-      { tag: "Gramática · Ser vs Estar", prompt: "La biblioteca ___ cerca de la plaza mayor.", answer: "está", options: ["está", "es", "son", "están"] },
-      { tag: "Tiempos · Indefinido", prompt: "Ayer nosotros ___ una película española muy buena.", answer: "vimos", options: ["vimos", "veíamos", "vemos", "veremos"] },
-      { tag: "Tiempos · Imperfecto", prompt: "Cuando era niño, siempre ___ en el parque.", answer: "jugaba", options: ["jugaba", "jugué", "juego", "jugaré"] },
-      { tag: "Tiempos · Subjuntivo", prompt: "Espero que tú ___ un buen viaje.", answer: "tengas", options: ["tengas", "tienes", "tendrás", "tuviste"] },
-      { tag: "Conectores", prompt: "Llovía mucho; ___, salimos a caminar.", answer: "sin embargo", options: ["sin embargo", "por eso", "porque", "además"] },
-      { tag: "Marcadores Temporales", prompt: "Which marker pairs naturally with Pretérito Perfecto?", answer: "esta semana", options: ["esta semana", "el año pasado", "en 1998", "anoche"] },
-      { tag: "Tiempos · Futuro Simple", prompt: "Mañana yo ___ (tener) una reunión importante.", answer: "tendré", options: ["tendré", "teneré", "tenía", "tuve"] },
-      { tag: "Verbs · Irregular", prompt: "Choose the Pretérito Indefinido (ellos) of 'poder':", answer: "pudieron", options: ["pudieron", "podieron", "pueden", "podían"] },
-      { tag: "Gramática · Pronombres", prompt: "¿Le diste el libro a Ana? — Sí, ___ di ayer.", answer: "se lo", options: ["se lo", "le lo", "lo le", "me lo"] },
-      { tag: "Tiempos · Condicional", prompt: "Yo en tu lugar ___ (hablar) con el profesor.", answer: "hablaría", options: ["hablaría", "hablaba", "hablaré", "hable"] },
-      { tag: "Conectores", prompt: "No fui a clase ___ estaba enfermo.", answer: "porque", options: ["porque", "aunque", "sino", "además"] },
-      { tag: "Tiempos · Imperativo", prompt: "Imperativo afirmativo (tú) of 'hacer':", answer: "haz", options: ["haz", "hace", "hagas", "hizo"] },
-      { tag: "Tiempos · Pluscuamperfecto", prompt: "Cuando llegué, el tren ya ___.", answer: "había salido", options: ["había salido", "ha salido", "salió", "salía"] },
-      { tag: "Marcadores Temporales", prompt: "___ que vivo en Madrid, hablo mejor español.", answer: "Desde", options: ["Desde", "Durante", "Hace", "Para"] },
-      { tag: "Verbs · Reflexive", prompt: "Todos los días me ___ a las siete.", answer: "levanto", options: ["levanto", "levantar", "levantas", "levantamos"] }
+      { tag: "Gramática · Por vs Para", prompt: "Estudio español ___ viajar por Latinoamérica.", answer: "para", options: ["para", "por", "en", "con"], explanation: "Use 'para + infinitivo' to express purpose or goal (in order to travel)." },
+      { tag: "Gramática · Ser vs Estar", prompt: "La biblioteca ___ cerca de la plaza mayor.", answer: "está", options: ["está", "es", "son", "están"], explanation: "Use 'estar' (singular: está) for the physical location of places and buildings." },
+      { tag: "Tiempos · Indefinido", prompt: "Ayer nosotros ___ una película española muy buena.", answer: "vimos", options: ["vimos", "veíamos", "vemos", "veremos"], explanation: "'Ayer' signals a completed past action, so we use Pretérito Indefinido: 'vimos'." },
+      { tag: "Tiempos · Imperfecto", prompt: "Cuando era niño, siempre ___ en el parque.", answer: "jugaba", options: ["jugaba", "jugué", "juego", "jugaré"], explanation: "Past habits with 'cuando era niño' and 'siempre' take Pretérito Imperfecto: 'jugaba'." },
+      { tag: "Tiempos · Subjuntivo", prompt: "Espero que tú ___ un buen viaje.", answer: "tengas", options: ["tengas", "tienes", "tendrás", "tuviste"], explanation: "'Esperar que' expresses a wish and triggers the Presente de Subjuntivo: 'tengas'." },
+      { tag: "Conectores", prompt: "Llovía mucho; ___, salimos a caminar.", answer: "sin embargo", options: ["sin embargo", "por eso", "porque", "además"], explanation: "'Sin embargo' (however) introduces a contrast between the rain and going out for a walk." },
+      { tag: "Marcadores Temporales", prompt: "Which marker pairs naturally with Pretérito Perfecto?", answer: "esta semana", options: ["esta semana", "el año pasado", "en 1998", "anoche"], explanation: "'Esta semana' is an unfinished time frame linked to the present, so it pairs with Pretérito Perfecto." },
+      { tag: "Tiempos · Futuro Simple", prompt: "Mañana yo ___ (tener) una reunión importante.", answer: "tendré", options: ["tendré", "teneré", "tenía", "tuve"], explanation: "'Tener' has an irregular future stem 'tendr-' → 'yo tendré'." },
+      { tag: "Verbs · Irregular", prompt: "Choose the Pretérito Indefinido (ellos) of 'poder':", answer: "pudieron", options: ["pudieron", "podieron", "pueden", "podían"], explanation: "'Poder' uses the irregular stem 'pud-' in Indefinido → 'ellos pudieron'." },
+      { tag: "Gramática · Pronombres", prompt: "¿Le diste el libro a Ana? — Sí, ___ di ayer.", answer: "se lo", options: ["se lo", "le lo", "lo le", "me lo"], explanation: "Indirect 'le' changes to 'se' before direct object 'lo' → 'se lo di'." },
+      { tag: "Tiempos · Condicional", prompt: "Yo en tu lugar ___ (hablar) con el profesor.", answer: "hablaría", options: ["hablaría", "hablaba", "hablaré", "hable"], explanation: "Giving advice with 'Yo en tu lugar...' uses Condicional Simple: 'hablaría'." },
+      { tag: "Conectores", prompt: "No fui a clase ___ estaba enfermo.", answer: "porque", options: ["porque", "aunque", "sino", "además"], explanation: "'Porque' (because) introduces the cause or reason for not going to class." },
+      { tag: "Tiempos · Imperativo", prompt: "Imperativo afirmativo (tú) of 'hacer':", answer: "haz", options: ["haz", "hace", "hagas", "hizo"], explanation: "'Hacer' has an irregular affirmative tú command: 'haz'." },
+      { tag: "Tiempos · Pluscuamperfecto", prompt: "Cuando llegué, el tren ya ___.", answer: "había salido", options: ["había salido", "ha salido", "salió", "salía"], explanation: "An action completed before another past event ('cuando llegué') uses Pluscuamperfecto: 'había salido'." },
+      { tag: "Marcadores Temporales", prompt: "___ que vivo en Madrid, hablo mejor español.", answer: "Desde", options: ["Desde", "Durante", "Hace", "Para"], explanation: "'Desde que' means 'since' and introduces the starting point of an ongoing action." },
+      { tag: "Verbs · Reflexive", prompt: "Todos los días me ___ a las siete.", answer: "levanto", options: ["levanto", "levantar", "levantas", "levantamos"], explanation: "With 'me' (yo), the present tense of 'levantarse' is 'me levanto'." }
     ];
 
     const FOLDER_META = {
@@ -2810,7 +2810,8 @@
       state.lastAiError = "";
       if (!window.location.protocol.startsWith("http")) return null;
       const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-      const timer = ctrl ? setTimeout(() => ctrl.abort(), 22000) : null;
+      const timeoutMs = taskType === "quiz" ? 35000 : 22000;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
       try {
         const res = await fetch("/api/ai", {
           method: "POST",
@@ -6537,36 +6538,60 @@
 
     async function generateQuizSet({ topic, source, level, count }) {
       state.quizSetNum += 1;
-      const seed = Math.random().toString(36).slice(2, 8).toUpperCase();
+      const seed = `${Math.random().toString(36).slice(2, 8).toUpperCase()}-${Date.now().toString(36).slice(-4).toUpperCase()}`;
       const avoid = state.quizSeenPrompts.slice(-24).join(" | ");
-      const { textContext } = collectUploadedContext(topic || source);
+      const cleanTopic = String(topic || "").trim();
+      const effectiveTopic = cleanTopic || (source && source !== "all" ? source : "General Spanish Grammar & Vocabulary");
+      const { textContext } = collectUploadedContext(cleanTopic || source);
 
-      const prompt = `Generate a FRESH, UNIQUE Set #${state.quizSetNum} (seed ${seed}) of ${count} multiple-choice Spanish practice questions.
-Topic: "${topic || source}" | Level: ${level}.
-${textContext ? `Use this uploaded course material where relevant:\n${textContext.slice(0, 3500)}\n` : ""}
-${avoid ? `CRITICAL: Do NOT repeat any of these previously asked questions: ${avoid}\n` : ""}
-Return ONLY a valid JSON array (no markdown fences, no commentary):
-[{"tag":"...","prompt":"...","answer":"...","options":["...","...","...","..."]}]`;
+      const prompt = `Generate a BRAND-NEW, UNIQUE Set #${state.quizSetNum} (seed ${seed}) of EXACTLY ${count} multiple-choice Spanish practice questions.
+MANDATORY TOPIC: "${effectiveTopic}"
+MANDATORY CEFR LEVEL: "${level || "Mixed"}"
+${cleanTopic ? `STRICT RULE: 100% of all ${count} questions MUST directly test "${cleanTopic}" (its grammar rules, meanings, conjugations, contrasts, and real Spanish sentence usage). Do NOT include unrelated grammar topics.` : ""}
+${textContext ? `Reference uploaded course notes where helpful:\n${textContext.slice(0, 2800)}\n` : ""}
+${avoid ? `CRITICAL: Generate completely fresh sentences. Do NOT repeat any of these previously asked questions: ${avoid}\n` : ""}
+Return ONLY a valid JSON array of EXACTLY ${count} objects (no markdown fences, no extra text):
+[{"tag":"Short topic label","prompt":"Clear Spanish fill-in-the-blank or question","answer":"Exact correct option string","options":["opt1","opt2","opt3","opt4"],"explanation":"Concise 1-2 sentence explanation of WHY the correct answer is right (and why common mistakes are wrong)."}]`;
 
       const raw = await callGroqAI(prompt, "quiz", level);
       if (raw) {
         try {
-          const start = raw.indexOf("[");
-          const end = raw.lastIndexOf("]");
+          const cleaned = String(raw).replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "").trim();
+          const start = cleaned.indexOf("[");
+          const end = cleaned.lastIndexOf("]");
           if (start >= 0 && end > start) {
-            const parsed = JSON.parse(raw.slice(start, end + 1));
+            const parsed = JSON.parse(cleaned.slice(start, end + 1));
             if (Array.isArray(parsed) && parsed.length > 0) {
-              const qs = parsed.slice(0, count).map(q => ({
-                tag: q.tag || topic || source,
-                prompt: q.prompt,
-                answer: q.answer,
-                options: shuffle(Array.isArray(q.options) && q.options.length >= 2 ? q.options : [q.answer, "opción A", "opción B", "opción C"])
-              }));
-              qs.forEach(q => state.quizSeenPrompts.push(q.prompt));
-              return { questions: qs, poweredBy: "Groq AI" };
+              const qs = parsed
+                .filter(q => q && q.prompt && q.answer)
+                .slice(0, count)
+                .map(q => {
+                  const ans = String(q.answer).trim();
+                  let opts = Array.isArray(q.options)
+                    ? Array.from(new Set(q.options.map(o => String(o || "").trim()).filter(Boolean)))
+                    : [];
+                  if (!opts.includes(ans)) opts.unshift(ans);
+                  while (opts.length < 4) opts.push(`opción ${opts.length + 1}`);
+                  return {
+                    tag: String(q.tag || effectiveTopic).trim(),
+                    prompt: String(q.prompt).trim(),
+                    answer: ans,
+                    options: shuffle(opts.slice(0, 4)),
+                    explanation: String(q.explanation || q.reason || "").trim()
+                  };
+                });
+              if (qs.length > 0) {
+                qs.forEach(q => state.quizSeenPrompts.push(q.prompt));
+                if (state.quizSeenPrompts.length > 60) state.quizSeenPrompts = state.quizSeenPrompts.slice(-30);
+                return { questions: qs, poweredBy: "Gemini AI" };
+              }
             }
           }
         } catch (e) {}
+      }
+
+      if (state.lastAiError) {
+        showToast(`Quiz AI fallback: ${state.lastAiError}`, "err");
       }
 
       // Smart non-repeating shuffled fallback
@@ -6588,7 +6613,7 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
       const level = document.getElementById("qz-level-select").value;
       const count = Number(document.getElementById("qz-count-select").value) || 8;
 
-      stage.innerHTML = `<div class="p-6 rounded-2xl bg-ivory border border-[#E2E8F0] text-center space-y-2"><i data-lucide="loader-2" class="w-6 h-6 animate-spin text-crimson mx-auto"></i><p class="text-xs font-bold text-indigoDeep">Generating a brand-new Quiz Set #${state.quizSetNum + 1} with Groq AI...</p></div>`;
+      stage.innerHTML = `<div class="p-6 rounded-2xl bg-ivory border border-[#E2E8F0] text-center space-y-2"><i data-lucide="loader-2" class="w-6 h-6 animate-spin text-crimson mx-auto"></i><p class="text-xs font-bold text-indigoDeep">Generating ${count} fresh ${esc(level)} questions${topic ? ` on "${esc(topic)}"` : ""} with Gemini AI...</p></div>`;
       if (window.lucide) lucide.createIcons();
 
       const { questions, poweredBy } = await generateQuizSet({ topic, source, level, count });
@@ -6674,8 +6699,19 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
         });
         const fb = document.getElementById("qz-feedback");
         fb.classList.remove("hidden");
-        fb.className = `flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E2E8F0] text-xs font-bold`;
-        fb.innerHTML = `<span class="px-3 py-1.5 rounded-lg ${ok ? "bg-[#DCFCE7] text-[#15803D]" : "bg-[#FEF3C7] text-[#B45309] border border-[#F59E0B]/40"}">${ok ? "Correct!" : `Hint / Answer: ${esc(q.answer)}`}</span><button id="qz-next-q" type="button" class="px-4 py-2 rounded-lg bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold">Next →</button>`;
+        fb.className = "space-y-2.5 pt-3 border-t border-[#E2E8F0]";
+        const expHtml = (!ok && q.explanation)
+          ? `<div class="p-3 rounded-xl bg-[#FFFBEB] border border-[#F59E0B]/40 text-xs text-[#334155] leading-relaxed font-normal"><span class="font-bold text-[#B45309]">Explanation:</span> ${esc(q.explanation)}</div>`
+          : (ok && q.explanation
+            ? `<div class="p-2.5 rounded-xl bg-[#F0FDF4] border border-[#15803D]/20 text-xs text-[#334155] leading-relaxed font-normal"><span class="font-bold text-[#15803D]">Note:</span> ${esc(q.explanation)}</div>`
+            : "");
+        fb.innerHTML = `
+          ${expHtml}
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+            <span class="px-3 py-1.5 rounded-lg ${ok ? "bg-[#DCFCE7] text-[#15803D]" : "bg-[#FEE2E2] text-[#DC2626] border border-[#DC2626]/20"}">${ok ? "Correct!" : `Correct Answer: ${esc(q.answer)}`}</span>
+            <button id="qz-next-q" type="button" class="px-4 py-2 rounded-lg bg-[#172554] hover:bg-[#1E3A8A] text-white text-xs font-bold">Next →</button>
+          </div>
+        `;
         document.getElementById("qz-next-q").addEventListener("click", () => {
           state.quizIdx++;
           state.quizAnswered = false;
@@ -6730,8 +6766,11 @@ Return ONLY a valid JSON array (no markdown fences, no commentary):
             else if (b === btn && !ok) b.className = "acq-opt text-left px-3.5 py-2.5 rounded-xl bg-[#FEE2E2] border-2 border-[#DC2626] text-sm font-bold text-[#DC2626]";
           });
           const fb = document.getElementById("acq-fb");
-          fb.className = "flex items-center justify-between pt-2 text-xs font-bold " + (ok ? "text-[#15803D]" : "text-[#DC2626]");
-          fb.innerHTML = `<span>${ok ? "Correct!" : `Answer: ${esc(q.answer)}`}</span><button id="acq-next" type="button" class="px-3.5 py-1.5 rounded-lg bg-indigoDeep text-white">Next →</button>`;
+          fb.className = "space-y-2 pt-2";
+          const expNote = (!ok && q.explanation)
+            ? `<div class="p-2.5 rounded-xl bg-[#FFFBEB] border border-[#F59E0B]/40 text-xs text-[#334155] font-normal leading-relaxed"><span class="font-bold text-[#B45309]">Explanation:</span> ${esc(q.explanation)}</div>`
+            : "";
+          fb.innerHTML = `${expNote}<div class="flex items-center justify-between text-xs font-bold ${ok ? "text-[#15803D]" : "text-[#DC2626]"}"><span>${ok ? "Correct!" : `Correct Answer: ${esc(q.answer)}`}</span><button id="acq-next" type="button" class="px-3.5 py-1.5 rounded-lg bg-indigoDeep text-white">Next →</button></div>`;
           document.getElementById("acq-next").addEventListener("click", () => { idx++; answered = false; draw(); });
         }));
       }
